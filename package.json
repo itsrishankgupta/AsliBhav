@@ -1,0 +1,29 @@
+{
+  "name": "dollar-ka-daam",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "What a digital dollar really costs in India today, and what it means for your money",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "backfill": "node --env-file-if-exists=.env scripts/backfill.ts",
+    "collect": "node --env-file-if-exists=.env scripts/collect.ts",
+    "dev": "node scripts/serve.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test scripts/*.test.ts",
+    "prove": "node --env-file-if-exists=.env scripts/prove.ts",
+    "card": "node scripts/card.ts",
+    "alert": "node --env-file-if-exists=.env scripts/alert.ts"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^1.99.0",
+    "unpdf": "^3.0.0"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  }
+}
