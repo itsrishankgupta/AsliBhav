@@ -1,0 +1,87 @@
+// writes one fingerprint per day on solana: a manifest of every snapshot that day, hashed,
+// goes into a memo. anyone can recompute it from the files and compare.
+//   npm run prove              -> yesterday (utc), once the day is complete. skips if already done
+//   npm run prove -- 2026-12-10
+import { existsSync } from "node:fs";
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
+import {
+  Connection, Keypair, LAMPORTS_PER_SOL, PublicKey, Transaction, TransactionInstruction, sendAndConfirmTransaction,
+} from "@solana/web3.js";
+import { sha256 } from "./lib/net.ts";
+
+const MEMO = new PublicKey("MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr");
+const RPC = process.env.SOLANA_RPC_URL || "https://api.devnet.solana.com";
+const cluster = RPC.includes("devnet") ? "devnet" : RPC.includes("testnet") ? "testnet" : "mainnet-beta";
+const KEY_PATH = process.env.SOLANA_KEYPAIR_PATH || "keys/proof.json";
+const SNAP_DIR = "site/data/snapshots";
+
+const day = process.argv[2] ?? new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
+const proofsPath = "site/data/proofs.json";
+const proofs = existsSync(proofsPath) ? JSON.parse(await readFile(proofsPath, "utf8")) : [];
+if (proofs.some((p: { day: string }) => p.day === day)) {
+  console.log(`${day} is already on solana, nothing to do`);
+  process.exit(0);
+}
+
+// the proof wallet. made once, kept out of git (keys/ is ignored). in ci it comes from a secret
+async function loadKey(): Promise<Keypair> {
+  if (process.env.SOLANA_PROOF_KEY) return Keypair.fromSecretKey(Uint8Array.from(JSON.parse(process.env.SOLANA_PROOF_KEY)));
+  if (!existsSync(KEY_PATH)) {
+    if (cluster !== "devnet") throw new Error(`no key at ${KEY_PATH}, and I won't make a fresh one on ${cluster}`);
+    const kp = Keypair.generate();
+    await mkdir(dirname(KEY_PATH), { recursive: true });
+    await writeFile(KEY_PATH, JSON.stringify(Array.from(kp.secretKey)), { mode: 0o600 });
+    console.log(`new devnet proof wallet: ${kp.publicKey.toBase58()}`);
+    return kp;
+  }
+  return Keypair.fromSecretKey(Uint8Array.from(JSON.parse(await readFile(KEY_PATH, "utf8"))));
+}
+
+const dir = join(SNAP_DIR, day);
+const files = existsSync(dir) ? (await readdir(dir)).filter((f) => /^\d{4}Z\.json$/.test(f)).sort() : [];
+if (!files.length) {
+  console.log(`no snapshots for ${day}, nothing to prove`);
+  process.exit(0);
+}
+
+const entries = [];
+for (const f of files) entries.push({ file: `data/snapshots/${day}/${f}`, sha256: sha256(await readFile(join(dir, f))) });
+const manifest = { day, count: entries.length, files: entries };
+const manifestBody = JSON.stringify(manifest, null, 1);
+const manifestHash = sha256(manifestBody);
+await writeFile(join(dir, "manifest.json"), manifestBody);
+
+const memo = `dollar-ka-daam ${day} snapshots:${entries.length} manifest-sha256:${manifestHash}`;
+
+const conn = new Connection(RPC, "confirmed");
+const payer = await loadKey();
+if (cluster === "devnet" && (await conn.getBalance(payer.publicKey)) < 0.001 * LAMPORTS_PER_SOL) {
+  // devnet sol is free, just ask the faucet
+  try {
+    const sig = await conn.requestAirdrop(payer.publicKey, 0.5 * LAMPORTS_PER_SOL);
+    await conn.confirmTransaction(sig, "confirmed");
+  } catch (e) {
+    throw new Error(`devnet faucet said no (${(e as Error).message}). fund ${payer.publicKey.toBase58()} at faucet.solana.com and run again`);
+  }
+}
+
+if (cluster !== "devnet" && (await conn.getBalance(payer.publicKey)) < 10_000) {
+  throw new Error(`proof wallet ${payer.publicKey.toBase58()} has no SOL on ${cluster}. send it about 0.01 SOL and run again`);
+}
+
+const tx = new Transaction().add(new TransactionInstruction({
+  programId: MEMO,
+  keys: [{ pubkey: payer.publicKey, isSigner: true, isWritable: false }],
+  data: Buffer.from(memo, "utf8"),
+}));
+const signature = await sendAndConfirmTransaction(conn, tx, [payer], { commitment: "confirmed" });
+
+proofs.push({
+  day, at: new Date().toISOString(), cluster, signer: payer.publicKey.toBase58(), signature, memo,
+  manifest: `data/snapshots/${day}/manifest.json`, manifestSha256: manifestHash, snapshots: entries.length,
+});
+await writeFile(proofsPath, JSON.stringify(proofs, null, 1));
+
+console.log(memo);
+console.log(`https://explorer.solana.com/tx/${signature}${cluster === "mainnet-beta" ? "" : "?cluster=" + cluster}`);

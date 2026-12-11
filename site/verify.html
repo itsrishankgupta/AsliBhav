@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check our numbers yourself: Dollar Ka Daam</title>
+<meta name="description" content="Every snapshot is fingerprinted, and each day's fingerprint is written on Solana. Check any day in your browser.">
+<link rel="icon" href="img/daam.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tag" viewBox="0 0 120 160">
+    <path d="M60 40 C54 22 64 8 82 10 C96 12 98 26 88 30" stroke="#f2a516" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <path d="M60 28 L95 58 Q99 62 99 68 L99 132 Q99 146 85 146 L35 146 Q21 146 21 132 L21 68 Q21 62 25 58 Z" fill="#0e0e0e"/>
+    <circle cx="60" cy="52" r="6.5" style="fill: var(--hole, #f3f2ef)"/>
+    <circle cx="46" cy="88" r="11" fill="#fff"/><circle cx="74" cy="88" r="11" fill="#fff"/>
+    <circle cx="48" cy="90" r="5" fill="#0e0e0e"/><circle cx="76" cy="90" r="5" fill="#0e0e0e"/>
+    <path d="M51 112 Q60 119 69 112" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M46 146 L44 157 M74 146 L76 157" stroke="#f2a516" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="tag-alarm" viewBox="0 0 120 160">
+    <path d="M60 40 C56 20 60 6 70 4 M60 40 C64 20 76 10 90 12" stroke="#f2a516" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <path d="M60 28 L95 58 Q99 62 99 68 L99 132 Q99 146 85 146 L35 146 Q21 146 21 132 L21 68 Q21 62 25 58 Z" fill="#0e0e0e"/>
+    <circle cx="60" cy="52" r="6.5" style="fill: var(--hole, #f3f2ef)"/>
+    <circle cx="46" cy="88" r="13" fill="#fff"/><circle cx="74" cy="88" r="13" fill="#fff"/>
+    <circle cx="46" cy="88" r="3.4" fill="#0e0e0e"/><circle cx="74" cy="88" r="3.4" fill="#0e0e0e"/>
+    <path d="M34 70 Q46 60 57 68 M63 68 Q74 60 86 70" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="60" cy="116" rx="6" ry="7.5" fill="#fff"/>
+    <path d="M46 146 L42 157 M74 146 L78 157" stroke="#f2a516" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<div class="wrap doc">
+
+<header class="top">
+  <a class="logo" href="./"><svg viewBox="0 0 120 160" aria-hidden="true"><use href="#tag"/></svg>Dollar Ka Daam</a>
+  <a class="pill soft" href="./">Today's numbers</a>
+</header>
+
+<h1>Check our numbers yourself</h1>
+<p class="lede">Every hour we save the raw answer from every source, with its SHA-256 fingerprint. Once a day, a list of that day's files and their fingerprints is hashed again, and that one hash is written on Solana in a memo. If we ever changed an old number, the fingerprints would stop matching.</p>
+
+<section class="card">
+  <h2>Daily proofs</h2>
+  <p class="sub" id="walletLine" hidden>All memos are signed by our proof wallet <a id="wallet" target="_blank" rel="noopener"></a>.</p>
+  <p class="sub">"Check this day" runs in your browser. It downloads that day's snapshots from this site, hashes them, and reads the memo straight from a public Solana node, not from us.</p>
+  <ol class="proofs" id="proofs"></ol>
+</section>
+
+<section class="card">
+  <h2>Or check by hand</h2>
+  <p>You don't need this page. Pick a day, download its list of files, and hash it:</p>
+<pre><code>curl -sO https://itsrishankgupta.github.io/DollarKaDaam/data/snapshots/2026-12-10/manifest.json
+shasum -a 256 manifest.json</code></pre>
+  <p>The hash should match the <code>manifest-sha256</code> in that day's memo on Solana. The manifest lists every snapshot file with its own SHA-256, so you can hash each of those the same way. Inside each snapshot, every source has its URL, the time we fetched it and the SHA-256 of the raw response.</p>
+  <p>What this proves: we haven't changed a snapshot since the day it was written on Solana. What it can't prove: that a source sent us the right number in the first place. For that, the URLs are in each file, so you can compare with the source.</p>
+</section>
+
+<footer>
+  <div>Data by <a href="https://www.coingecko.com/en/api">CoinGecko API</a>.</div>
+  <div class="links"><a href="./">Today's numbers</a> <a href="method.html">Method and limits</a> <a href="verify.html">Proof on Solana</a> <a href="https://github.com/itsrishankgupta/DollarKaDaam">Code</a></div>
+  <div>Not financial or tax advice.</div>
+</footer>
+
+</div>
+<script type="module" src="js/verify-page.js"></script>
+</body>
+</html>
