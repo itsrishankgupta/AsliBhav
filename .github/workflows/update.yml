@@ -1,0 +1,71 @@
+name: update
+
+# every hour: new snapshot, share image and telegram alerts. once a day: refresh the 1-year history
+# and write yesterday's fingerprint on solana. then publish site/ to github pages.
+# github's cron can run late or skip hours, so every step is safe to run any time
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - name: snapshot
+        run: npm run collect
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+      - name: history, once a day
+        run: npm run backfill -- --daily
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+      - run: npm run card
+      # alerts and the proof can fail without stopping the data from being saved
+      - name: telegram alerts
+        continue-on-error: true
+        run: npm run alert
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: ${{ vars.TELEGRAM_CHANNEL }}
+      - name: proof on solana for yesterday
+        continue-on-error: true
+        run: |
+          if [ -n "$SOLANA_PROOF_KEY" ]; then npm run prove; else echo "no proof key set, skipping"; fi
+        env:
+          SOLANA_PROOF_KEY: ${{ secrets.SOLANA_PROOF_KEY }}
+          SOLANA_RPC_URL: ${{ vars.SOLANA_RPC_URL || 'https://api.devnet.solana.com' }}
+      - name: save the new data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data site/og.png data
+          git commit -m "data $(date -u +%Y-%m-%dT%H:%MZ)" || echo "nothing new"
+          git push
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
