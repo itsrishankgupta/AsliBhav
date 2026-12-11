@@ -1,0 +1,452 @@
+{
+ "takenAt": "2026-12-10T18:07:18.360Z",
+ "coingeckoApi": "analyst",
+ "india": {
+  "real": {
+   "usdt": 92.72363425998071,
+   "usdc": 92.73960922076381
+  },
+  "usdt": [
+   {
+    "name": "CoinDCX",
+    "price": 101.58,
+    "tradedAt": "2026-12-10T18:05:51+00:00",
+    "bid": 101.56,
+    "ask": 101.58
+   },
+   {
+    "name": "WazirX",
+    "price": 100.96,
+    "tradedAt": "2026-12-10T18:04:42+00:00",
+    "bid": 100.35,
+    "ask": 100.96
+   }
+  ],
+  "usdc": [
+   {
+    "name": "CoinDCX",
+    "price": 101.22821,
+    "tradedAt": "2026-12-10T17:54:47+00:00",
+    "bid": 101.22619,
+    "ask": 101.68109
+   },
+   {
+    "name": "WazirX",
+    "price": 100.5,
+    "tradedAt": "2026-12-10T16:54:47+00:00",
+    "bid": 100.99,
+    "ask": 102.5
+   },
+   {
+    "name": "Coinbase",
+    "price": 102.499,
+    "tradedAt": "2026-12-10T18:05:20+00:00",
+    "bid": 101.653,
+    "ask": 102.4
+   }
+  ],
+  "gapPct": 9.551,
+  "sbi": {
+   "ttBuy": 92.35,
+   "ttSell": 93.2,
+   "date": "10-12-2026",
+   "time": "2:40 PM"
+  },
+  "apps": {
+   "100": [
+    {
+     "name": "WorldRemit",
+     "fee": 0.99,
+     "rate": 92.9742163306,
+     "received": 9205.38
+    },
+    {
+     "name": "Western Union",
+     "fee": 1.99,
+     "rate": 92.305622978,
+     "received": 9046.87
+    },
+    {
+     "name": "Wells Fargo",
+     "fee": 0,
+     "rate": 89.869071161,
+     "received": 8986.91
+    },
+    {
+     "name": "Xoom",
+     "fee": 2.99,
+     "rate": 92.2808786382,
+     "received": 8952.17
+    },
+    {
+     "name": "Remitly",
+     "fee": 3.99,
+     "rate": 92.3969727702,
+     "received": 8871.03
+    },
+    {
+     "name": "Wise",
+     "fee": 7.5,
+     "rate": 92.7783,
+     "received": 8581.99
+    },
+    {
+     "name": "Chase (US)",
+     "fee": 5,
+     "rate": 89.9942048282,
+     "received": 8549.45
+    }
+   ],
+   "500": [
+    {
+     "name": "WorldRemit",
+     "fee": 0.99,
+     "rate": 92.9742163306,
+     "received": 46395.06
+    },
+    {
+     "name": "Western Union",
+     "fee": 0,
+     "rate": 92.305622978,
+     "received": 46152.81
+    },
+    {
+     "name": "Remitly",
+     "fee": 3.99,
+     "rate": 92.3969727702,
+     "received": 45829.82
+    },
+    {
+     "name": "Xoom",
+     "fee": 3.49,
+     "rate": 92.2808786382,
+     "received": 45818.38
+    },
+    {
+     "name": "Wise",
+     "fee": 9.18,
+     "rate": 92.7783,
+     "received": 45537.45
+    },
+    {
+     "name": "Wells Fargo",
+     "fee": 0,
+     "rate": 89.8681008588,
+     "received": 44934.05
+    },
+    {
+     "name": "Chase (US)",
+     "fee": 5,
+     "rate": 89.9942048282,
+     "received": 44547.13
+    },
+    {
+     "name": "OFX",
+     "fee": 5,
+     "rate": 89.6830530549,
+     "received": 44393.11
+    }
+   ],
+   "1000": [
+    {
+     "name": "WorldRemit",
+     "fee": 0.99,
+     "rate": 92.9742163306,
+     "received": 92882.17
+    },
+    {
+     "name": "Remitly",
+     "fee": 0,
+     "rate": 92.3969727702,
+     "received": 92396.97
+    },
+    {
+     "name": "Western Union",
+     "fee": 0,
+     "rate": 92.305622978,
+     "received": 92305.62
+    },
+    {
+     "name": "Xoom",
+     "fee": 0,
+     "rate": 92.2808786382,
+     "received": 92280.88
+    },
+    {
+     "name": "Wise",
+     "fee": 11.27,
+     "rate": 92.785,
+     "received": 91739.31
+    },
+    {
+     "name": "Wells Fargo",
+     "fee": 0,
+     "rate": 89.8681008588,
+     "received": 89868.1
+    },
+    {
+     "name": "Chase (US)",
+     "fee": 5,
+     "rate": 89.9942048282,
+     "received": 89544.23
+    },
+    {
+     "name": "OFX",
+     "fee": 5,
+     "rate": 89.6830530549,
+     "received": 89234.64
+    }
+   ],
+   "2500": [
+    {
+     "name": "WorldRemit",
+     "fee": 0.99,
+     "rate": 93.0675233773,
+     "received": 232576.67
+    },
+    {
+     "name": "Western Union",
+     "fee": 0,
+     "rate": 92.3983387679,
+     "received": 230995.85
+    },
+    {
+     "name": "Remitly",
+     "fee": 0,
+     "rate": 92.3969727702,
+     "received": 230992.43
+    },
+    {
+     "name": "Xoom",
+     "fee": 0,
+     "rate": 92.146775802,
+     "received": 230366.94
+    },
+    {
+     "name": "Wise",
+     "fee": 17.53,
+     "rate": 92.7783,
+     "received": 230319.35
+    },
+    {
+     "name": "Wells Fargo",
+     "fee": 0,
+     "rate": 89.8599887903,
+     "received": 224649.97
+    },
+    {
+     "name": "Chase (US)",
+     "fee": 5,
+     "rate": 89.9942048282,
+     "received": 224535.54
+    },
+    {
+     "name": "OFX",
+     "fee": 5,
+     "rate": 89.6830530549,
+     "received": 223759.22
+    }
+   ]
+  }
+ },
+ "countries": [
+  {
+   "id": "in",
+   "name": "India",
+   "fiat": "inr",
+   "sym": "₹",
+   "dp": 2,
+   "note": null,
+   "real": 92.72363425998071,
+   "venues": [
+    {
+     "name": "CoinDCX",
+     "price": 101.58,
+     "tradedAt": "2026-12-10T18:05:51+00:00",
+     "bid": 101.56,
+     "ask": 101.58
+    },
+    {
+     "name": "WazirX",
+     "price": 100.96,
+     "tradedAt": "2026-12-10T18:04:42+00:00",
+     "bid": 100.35,
+     "ask": 100.96
+    }
+   ],
+   "gapPct": 9.551
+  },
+  {
+   "id": "ar",
+   "name": "Argentina",
+   "fiat": "ars",
+   "sym": "ARS ",
+   "dp": 2,
+   "note": "Compared with CoinGecko's peso rate, not the official wholesale rate yet.",
+   "real": 1626.8753712410257,
+   "venues": [
+    {
+     "name": "Bitso",
+     "price": 1751.9,
+     "tradedAt": "2026-12-10T18:05:55+00:00"
+    }
+   ],
+   "gapPct": 7.685
+  },
+  {
+   "id": "kr",
+   "name": "South Korea",
+   "fiat": "krw",
+   "sym": "₩",
+   "dp": 0,
+   "note": null,
+   "real": 1332.0790154597519,
+   "venues": [
+    {
+     "name": "Upbit",
+     "price": 1355,
+     "tradedAt": "2026-12-10T18:05:55+00:00"
+    },
+    {
+     "name": "Bithumb",
+     "price": 1355,
+     "tradedAt": "2026-12-10T18:05:53+00:00"
+    }
+   ],
+   "gapPct": 1.721
+  },
+  {
+   "id": "mx",
+   "name": "Mexico",
+   "fiat": "mxn",
+   "sym": "MX$",
+   "dp": 2,
+   "note": null,
+   "real": 19.99781603550189,
+   "venues": [
+    {
+     "name": "Bitso",
+     "price": 19.985,
+     "tradedAt": "2026-12-10T18:05:55+00:00"
+    }
+   ],
+   "gapPct": -0.064
+  },
+  {
+   "id": "tr",
+   "name": "Turkey",
+   "fiat": "try",
+   "sym": "₺",
+   "dp": 2,
+   "note": null,
+   "real": 51.08880713383887,
+   "venues": [
+    {
+     "name": "BtcTurk",
+     "price": 51.067,
+     "tradedAt": "2026-12-10T18:05:56+00:00"
+    }
+   ],
+   "gapPct": -0.043
+  }
+ ],
+ "sources": [
+  {
+   "what": "CoinGecko simple price",
+   "url": "https://pro-api.coingecko.com/api/v3/simple/price?ids=tether,usd-coin&vs_currencies=inr,ars,krw,mxn,try&precision=full&include_last_updated_at=true",
+   "at": "2026-12-10T18:07:13.208Z",
+   "sha256": "8dbb3ba9ae82b9f5d6394cbd639dc63c2e4f1ff77609a64db752626179e583ec"
+  },
+  {
+   "what": "CoinGecko tether tickers on coindcx",
+   "url": "https://pro-api.coingecko.com/api/v3/coins/tether/tickers?exchange_ids=coindcx&order=volume_desc",
+   "at": "2026-12-10T18:07:13.564Z",
+   "sha256": "b2dd49971c77fd097f94f0a10261ffd2f8be8c34e43ca4dc760bc948afe56e12"
+  },
+  {
+   "what": "CoinGecko tether tickers on wazirx",
+   "url": "https://pro-api.coingecko.com/api/v3/coins/tether/tickers?exchange_ids=wazirx&order=volume_desc",
+   "at": "2026-12-10T18:07:13.953Z",
+   "sha256": "f12d65eaee9bd39d2b7240d7ba453b7bf9beba2066323375f14d1bec727309cc"
+  },
+  {
+   "what": "CoinGecko tether tickers on bitso",
+   "url": "https://pro-api.coingecko.com/api/v3/coins/tether/tickers?exchange_ids=bitso&order=volume_desc",
+   "at": "2026-12-10T18:07:14.328Z",
+   "sha256": "c9ae80fc8a4ee0d9021e8dd0958321a9cfd02ae46cbf6332e88ed6dc8a836f92"
+  },
+  {
+   "what": "CoinGecko tether tickers on upbit",
+   "url": "https://pro-api.coingecko.com/api/v3/coins/tether/tickers?exchange_ids=upbit&order=volume_desc",
+   "at": "2026-12-10T18:07:15.179Z",
+   "sha256": "9c625d4f16458ca0cadf080ebd9367684aee062926ade4ea9a433b65bbebd7b9"
+  },
+  {
+   "what": "CoinGecko tether tickers on bithumb",
+   "url": "https://pro-api.coingecko.com/api/v3/coins/tether/tickers?exchange_ids=bithumb&order=volume_desc",
+   "at": "2026-12-10T18:07:15.543Z",
+   "sha256": "dc2e1e4254a90c51e5144445e3531bc3c175811f5d37de63eb8e58cae4c52ffa"
+  },
+  {
+   "what": "CoinGecko tether tickers on btcturk",
+   "url": "https://pro-api.coingecko.com/api/v3/coins/tether/tickers?exchange_ids=btcturk&order=volume_desc",
+   "at": "2026-12-10T18:07:15.973Z",
+   "sha256": "53a8dca4438134336859a7cccd42e0748d91aca7c87af5f6fb948d051d6c973f"
+  },
+  {
+   "what": "CoinGecko usd-coin tickers on Indian exchanges",
+   "url": "https://pro-api.coingecko.com/api/v3/coins/usd-coin/tickers?exchange_ids=coindcx,wazirx,gdax&order=volume_desc",
+   "at": "2026-12-10T18:07:16.320Z",
+   "sha256": "f5c4bf3380c880bfdf9bfe1ebc1e6befeb42996e4d09863b7a00dc3433fd53c0"
+  },
+  {
+   "what": "CoinDCX ticker",
+   "url": "https://api.coindcx.com/exchange/ticker",
+   "at": "2026-12-10T18:07:16.416Z",
+   "sha256": "c4758f8df58d9df36bc5a7c8e31b320be7416230bdea7609392eea0f819ead8b"
+  },
+  {
+   "what": "WazirX tickers",
+   "url": "https://api.wazirx.com/sapi/v1/tickers/24hr",
+   "at": "2026-12-10T18:07:16.643Z",
+   "sha256": "b4fd2ad419a7eddacf4561bed03df90935396dc39dd1f9ecacc86c43e5a90255"
+  },
+  {
+   "what": "Coinbase USDC-INR ticker",
+   "url": "https://api.exchange.coinbase.com/products/USDC-INR/ticker",
+   "at": "2026-12-10T18:07:16.986Z",
+   "sha256": "af4fc7c6214d3371ffc740b2bff83f955b1276d96f9d8381f533394c53ece056"
+  },
+  {
+   "what": "SBI forex card rates PDF",
+   "url": "https://sbi.bank.in/documents/16012/1400784/FOREX_CARD_RATES.pdf",
+   "at": "2026-12-10T18:07:17.343Z",
+   "sha256": "6b87c0ae754468a86712d7281f4975f21772c91472ff5a625a4a2a145da32418"
+  },
+  {
+   "what": "Wise comparison for $100",
+   "url": "https://api.wise.com/v4/comparisons/?sourceCurrency=USD&targetCurrency=INR&sendAmount=100",
+   "at": "2026-12-10T18:07:17.732Z",
+   "sha256": "74e26adf3a0feac11a2bfd04138e33ed8c6c6ea7d16cef0861b21922c72b7aa4"
+  },
+  {
+   "what": "Wise comparison for $500",
+   "url": "https://api.wise.com/v4/comparisons/?sourceCurrency=USD&targetCurrency=INR&sendAmount=500",
+   "at": "2026-12-10T18:07:17.956Z",
+   "sha256": "8c6144ead759bee492fece27813e2692ed8233ec5edd84875aa1a16164b078a1"
+  },
+  {
+   "what": "Wise comparison for $1000",
+   "url": "https://api.wise.com/v4/comparisons/?sourceCurrency=USD&targetCurrency=INR&sendAmount=1000",
+   "at": "2026-12-10T18:07:18.126Z",
+   "sha256": "4a32e5050601d9114c27d293f4619ccbd273f280c12c0d7491f7c2385f62b12f"
+  },
+  {
+   "what": "Wise comparison for $2500",
+   "url": "https://api.wise.com/v4/comparisons/?sourceCurrency=USD&targetCurrency=INR&sendAmount=2500",
+   "at": "2026-12-10T18:07:18.359Z",
+   "sha256": "3030bf6d34f49200065087849c414befe4445c3e4f95550e0321be0f22d1f196"
+  }
+ ],
+ "problems": []
+}
