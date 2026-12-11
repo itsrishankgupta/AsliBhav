@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dollar Ka Daam: get more rupees for your dollars</title>
+<meta name="description" content="What a digital dollar really costs in India today, and how to get the most rupees for your dollars. Updated every hour with CoinGecko data.">
+<link rel="icon" href="img/daam.svg" type="image/svg+xml">
+<!-- link previews. the image is redrawn every hour with the live numbers -->
+<meta property="og:title" content="Dollar Ka Daam: what a digital dollar really costs in India">
+<meta property="og:description" content="Paid in USDC? See how many more rupees you get in India than at the bank, after fees and tax. Updated every hour.">
+<meta property="og:image" content="https://itsrishankgupta.github.io/DollarKaDaam/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tag" viewBox="0 0 120 160">
+    <path d="M60 40 C54 22 64 8 82 10 C96 12 98 26 88 30" stroke="#f2a516" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <path d="M60 28 L95 58 Q99 62 99 68 L99 132 Q99 146 85 146 L35 146 Q21 146 21 132 L21 68 Q21 62 25 58 Z" fill="#0e0e0e"/>
+    <circle cx="60" cy="52" r="6.5" style="fill: var(--hole, #f3f2ef)"/>
+    <circle cx="46" cy="88" r="11" fill="#fff"/><circle cx="74" cy="88" r="11" fill="#fff"/>
+    <circle cx="48" cy="90" r="5" fill="#0e0e0e"/><circle cx="76" cy="90" r="5" fill="#0e0e0e"/>
+    <path d="M51 112 Q60 119 69 112" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M46 146 L44 157 M74 146 L76 157" stroke="#f2a516" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="tag-alarm" viewBox="0 0 120 160">
+    <path d="M60 40 C56 20 60 6 70 4 M60 40 C64 20 76 10 90 12" stroke="#f2a516" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <path d="M60 28 L95 58 Q99 62 99 68 L99 132 Q99 146 85 146 L35 146 Q21 146 21 132 L21 68 Q21 62 25 58 Z" fill="#0e0e0e"/>
+    <circle cx="60" cy="52" r="6.5" style="fill: var(--hole, #f3f2ef)"/>
+    <circle cx="46" cy="88" r="13" fill="#fff"/><circle cx="74" cy="88" r="13" fill="#fff"/>
+    <circle cx="46" cy="88" r="3.4" fill="#0e0e0e"/><circle cx="74" cy="88" r="3.4" fill="#0e0e0e"/>
+    <path d="M34 70 Q46 60 57 68 M63 68 Q74 60 86 70" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="60" cy="116" rx="6" ry="7.5" fill="#fff"/>
+    <path d="M46 146 L42 157 M74 146 L78 157" stroke="#f2a516" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<div class="wrap">
+
+<header class="top">
+  <a class="logo" href="./"><svg viewBox="0 0 120 160" aria-hidden="true"><use href="#tag"/></svg>Dollar Ka Daam</a>
+  <a class="pill soft" href="method.html">How we measure</a>
+</header>
+
+<p class="updated" id="updated">Loading today's numbers...</p>
+
+<div class="hero">
+  <div class="hero-main">
+    <div class="seg" id="seg" role="group" aria-label="What are you doing?">
+      <button type="button" data-mode="paid" aria-pressed="true">I got paid in dollars</button>
+      <button type="button" data-mode="buy" aria-pressed="false">I'm buying crypto</button>
+    </div>
+    <h1 id="headline">&nbsp;</h1>
+    <p class="lede" id="lede"></p>
+
+    <section class="card calc" aria-label="Your money">
+      <label class="amount"><span class="cur" id="amtCur">$</span><input id="amt" inputmode="numeric" autocomplete="off" aria-label="Amount"></label>
+      <p class="hint muted" id="hint"></p>
+      <div class="compare">
+        <div class="tile"><span id="t1l"></span><b id="t1v"></b></div>
+        <div class="tile dark"><span id="t2l"></span><b id="t2v"></b></div>
+      </div>
+      <div class="diffrow"><span class="gappill" id="diff"></span></div>
+      <h3 id="listTitle"></h3>
+      <ol class="routes" id="routes"></ol>
+      <button class="pill soft" id="more" type="button" style="margin-top:10px"></button>
+      <p class="note" id="note2"><b>Before you send:</b> check that the exchange's deposit screen offers the Solana network for USDC. Sending on the wrong network can lose the money. We couldn't confirm Solana deposits for CoinDCX or WazirX.</p>
+      <p class="note" id="note"></p>
+    </section>
+  </div>
+
+  <aside class="hero-side">
+    <div class="why-head">
+      <h2>Why the difference?</h2>
+      <p class="sub">On Indian exchanges a digital dollar costs more than it's really worth. Here's today's board.</p>
+    </div>
+    <nav class="countries" id="countries" aria-label="Pick a country"></nav>
+    <div class="board" role="group" aria-label="Today's rate board">
+      <div class="card">
+        <div class="lbl muted">Real value</div>
+        <div class="big" id="realBig"></div>
+        <div class="src muted">CoinGecko</div>
+      </div>
+      <div class="card black">
+        <svg class="mascot-perch" id="perch" viewBox="0 0 120 160" aria-hidden="true"><use href="#tag"/></svg>
+        <div class="lbl muted" id="localLbl">In India</div>
+        <div class="big" id="localBig"></div>
+        <div class="src muted" id="localSrc"></div>
+        <div class="gappill" id="gapPill"></div>
+      </div>
+    </div>
+    <div class="boardline" id="boardLine"></div>
+    <div class="card stats" id="stats">
+      <div class="stats-row">
+        <div class="stat"><b id="sToday"></b><span>today on CoinDCX</span></div>
+        <div class="stat"><b id="s30"></b><span>last 30 days</span></div>
+        <div class="stat"><b id="sYear"></b><span>a year ago</span></div>
+      </div>
+      <div class="track" aria-hidden="true"><i id="trackFill"></i><em id="trackPeak"></em></div>
+      <div class="track-note"><span>0%</span><span id="peakNote"></span></div>
+    </div>
+    <button class="pill black big share" id="share" type="button">Share today's board</button>
+  </aside>
+</div>
+
+<section class="card gapcard">
+  <h2>The gap, last 12 months</h2>
+  <p class="sub" id="chartSub">How much more a digital dollar (USDT) cost on CoinDCX than its real value, every day. CoinDCX has the longest record. The gap moves a lot, so the day you cash out matters.</p>
+  <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
+  <details id="monthsBox"><summary>See it month by month</summary><table id="months"><thead><tr><th>Month</th><th class="num">Average gap</th></tr></thead><tbody></tbody></table></details>
+  <div class="soon" id="chartSoon" hidden>The 1-year chart covers India only.</div>
+</section>
+
+<div class="pair">
+  <section class="card">
+    <h2>Other countries right now</h2>
+    <p class="sub">The same gap, measured the same way, on each country's big exchange.</p>
+    <table class="ctry" id="ctry"><tbody></tbody></table>
+    <p class="note" id="ctryNote"></p>
+  </section>
+  <div class="stack">
+    <section class="card alert" id="alertCard" hidden>
+      <svg viewBox="0 0 120 160" aria-hidden="true"><use href="#tag-alarm"/></svg>
+      <div>
+        <h2>Don't check every day</h2>
+        <p class="sub" id="alertText"></p>
+        <a class="pill black" id="alertBtn" target="_blank" rel="noopener">Join the Telegram channel</a>
+        <p class="note" id="alertLast"></p>
+      </div>
+    </section>
+    <section class="card how" id="how">
+      <h2>Can you trust these numbers?</h2>
+      <p>Real value is CoinGecko's price of the dollar coin in rupees, which follows the official rate. The India price is what Indian exchanges pay or ask right now. Fees and tax are estimates, and we list what we can't measure.</p>
+      <p id="proofLine">Every hour we save each raw response with its fingerprint (SHA-256). Each day's fingerprints go on Solana, so nobody can quietly change them later, us included.</p>
+      <button class="pill black" type="button" id="verifyBtn">Check the latest proof yourself</button>
+      <ol class="checks" id="checks"></ol>
+      <p class="links"><a href="method.html">Method and limits</a> <a href="verify.html">Every daily proof</a></p>
+    </section>
+  </div>
+</div>
+
+<footer>
+  <div>Data by <a href="https://www.coingecko.com/en/api">CoinGecko API</a>. India prices from CoinDCX, WazirX and Coinbase (last trades via CoinGecko, buy and sell prices from each exchange). Bank rate from SBI. Transfer app quotes from Wise's comparison.</div>
+  <div class="links"><a href="method.html">Method and limits</a> <a href="verify.html">Proof on Solana</a> <a href="method.html#data">Raw data and embed</a> <a href="https://github.com/itsrishankgupta/DollarKaDaam">Code</a></div>
+  <div>Not financial or tax advice.</div>
+  <div>Made by Rishank Gupta</div>
+</footer>
+
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
