@@ -1,0 +1,23 @@
+const today = await fetch("data/today.json").then((r) => r.json());
+const tb = document.querySelector("#sources tbody");
+const when = new Date(today.takenAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+document.getElementById("srcSub").textContent = `${today.sources.length} sources fetched ${when} IST. API keys are sent in headers, so they never appear in these URLs.`;
+for (const s of today.sources) {
+  const tr = document.createElement("tr");
+  const what = document.createElement("td");
+  const a = document.createElement("a");
+  a.href = s.url;
+  a.textContent = s.what;
+  a.target = "_blank";
+  a.rel = "noopener";
+  what.appendChild(a);
+  const at = document.createElement("td");
+  at.textContent = s.at.slice(11, 19);
+  const h = document.createElement("td");
+  const c = document.createElement("code");
+  c.textContent = s.sha256.slice(0, 16) + "...";
+  c.title = s.sha256;
+  h.appendChild(c);
+  tr.append(what, at, h);
+  tb.appendChild(tr);
+}

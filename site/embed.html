@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>India's digital dollar gap, last 12 months: Dollar Ka Daam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>body { background: #fff; }</style>
+</head>
+<body>
+<div class="embed">
+  <h1 id="title">How much more a digital dollar costs in India</h1>
+  <p class="sub" id="sub">USDT on CoinDCX vs its real value, every day for a year.</p>
+  <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
+  <footer>Data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a>. Live numbers at <a href="./" target="_blank" rel="noopener">Dollar Ka Daam</a>.</footer>
+</div>
+<script type="module">
+import { drawChart, seriesFrom } from "./js/chart.js";
+const [today, hist] = await Promise.all([fetch("data/today.json").then((r) => r.json()), fetch("data/history-in.json").then((r) => r.json())]);
+const series = seriesFrom(hist, today);
+const now = series.at(-1)[4];
+document.getElementById("title").textContent = `A digital dollar costs ${now.toFixed(1)}% more in India today`;
+const draw = () => drawChart(document.getElementById("chart"), document.getElementById("tip"), series);
+draw();
+let t;
+addEventListener("resize", () => { clearTimeout(t); t = setTimeout(draw, 120); });
+</script>
+</body>
+</html>

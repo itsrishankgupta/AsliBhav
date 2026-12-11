@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How we measure, and what we can't: Dollar Ka Daam</title>
+<meta name="description" content="Every source, every formula, and the limits of Dollar Ka Daam's numbers.">
+<link rel="icon" href="img/daam.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tag" viewBox="0 0 120 160">
+    <path d="M60 40 C54 22 64 8 82 10 C96 12 98 26 88 30" stroke="#f2a516" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <path d="M60 28 L95 58 Q99 62 99 68 L99 132 Q99 146 85 146 L35 146 Q21 146 21 132 L21 68 Q21 62 25 58 Z" fill="#0e0e0e"/>
+    <circle cx="60" cy="52" r="6.5" style="fill: var(--hole, #f3f2ef)"/>
+    <circle cx="46" cy="88" r="11" fill="#fff"/><circle cx="74" cy="88" r="11" fill="#fff"/>
+    <circle cx="48" cy="90" r="5" fill="#0e0e0e"/><circle cx="76" cy="90" r="5" fill="#0e0e0e"/>
+    <path d="M51 112 Q60 119 69 112" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M46 146 L44 157 M74 146 L76 157" stroke="#f2a516" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="tag-alarm" viewBox="0 0 120 160">
+    <path d="M60 40 C56 20 60 6 70 4 M60 40 C64 20 76 10 90 12" stroke="#f2a516" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <path d="M60 28 L95 58 Q99 62 99 68 L99 132 Q99 146 85 146 L35 146 Q21 146 21 132 L21 68 Q21 62 25 58 Z" fill="#0e0e0e"/>
+    <circle cx="60" cy="52" r="6.5" style="fill: var(--hole, #f3f2ef)"/>
+    <circle cx="46" cy="88" r="13" fill="#fff"/><circle cx="74" cy="88" r="13" fill="#fff"/>
+    <circle cx="46" cy="88" r="3.4" fill="#0e0e0e"/><circle cx="74" cy="88" r="3.4" fill="#0e0e0e"/>
+    <path d="M34 70 Q46 60 57 68 M63 68 Q74 60 86 70" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="60" cy="116" rx="6" ry="7.5" fill="#fff"/>
+    <path d="M46 146 L42 157 M74 146 L78 157" stroke="#f2a516" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<div class="wrap doc">
+
+<header class="top">
+  <a class="logo" href="./"><svg viewBox="0 0 120 160" aria-hidden="true"><use href="#tag"/></svg>Dollar Ka Daam</a>
+  <a class="pill soft" href="./">Today's numbers</a>
+</header>
+
+<h1>How we measure, and what we can't</h1>
+<p class="lede">Every number on Dollar Ka Daam comes from a public source we fetch every hour. Here is each source, the maths, and the things we know we get wrong.</p>
+
+<section class="card">
+  <h2>The gap</h2>
+  <p><b>Real value</b> is CoinGecko's price of USDT (and USDC) in rupees. It follows the official dollar rate.</p>
+  <p><b>India price</b> depends on the question:</p>
+  <ul>
+    <li>For the gap on the board, the stats and the 1-year chart, we use the last trade of USDT for rupees on CoinDCX, from CoinGecko. CoinDCX has the longest history, so today's number and last year's are measured the same way.</li>
+    <li>For "what do I get", we use each exchange's live order book from its own API. When you sell, you get the best buyer's price (the bid). When you buy, you pay the best seller's price (the ask). We never use the last trade for this, because nobody can sell at an old price.</li>
+  </ul>
+  <div class="formula">gap = India price / real value, minus 1</div>
+</section>
+
+<section class="card">
+  <h2>What you'd get for your dollars</h2>
+  <h3>Selling USDC on an Indian exchange</h3>
+  <div class="formula">rupees = dollars x bid, minus the fee, minus tax<br>fee = dollars x bid x fee rate<br>tax = 31.2% x (dollars x bid, minus dollars x real value)</div>
+  <p>India taxes crypto gains at 30% plus 4% cess. Only the cost of the coin can be deducted, not fees. We assume your USDC cost what it was really worth today, as if you got paid recently. If you got it when the rupee was stronger, your gain and tax are a bit higher. The 1% TDS is held back on the sale, but you get it back when you file, so we don't count it as lost.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Exchange</th><th>Fee we use</th><th>Where it comes from</th></tr></thead>
+    <tbody>
+      <tr><td>WazirX</td><td class="num">0.472%</td><td>Read live every hour from WazirX's public market status API. It already includes tax.</td></tr>
+      <tr><td>CoinDCX</td><td class="num">0.59%</td><td>0.5% plus 18% GST, from CoinDCX's fee page for the lowest tier. We couldn't confirm the page is current.</td></tr>
+      <tr><td>Coinbase</td><td class="num">0.708%</td><td>Our guess: 0.6% plus 18% GST. Coinbase doesn't publish a fee for Indian retail users that we could find.</td></tr>
+    </tbody>
+  </table></div>
+  <p>We also read Coinbase's public status page every hour. If an open notice says rupee withdrawals are unavailable, Coinbase gets a "cash-out down" tag and the headline uses the best exchange you can actually cash out from. Any other open notice about rupees, like slow withdrawals, is quoted next to Coinbase in Coinbase's own words.</p>
+  <h3>Bank wire</h3>
+  <div class="formula">rupees = dollars x SBI's TT buy rate</div>
+  <p>From SBI's daily forex card rate sheet. This is before any bank charges.</p>
+  <h3>Transfer apps</h3>
+  <div class="formula">rupees = (dollars, minus the app's fee) x the app's rate</div>
+  <p>From Wise's public price comparison, which lists Wise and other providers. We ask it about $100, $500, $1,000 and $2,500, and use the quote for the amount closest to yours.</p>
+  <h3>Buying USDT with rupees</h3>
+  <div class="formula">USDT you get = rupees / ask<br>the extra = rupees, minus (USDT you get x real value)</div>
+  <p>Before exchange fees and TDS.</p>
+</section>
+
+<section class="card">
+  <h2>The 1-year chart</h2>
+  <p>Each day is CoinDCX's daily close for USDT in rupees, compared with CoinGecko's USDT price in rupees at the moment that day closed (00:00 UTC the next day). CoinGecko's daily history comes from <code>/coins/tether/market_chart</code>. The last point on the chart is the live number.</p>
+  <p>The chart before 10 Dec 2026 comes from CoinDCX's and CoinGecko's history, not from our own hourly snapshots. Our snapshots, and the proof on Solana, start on 10 Dec 2026.</p>
+</section>
+
+<section class="card">
+  <h2>Other countries</h2>
+  <p>Same gap, measured the same way: the last USDT trade on the biggest exchange CoinGecko lists for that currency, against CoinGecko's real value. Argentina and Mexico use Bitso, South Korea uses Upbit, Turkey uses BtcTurk. These countries get the board only, not the calculator.</p>
+  <p>CoinGecko marks some of these prices as outliers when they're far from the global dollar price. That distance is the gap we're measuring, so we keep a marked price if it traded in the last 2 hours and did more than $100,000 in a day, and the page says it was marked. Thin or old marked prices are dropped. Stale prices are always dropped.</p>
+  <p>Nigeria is left out. CoinGecko's naira rate hasn't moved since about 19 Nov, and the Nigerian exchanges we tried had no USDT prices on CoinGecko.</p>
+</section>
+
+<section class="card">
+  <h2>What we can't measure</h2>
+  <ol class="plain">
+    <li><b>Big amounts.</b> We use the best price on each order book. A big sale eats into lower bids, so you'd get less than we show. We don't read how deep the book is.</li>
+    <li><b>Fees.</b> CoinDCX's fee page may be out of date, and Coinbase's fee is our guess. People who trade a lot pay less.</li>
+    <li><b>Getting your USDC to the exchange.</b> We couldn't confirm that CoinDCX or WazirX accept USDC sent on Solana. WazirX's own API shows SOL deposits switched off. Check the exchange's deposit screen for the Solana network before you send. If it's missing, moving your USDC to another network first costs a fee we don't count.</li>
+    <li><b>Cashing out.</b> We flag an exchange only when its own status page reports a problem. Coinbase is the only one with a public status page we read. A problem at CoinDCX or WazirX wouldn't show here.</li>
+    <li><b>Tax.</b> An estimate. No surcharge (it only hits very high incomes). It doesn't cover GST or FEMA questions that freelancers paid in crypto can have. Ask a CA.</li>
+    <li><b>The bank rate.</b> SBI's sheet says these "card rates for transactions between Rs. 10 lakhs and Rs. 20 lakhs" are "to be used as reference rates". For smaller amounts it says to contact a branch. Your bank may give a lower rate and charge a fee, so the real bank number is usually a little worse than ours.</li>
+    <li><b>Transfer apps.</b> The quotes are for sending from a US bank account, and only for four amounts.</li>
+    <li><b>Missed hours.</b> GitHub's scheduler sometimes runs late or skips an hour. A missed hour has no snapshot. We never fill it in. The page says so when its numbers are more than 3 hours old.</li>
+    <li><b>Other countries.</b> Last trade only, not live buy and sell prices. Argentina is compared with CoinGecko's peso rate, not the official wholesale rate.</li>
+    <li><b>The proof.</b> It shows we haven't changed a snapshot since that day went on Solana. It can't show that a source sent us the right number. The source URLs are in every snapshot, so you can compare.</li>
+  </ol>
+</section>
+
+<section class="card">
+  <h2>Sources in the latest snapshot</h2>
+  <p class="sub" id="srcSub">Loading...</p>
+  <div class="tablewrap"><table id="sources"><thead><tr><th>What</th><th>Fetched (UTC)</th><th>SHA-256 of the raw response</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section class="card" id="data">
+  <h2>Raw data and embed</h2>
+  <p>Everything is plain JSON on this site. No key, no sign-up.</p>
+  <div class="tablewrap"><table>
+    <tbody>
+      <tr><td><a href="data/today.json">data/today.json</a></td><td>The latest snapshot, with every source's URL, fetch time and SHA-256</td></tr>
+      <tr><td>data/snapshots/<i>day</i>/<i>time</i>Z.json</td><td>Every hourly snapshot since 10 Dec 2026</td></tr>
+      <tr><td>data/snapshots/<i>day</i>/manifest.json</td><td>The list of a day's snapshots and their SHA-256, the thing we put on Solana</td></tr>
+      <tr><td><a href="data/history-in.json">data/history-in.json</a></td><td>India, one row a day for a year: day, CoinDCX close, WazirX close, real value, gap %</td></tr>
+      <tr><td><a href="data/proofs.json">data/proofs.json</a></td><td>Every proof on Solana, with the transaction</td></tr>
+      <tr><td><a href="og.png">og.png</a></td><td>The share image, redrawn every hour</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Put the chart on your site</h3>
+<pre><code>&lt;iframe src="https://itsrishankgupta.github.io/DollarKaDaam/embed.html"
+  width="100%" height="400" style="border:0" loading="lazy"
+  title="India's digital dollar gap"&gt;&lt;/iframe&gt;</code></pre>
+  <p><a href="embed.html">See the embed</a></p>
+</section>
+
+<footer>
+  <div>Data by <a href="https://www.coingecko.com/en/api">CoinGecko API</a>.</div>
+  <div class="links"><a href="./">Today's numbers</a> <a href="method.html">Method and limits</a> <a href="verify.html">Proof on Solana</a> <a href="https://github.com/itsrishankgupta/DollarKaDaam">Code</a></div>
+  <div>Not financial or tax advice.</div>
+</footer>
+
+</div>
+<script type="module" src="js/method-page.js"></script>
+</body>
+</html>
