@@ -1,0 +1,450 @@
+{
+ "takenAt": "2026-12-12T17:17:28.119Z",
+ "coingeckoApi": "analyst",
+ "india": {
+  "real": {
+   "usdt": 92.3415598884119,
+   "usdc": 92.35684514310907
+  },
+  "usdt": [
+   {
+    "name": "CoinDCX",
+    "price": 101.31,
+    "tradedAt": "2026-12-12T17:15:56+00:00",
+    "bid": 101.3,
+    "ask": 101.43
+   },
+   {
+    "name": "WazirX",
+    "price": 101.19,
+    "tradedAt": "2026-12-12T17:15:25+00:00",
+    "bid": 100.76,
+    "ask": 101.19
+   }
+  ],
+  "usdc": [
+   {
+    "name": "CoinDCX",
+    "price": 101.5715,
+    "tradedAt": "2026-12-12T17:14:50+00:00",
+    "bid": 100.87094,
+    "ask": 101.6
+   },
+   {
+    "name": "WazirX",
+    "price": 100.69,
+    "tradedAt": "2026-12-12T16:03:29+00:00",
+    "bid": 100.52,
+    "ask": 102.54
+   },
+   {
+    "name": "Coinbase",
+    "price": 101.919,
+    "tradedAt": "2026-12-12T17:14:51+00:00",
+    "bid": 101.978,
+    "ask": 102.266
+   }
+  ],
+  "gapPct": 9.712,
+  "liveFees": {
+   "WazirX": {
+    "usdt": 0.00472,
+    "usdc": 0.00472
+   }
+  },
+  "depositNetworks": {
+   "WazirX": {
+    "usdc": [
+     {
+      "id": "eth",
+      "name": "Ethereum (ERC20)"
+     }
+    ],
+    "usdt": [
+     {
+      "id": "eth",
+      "name": "Ethereum (ERC20)"
+     },
+     {
+      "id": "trx",
+      "name": "Tron (TRC20)"
+     }
+    ]
+   },
+   "Coinbase": {
+    "usdc": [
+     {
+      "id": "algorand",
+      "name": "Algorand"
+     },
+     {
+      "id": "aptos",
+      "name": "Aptos"
+     },
+     {
+      "id": "arbitrum",
+      "name": "Arbitrum"
+     },
+     {
+      "id": "arc",
+      "name": "Arc"
+     },
+     {
+      "id": "avacchain",
+      "name": "Avalanche C-Chain"
+     },
+     {
+      "id": "base",
+      "name": "Base"
+     },
+     {
+      "id": "ethereum",
+      "name": "Ethereum"
+     },
+     {
+      "id": "hyperliquid",
+      "name": "HyperEVM"
+     },
+     {
+      "id": "monad",
+      "name": "Monad"
+     },
+     {
+      "id": "optimism",
+      "name": "Optimism"
+     },
+     {
+      "id": "polkadot",
+      "name": "Polkadot"
+     },
+     {
+      "id": "polygon",
+      "name": "Polygon"
+     },
+     {
+      "id": "sol",
+      "name": "Solana"
+     },
+     {
+      "id": "sui",
+      "name": "Sui"
+     },
+     {
+      "id": "tempo",
+      "name": "Tempo"
+     },
+     {
+      "id": "unichain",
+      "name": "Unichain"
+     }
+    ]
+   }
+  },
+  "notices": [
+   {
+    "venue": "Coinbase",
+    "title": "INR withdrawals are now available",
+    "since": "2026-11-09T03:07:44.350-08:00",
+    "updated": "2026-12-10T21:00:27.918-08:00",
+    "latest": "Due to delays at our banking partner, your money may take up to 72 hours to reach your bank account. Your funds are safe.",
+    "url": "https://stspg.io/4bfdft1bd8kn",
+    "blocking": false
+   }
+  ],
+  "sbi": {
+   "ttBuy": 92,
+   "ttSell": 92.85,
+   "date": "11-12-2026",
+   "time": "3:06 PM"
+  },
+  "apps": {
+   "100": [
+    {
+     "name": "WorldRemit",
+     "fee": 0.99,
+     "rate": 92.3442,
+     "received": 9143
+    },
+    {
+     "name": "Western Union",
+     "fee": 1.99,
+     "rate": 91.9993,
+     "received": 9016.85
+    },
+    {
+     "name": "Wells Fargo",
+     "fee": 0,
+     "rate": 89.3673583922,
+     "received": 8936.74
+    },
+    {
+     "name": "Xoom",
+     "fee": 2.99,
+     "rate": 91.9953,
+     "received": 8924.46
+    },
+    {
+     "name": "Remitly",
+     "fee": 3.99,
+     "rate": 91.96,
+     "received": 8829.08
+    },
+    {
+     "name": "Wise",
+     "fee": 7.5,
+     "rate": 92.2426,
+     "received": 8532.44
+    },
+    {
+     "name": "Chase (US)",
+     "fee": 5,
+     "rate": 89.3674072808,
+     "received": 8489.9
+    }
+   ],
+   "500": [
+    {
+     "name": "WorldRemit",
+     "fee": 0.99,
+     "rate": 92.3442,
+     "received": 46080.68
+    },
+    {
+     "name": "Western Union",
+     "fee": 0,
+     "rate": 91.9993,
+     "received": 45999.65
+    },
+    {
+     "name": "Xoom",
+     "fee": 3.49,
+     "rate": 91.9953,
+     "received": 45676.59
+    },
+    {
+     "name": "Remitly",
+     "fee": 3.99,
+     "rate": 91.96,
+     "received": 45613.08
+    },
+    {
+     "name": "Wise",
+     "fee": 9.18,
+     "rate": 92.2426,
+     "received": 45274.51
+    },
+    {
+     "name": "Wells Fargo",
+     "fee": 0,
+     "rate": 89.3707446457,
+     "received": 44685.37
+    },
+    {
+     "name": "Chase (US)",
+     "fee": 5,
+     "rate": 89.3674072808,
+     "received": 44236.87
+    },
+    {
+     "name": "OFX",
+     "fee": 5,
+     "rate": 89.1556,
+     "received": 44132.02
+    }
+   ],
+   "1000": [
+    {
+     "name": "WorldRemit",
+     "fee": 0.99,
+     "rate": 92.3442,
+     "received": 92252.78
+    },
+    {
+     "name": "Remitly",
+     "fee": 0,
+     "rate": 92.05,
+     "received": 92050
+    },
+    {
+     "name": "Western Union",
+     "fee": 0,
+     "rate": 91.9993,
+     "received": 91999.3
+    },
+    {
+     "name": "Xoom",
+     "fee": 0,
+     "rate": 91.9953,
+     "received": 91995.3
+    },
+    {
+     "name": "Wise",
+     "fee": 11.27,
+     "rate": 92.2426,
+     "received": 91203.03
+    },
+    {
+     "name": "Wells Fargo",
+     "fee": 0,
+     "rate": 89.3707446457,
+     "received": 89370.74
+    },
+    {
+     "name": "Chase (US)",
+     "fee": 5,
+     "rate": 89.3674072808,
+     "received": 88920.57
+    },
+    {
+     "name": "OFX",
+     "fee": 5,
+     "rate": 89.1556,
+     "received": 88709.82
+    }
+   ],
+   "2500": [
+    {
+     "name": "WorldRemit",
+     "fee": 0.99,
+     "rate": 92.4369,
+     "received": 231000.74
+    },
+    {
+     "name": "Western Union",
+     "fee": 0,
+     "rate": 92.0918,
+     "received": 230229.5
+    },
+    {
+     "name": "Remitly",
+     "fee": 0,
+     "rate": 92.05,
+     "received": 230125
+    },
+    {
+     "name": "Xoom",
+     "fee": 0,
+     "rate": 91.8616,
+     "received": 229654
+    },
+    {
+     "name": "Wise",
+     "fee": 17.53,
+     "rate": 92.2426,
+     "received": 228989.49
+    },
+    {
+     "name": "Wells Fargo",
+     "fee": 0,
+     "rate": 89.3707446457,
+     "received": 223426.86
+    },
+    {
+     "name": "Chase (US)",
+     "fee": 5,
+     "rate": 89.3674072808,
+     "received": 222971.68
+    },
+    {
+     "name": "OFX",
+     "fee": 5,
+     "rate": 89.1556,
+     "received": 222443.22
+    }
+   ]
+  }
+ },
+ "sources": [
+  {
+   "what": "CoinGecko simple price",
+   "url": "https://pro-api.coingecko.com/api/v3/simple/price?ids=tether,usd-coin&vs_currencies=inr&precision=full&include_last_updated_at=true",
+   "at": "2026-12-12T17:17:21.767Z",
+   "sha256": "731fce72e0ae194bb6e1f6b7f78bfd6497472b80e7ef9c14b8b9beca84dfabb1"
+  },
+  {
+   "what": "CoinGecko tether tickers on Indian exchanges",
+   "url": "https://pro-api.coingecko.com/api/v3/coins/tether/tickers?exchange_ids=coindcx,wazirx&order=volume_desc",
+   "at": "2026-12-12T17:17:22.249Z",
+   "sha256": "2ed895f09f813db7733e036fc0d3e817bc6ada25b5df9e5d50307185b1ee1e5c"
+  },
+  {
+   "what": "CoinGecko usd-coin tickers on Indian exchanges",
+   "url": "https://pro-api.coingecko.com/api/v3/coins/usd-coin/tickers?exchange_ids=coindcx,wazirx,gdax&order=volume_desc",
+   "at": "2026-12-12T17:17:22.667Z",
+   "sha256": "9a0277999d32414d845ebff13a08152c66aeb88def35919750a5a2cfd07e20a1"
+  },
+  {
+   "what": "CoinDCX ticker",
+   "url": "https://api.coindcx.com/exchange/ticker",
+   "at": "2026-12-12T17:17:22.982Z",
+   "sha256": "a4350313b8153e82a43ed7a4c0890636e78463a23f6de5ee89d5607cc6ba3af4"
+  },
+  {
+   "what": "WazirX tickers",
+   "url": "https://api.wazirx.com/sapi/v1/tickers/24hr",
+   "at": "2026-12-12T17:17:23.697Z",
+   "sha256": "c9d61cbe511c413c49eb6e28e2ff0df69676cc2e5082265334df565852762cb0"
+  },
+  {
+   "what": "Coinbase USDC-INR ticker",
+   "url": "https://api.exchange.coinbase.com/products/USDC-INR/ticker",
+   "at": "2026-12-12T17:17:24.062Z",
+   "sha256": "904abcf6d95c8cd5dfebdb3b9766c3c8b76b9d3b9674c497aed5b9c61d782ce5"
+  },
+  {
+   "what": "WazirX market status (fees)",
+   "url": "https://api.wazirx.com/api/v2/market-status",
+   "at": "2026-12-12T17:17:24.275Z",
+   "sha256": "73e480aa92d602c3c546d8d5a21dbf233cca564c34e80d11acbde5d436e7b2ce"
+  },
+  {
+   "what": "WazirX market status v3 (deposit networks)",
+   "url": "https://api.wazirx.com/api/v3/market-status",
+   "at": "2026-12-12T17:17:24.848Z",
+   "sha256": "d2835798d8c7330b71069db68aa1df2b68d0e0eb46cc38e425d5993a9da777f9"
+  },
+  {
+   "what": "Coinbase USDC networks",
+   "url": "https://api.exchange.coinbase.com/currencies/USDC",
+   "at": "2026-12-12T17:17:25.123Z",
+   "sha256": "5cfeed9679fe6f50161719c534691d565b45c5123b0e37cb1c6e2e04c6242c6c"
+  },
+  {
+   "what": "Coinbase status, open incidents",
+   "url": "https://status.coinbase.com/api/v2/incidents/unresolved.json",
+   "at": "2026-12-12T17:17:26.368Z",
+   "sha256": "03e6e25df87b982cfed56e2342cc5c5cceed59b0dcb3c5befa4b9a0832839016"
+  },
+  {
+   "what": "SBI forex card rates PDF",
+   "url": "https://sbi.bank.in/documents/16012/1400784/FOREX_CARD_RATES.pdf",
+   "at": "2026-12-12T17:17:26.953Z",
+   "sha256": "ba6c63a8a6edcbf0fd65a3574adf9277344d1d9e322ebc1545de322fdcc5b1bc"
+  },
+  {
+   "what": "Wise comparison for $100",
+   "url": "https://api.wise.com/v4/comparisons/?sourceCurrency=USD&targetCurrency=INR&sendAmount=100",
+   "at": "2026-12-12T17:17:27.362Z",
+   "sha256": "34bf59aa9ba746bf9139f5b9626af5b81344883e4607d81fa95e8888fd96a3cf"
+  },
+  {
+   "what": "Wise comparison for $500",
+   "url": "https://api.wise.com/v4/comparisons/?sourceCurrency=USD&targetCurrency=INR&sendAmount=500",
+   "at": "2026-12-12T17:17:27.583Z",
+   "sha256": "1492cb8be39db177630521bfd6428da7f23ac1b430a7732ff3a074ad9b893149"
+  },
+  {
+   "what": "Wise comparison for $1000",
+   "url": "https://api.wise.com/v4/comparisons/?sourceCurrency=USD&targetCurrency=INR&sendAmount=1000",
+   "at": "2026-12-12T17:17:27.891Z",
+   "sha256": "6fdb8050f09fd01d0e3b17f13560ad21fbaf4c4adf91f34f2e336b43e4957829"
+  },
+  {
+   "what": "Wise comparison for $2500",
+   "url": "https://api.wise.com/v4/comparisons/?sourceCurrency=USD&targetCurrency=INR&sendAmount=2500",
+   "at": "2026-12-12T17:17:28.119Z",
+   "sha256": "99fbb2fe632fe28cac0cea722ccd8b47e2ba72686c48314e69d1d4f4282b2ed5"
+  }
+ ],
+ "problems": []
+}
