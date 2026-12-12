@@ -70,12 +70,14 @@ export function drawChart(box, tip, series) {
   add("path", { d: line, fill: "none", stroke: "#0e0e0e", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" });
 
   const pins = [[0, series[0][4].toFixed(1) + "%"], [peakI, `${series[peakI][4].toFixed(1)}% on ${shortDate(series[peakI][0])}`], [n - 1, now.toFixed(1) + "%"]];
+  // the start label sits above the first ~40px of line, or the line runs through it
+  const startTop = Math.max(...series.slice(0, Math.ceil((n * 40) / (W - m.l - m.r)) + 1).map((r) => r[4]));
   for (const [i, label] of pins) {
     const end = i === n - 1;
     add("circle", { cx: x(i), cy: y(series[i][4]), r: 4, fill: "#0e0e0e", stroke: "#fff", "stroke-width": 2 });
     add("text", {
       x: x(i) + (end ? 8 : i === 0 ? -4 : -8),
-      y: y(series[i][4]) + (end ? 4 : i === 0 ? -20 : -10),
+      y: i === 0 ? y(startTop) - 10 : y(series[i][4]) + (end ? 4 : -10),
       "text-anchor": end || i === 0 ? "start" : "end",
       "font-size": 13, "font-weight": 700, fill: "#0e0e0e",
     }, label);
