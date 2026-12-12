@@ -1,4 +1,4 @@
-import { bankWire, buyInIndia, closestQuotes, gapPct, sellRoutes, viaApp } from "./money.js";
+import { bankWire, buyInIndia, closestQuotes, gapPct, headlineSell, sellRoutes, solanaDeposit, viaApp } from "./money.js";
 import { drawChart, peakOf, seriesFrom, shortDate } from "./chart.js";
 import { checkProof, loadProofs } from "./verify.js";
 
@@ -8,6 +8,7 @@ const nf = (n, dp = 0, loc = "en-IN") =>
 const inr = (n) => "₹" + nf(Math.round(n));
 const firstSentence = (t) => (t.match(/^.*?[.!?](\s|$)/)?.[0] ?? t).trim();
 const pct = (r) => (r * 100).toFixed(2).replace(/0$/, "") + "%";
+const and = (xs) => (xs.length > 1 ? xs.slice(0, -1).join(", ") + " and " + xs.at(-1) : xs[0] ?? "");
 const el = (tag, cls, text) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -71,6 +72,28 @@ function row({ name, tag, warn, amount, how, diff }) {
   return li;
 }
 
+// what each exchange says about taking usdc sent on solana
+function depositLine(r) {
+  const s = r.solana;
+  if (s.status === "yes") return "Takes USDC sent on Solana.";
+  if (s.status === "no") return s.nets.length ? `Takes USDC on ${and(s.nets)} only, not Solana (from ${r.ex}'s API).` : `Isn't taking USDC deposits right now (from ${r.ex}'s API).`;
+  return "Doesn't publish which networks it takes USDC on. Check its deposit screen for Solana.";
+}
+
+function beforeYouSend() {
+  const p = $("note2");
+  p.textContent = "";
+  const all = IN.usdc.map((v) => ({ ex: v.name, ...solanaDeposit(IN, v.name) }));
+  const yes = all.filter((x) => x.status === "yes").map((x) => x.ex);
+  const unknown = all.filter((x) => x.status === "unknown").map((x) => x.ex);
+  const lines = ["Open the exchange's deposit screen and send only on a network it lists. The wrong network can lose the money."];
+  if (yes.length) lines.push(`${and(yes)} ${yes.length > 1 ? "list" : "lists"} Solana for USDC.`);
+  for (const x of all.filter((x) => x.status === "no")) lines.push(x.nets.length ? `${x.ex} takes USDC on ${and(x.nets)} only.` : `${x.ex} isn't taking USDC deposits right now.`);
+  if (unknown.length) lines.push(`${and(unknown)} ${unknown.length > 1 ? "don't publish theirs" : "doesn't publish its list"}.`);
+  p.append(el("b", null, "Before you send:"), " " + lines.join(" "));
+}
+beforeYouSend();
+
 function update() {
   const inp = $("amt");
   const digits = inp.value.replace(/[^0-9]/g, "").slice(0, 9);
@@ -84,12 +107,14 @@ function update() {
   if (mode === "paid") {
     const bank = IN.sbi ? bankWire(amt, IN.sbi.ttBuy) : null;
     // selling means taking the best buyer's price right now (bid), not the last trade
-    const list = sellRoutes(IN, amt).map((r) => {
+    const routes = sellRoutes(IN, amt);
+    const list = routes.map((r) => {
       const feeTxt = r.fee.live ? `a ${pct(r.fee.rate)} fee (live from ${r.ex})` : r.ex === "Coinbase" ? `a ${pct(r.fee.rate)} fee (our guess)` : `a ${pct(r.fee.rate)} fee`;
       let how = `₹${nf(r.px, 2)} per USDC now, after ${feeTxt} and tax on the extra (estimate).`;
       if (r.notice?.blocking) how += ` ${r.ex} says rupee withdrawals to banks are down since ${shortDate(r.notice.since.slice(0, 10))}.`;
       else if (r.notice) how += ` ${r.ex}'s status page, ${shortDate((r.notice.updated ?? r.notice.since).slice(0, 10))}: "${firstSentence(r.notice.latest || r.notice.title)}"`;
-      return { name: `Sell USDC on ${r.ex}`, got: r.net, how, crypto: true, blocked: !!r.notice?.blocking, noted: !!r.notice && !r.notice.blocking };
+      how += " " + depositLine(r);
+      return { name: `Sell USDC on ${r.ex}`, got: r.net, how, blocked: !!r.notice?.blocking, noted: !!r.notice && !r.notice.blocking, noSolana: r.solana.status === "no" };
     });
     if (bank != null) list.push({ name: "Bank wire, SBI rate", got: bank, how: `SBI buys at ₹${IN.sbi.ttBuy}, before bank charges`, bank: true });
     const { size, quotes } = closestQuotes(IN.apps, amt);
@@ -99,27 +124,39 @@ function update() {
     }
     list.sort((a, b) => b.got - a.got);
 
-    // the headline only counts a route you can cash out from today
-    const best = list.find((r) => r.crypto && !r.blocked);
-    const more = best && bank != null ? best.got - bank : 0;
+    // the headline only names a route that pays out today and may take usdc on solana
+    const best = headlineSell(routes);
+    const more = best && bank != null ? best.net - bank : 0;
     const usd = "$" + nf(amt, 0, "en-US");
-    if (more > 1) setHeadline([`Got ${usd} in USDC? In India it's worth `, { hl: `${inr(more)} more` }, " than at the bank today, even after tax."]);
-    else setHeadline([`Got ${usd}? Today the bank gives you the most.`]);
-    $("lede").textContent = `Right now the best Indian price for a digital dollar is ${SELLS[0].gap.toFixed(1)}% above its real value (${SELLS[0].ex}). We compare the bank, transfer apps and Indian exchanges every hour, after fees and tax, so you know the best way before you cash out.`;
+    const every = "We compare the bank, transfer apps and Indian exchanges every hour, after fees and tax.";
+    if (best && more > 1 && best.solana.status === "yes") {
+      setHeadline([`Got ${usd} in USDC on Solana? Sell it on ${best.ex} and you get `, { hl: `${inr(more)} more` }, " than at the bank today, even after tax."]);
+      $("lede").textContent = `${best.ex} takes USDC sent on Solana and pays ₹${nf(best.px, 2)} per USDC right now. ${every}`;
+    } else if (best && more > 1) {
+      setHeadline([`Got ${usd} in USDC? In India it sells for `, { hl: `${inr(more)} more` }, " than at the bank today, even after tax."]);
+      $("lede").textContent = `That's on ${best.ex}, at ₹${nf(best.px, 2)} per USDC right now. ${best.ex} doesn't publish which networks it takes USDC on, so check its deposit screen for Solana before you send. ${every}`;
+    } else if (best) {
+      setHeadline([`Got ${usd}? Today the bank gives you more than selling USDC in India.`]);
+      $("lede").textContent = every;
+    } else {
+      setHeadline([`Got ${usd} in USDC? Here's every way to turn it into rupees today.`]);
+      $("lede").textContent = `None of the Indian exchanges we track can both take USDC on Solana and pay out to a bank right now. ${every}`;
+    }
     $("hint").textContent = "How many dollars did you get?";
     $("t1l").textContent = "At the bank (SBI rate)";
     $("t1v").textContent = bank != null ? inr(bank) : "no rate today";
-    $("t2l").textContent = best ? `Selling USDC on ${best.name.replace("Sell USDC on ", "")}, after tax` : "Selling USDC in India";
-    $("t2v").textContent = best ? inr(best.got) : "no price";
+    $("t2l").textContent = best ? `Selling USDC on ${best.ex}, after tax` : "Selling USDC in India";
+    $("t2v").textContent = best ? inr(best.net) : "no route today";
     $("diff").textContent = more > 1 ? `${inr(more)} more` : bank != null && best ? `${inr(-more)} less` : "";
     $("listTitle").textContent = "Paid by bank or an app instead? Every way, best first";
+    const top = list.find((x) => !x.blocked);
     list.forEach((r, i) => {
       if (!showAll && i >= 4) return;
       const d = bank != null ? r.got - bank : 0;
       ol.appendChild(row({
         name: r.name,
-        tag: r.blocked ? "cash-out down" : r === list.find((x) => !x.blocked) ? "most rupees" : r.noted ? "read the note" : null,
-        warn: r.blocked || (r.noted && r !== list.find((x) => !x.blocked)),
+        tag: r.blocked ? "cash-out down" : r === top ? "most rupees" : r.noSolana ? "no Solana" : r.noted ? "read the note" : null,
+        warn: r.blocked || (r !== top && (r.noSolana || r.noted)),
         amount: inr(r.got),
         how: r.how,
         diff: r.bank ? "others are compared to this" : Math.abs(d) < 1 ? "same as the bank" : `${inr(Math.abs(d))} ${d > 0 ? "more" : "less"} than the bank`,
@@ -128,7 +165,10 @@ function update() {
     $("more").hidden = list.length <= 4;
     $("more").textContent = showAll ? "Show less" : `Show ${list.length - 4} more`;
     $("note2").hidden = false;
-    $("note").textContent = "Rough numbers, not advice. Income tax on the payment itself is the same every way. Selling crypto adds 30% tax (plus cess) on the extra, and 1% TDS is held back (you get it back when you file). Freelancers paid in crypto can also have GST and FEMA questions. Ask a CA.";
+    $("note").textContent = "Rough numbers, not advice. Tax here is 30% plus cess on the profit only: what you sell for, minus what the USDC was worth when you got it. CAs value it two ways, and we use the one with more tax. The exchange holds back 1% TDS, which counts toward your tax when you file. Income tax on the payment itself isn't counted. Ask a CA. ";
+    const a = el("a", null, "How we count tax");
+    a.href = "method.html#tax";
+    $("note").appendChild(a);
   } else {
     // buying means paying the best seller's price right now (ask)
     const venues = usdtVenues.map((v) => ({ ...v, price: v.ask ?? v.price })).sort((a, b) => a.price - b.price);
@@ -166,7 +206,7 @@ function setMode(m) {
     ? "Our Telegram channel posts when the India gap goes above 10%, 12% or 15%, plus a short note every morning at 9. Cash out on a good day. No sign-up."
     : "Our Telegram channel posts when the India gap drops back below 15%, 12% or 10%, plus a short note every morning at 9. Buy on a cheaper day. No sign-up.";
   update();
-  if (current) pick(current);
+  board();
 }
 
 $("amt").addEventListener("input", update);
@@ -180,69 +220,30 @@ function bigNum(target, sym, val) {
   target.append(el("span", "cur", sym.trim()), val);
 }
 
-// coingecko marks prices far from the global price. that distance is the gap, so say why we still show it
-const flagNote = (c) => {
-  const v = c.venues?.[0];
-  if (!v?.flagged) return null;
-  return `CoinGecko marks ${v.name}'s price as an outlier because it's far from the global dollar price, which is the gap itself. We still show it because it traded $${nf(v.volumeUsd / 1e6, 1, "en-US")}M in the last day.`;
-};
-
-let current = null;
-function pick(c) {
-  current = c;
-  document.querySelectorAll("#countries button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.id === c.id));
-  const india = c.id === "in";
-  const loc = india ? "en-IN" : "en-US";
-  const fmt = (x) => c.sym + nf(x, c.dp, loc);
-  let price, real, g, label, src;
-  if (india) {
-    // board follows the mode: best place to sell, or cheapest place to buy
-    const q = mode === "buy" ? BUYS[0] : SELLS[0];
-    price = q.px;
-    real = realFor(q.coin);
-    g = q.gap;
-    label = mode === "buy" ? "Cheapest to buy in India" : "Best sell price in India";
-    src = `${q.ex}, ${q.coin}`;
-  } else {
-    const v = c.venues[0];
-    price = v.price;
-    real = c.real;
-    g = gapPct(price, real);
-    label = "In " + c.name;
-    src = `${v.name}, last trade`;
-  }
-  bigNum($("realBig"), c.sym, nf(real, c.dp, loc));
-  bigNum($("localBig"), c.sym, nf(price, c.dp, loc));
-  $("localLbl").textContent = label;
-  $("localSrc").textContent = src;
-  $("gapPill").textContent = Math.abs(g) < 0.3 ? "about the same" : `${g > 0 ? "+" : ""}${g.toFixed(1)}% ${g > 0 ? "extra" : "less"}`;
-  $("perch").querySelector("use").setAttribute("href", g >= 12 ? "#tag-alarm" : "#tag");
+function board() {
+  // board follows the mode: best place to sell, or cheapest place to buy
+  const q = mode === "buy" ? BUYS[0] : SELLS[0];
+  bigNum($("realBig"), "₹", nf(realFor(q.coin), 2));
+  bigNum($("localBig"), "₹", nf(q.px, 2));
+  $("localLbl").textContent = mode === "buy" ? "Cheapest to buy in India" : "Best sell price in India";
+  $("localSrc").textContent = `${q.ex}, ${q.coin}`;
+  $("gapPill").textContent = Math.abs(q.gap) < 0.3 ? "about the same" : `${q.gap > 0 ? "+" : ""}${q.gap.toFixed(1)}% ${q.gap > 0 ? "extra" : "less"}`;
+  $("perch").querySelector("use").setAttribute("href", q.gap >= 12 ? "#tag-alarm" : "#tag");
 
   const box = $("boardLine");
   box.textContent = "";
-  if (india) {
-    const list = mode === "buy" ? BUYS : SELLS;
-    box.appendChild(el("div", "vtitle", mode === "buy" ? "Every Indian price right now, if you buy" : "Every Indian price right now, if you sell"));
-    for (const q of list) {
-      const r = el("div", "vrow");
-      r.append(el("span", null, `${q.ex}, ${q.coin}`), el("b", null, `₹${nf(q.px, 2)}`), el("span", "muted", `${q.gap > 0 ? "+" : ""}${q.gap.toFixed(1)}%`));
-      box.appendChild(r);
-    }
-  } else {
-    box.textContent = [`A digital dollar last traded at ${fmt(price)} in ${c.name}. It's really worth ${fmt(real)}.`, c.note, flagNote(c)].filter(Boolean).join(" ");
+  box.appendChild(el("div", "vtitle", mode === "buy" ? "Every Indian price right now, if you buy" : "Every Indian price right now, if you sell"));
+  for (const x of mode === "buy" ? BUYS : SELLS) {
+    const r = el("div", "vrow");
+    r.append(el("span", null, `${x.ex}, ${x.coin}`), el("b", null, `₹${nf(x.px, 2)}`), el("span", "muted", `${x.gap > 0 ? "+" : ""}${x.gap.toFixed(1)}%`));
+    box.appendChild(r);
   }
-  for (const id of ["stats", "chart", "monthsBox", "chartSub"]) $(id).hidden = !india;
-  $("chartSoon").hidden = india;
-  if (india) chart();
 }
 
-const shown = today.countries.filter((c) => c.real && c.venues.length);
-for (const c of shown) {
-  const b = el("button", null, c.name);
-  b.type = "button";
-  b.dataset.id = c.id;
-  b.addEventListener("click", () => pick(c));
-  $("countries").appendChild(b);
+// coingecko marks prices far from the global price. that distance is the gap, so say why we still use it
+if (mainVenue.flagged) {
+  $("flagNote").hidden = false;
+  $("flagNote").textContent = `CoinGecko marks ${mainVenue.name}'s price as an outlier because it's far from the global dollar price, which is the gap itself. We still use it because it traded $${nf(mainVenue.volumeUsd / 1e6, 1, "en-US")}M in the last day.`;
 }
 
 {
@@ -286,25 +287,6 @@ const chart = () => drawChart($("chart"), $("tip"), SERIES);
   }
 }
 
-/* ---------- countries table ---------- */
-{
-  const list = shown.map((c) => ({ ...c, g: gapPct(c.venues[0].price, c.real) })).sort((a, b) => b.g - a.g);
-  const max = Math.max(...list.map((c) => c.g), 1);
-  const tb = document.querySelector("#ctry tbody");
-  for (const c of list) {
-    const tr = el("tr", c.id === "in" ? "me" : null);
-    const bar = el("div", "bar");
-    bar.style.width = Math.max(0, (c.g / max) * 100) + "%";
-    const cell = el("td", "barcell");
-    cell.appendChild(bar);
-    const g = Math.abs(c.g) < 0.05 ? 0 : c.g; // no "-0.0%"
-    tr.append(el("td", null, `${c.name} (${c.venues[0].name})`), el("td", "num", `${g > 0 ? "+" : ""}${g.toFixed(1)}%`), cell);
-    tb.appendChild(tr);
-  }
-  const notes = list.map((c) => [c.note, flagNote(c)].filter(Boolean).map((t) => `${c.name}: ${t}`).join(" ")).filter(Boolean);
-  $("ctryNote").textContent = notes.join(" ");
-}
-
 /* ---------- alerts ---------- */
 
 if (alerts?.channel) {
@@ -321,9 +303,8 @@ if (alerts?.channel) {
 
 $("proofLine").append(" Latest snapshot fingerprint: ", el("code", null, today.sha256.slice(0, 16) + "..."));
 
-const start = location.hash.slice(1).split(",");
-setMode(start.includes("buy") ? "buy" : "paid");
-pick(shown.find((c) => start.includes(c.id)) || shown[0]);
+setMode(location.hash === "#buy" ? "buy" : "paid");
+chart();
 let resizeT;
 addEventListener("resize", () => {
   clearTimeout(resizeT);

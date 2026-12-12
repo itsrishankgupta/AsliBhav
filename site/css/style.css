@@ -66,10 +66,6 @@
   h2 { font-size: clamp(22px, 2vw, 28px); letter-spacing: -0.03em; font-weight: 800; margin: 0 0 4px; line-height: 1.15; }
   .sub { color: var(--ink-2); margin: 0 0 14px; font-size: 16px; }
   .why-head { margin-top: 26px; }
-  .countries { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 4px; scrollbar-width: none; }
-  .countries::-webkit-scrollbar { display: none; }
-  .countries button { flex: none; height: 40px; padding: 0 16px; border-radius: 999px; border: 0; background: #fff; font-weight: 600; cursor: pointer; }
-  .countries button[aria-pressed="true"] { background: var(--ink); color: #fff; }
   .board { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 78px; }
   .board .card { position: relative; text-align: center; padding-top: 24px; padding-bottom: 24px; }
   .lbl { font-size: 16px; }
@@ -95,18 +91,12 @@
   .chart svg:focus { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 8px; }
   .tip { position: absolute; pointer-events: none; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 8px 12px; font-size: 13px; line-height: 1.4; white-space: nowrap; display: none; }
   .tip strong { font-size: 18px; display: block; letter-spacing: -0.02em; }
-  .soon { text-align: center; padding: 30px 10px; color: var(--ink-2); }
   details { margin-top: 8px; font-size: 15px; }
   summary { cursor: pointer; color: var(--ink-2); }
   table { border-collapse: collapse; width: 100%; font-size: 16px; }
   td, th { padding: 10px 8px; border-top: 1px solid var(--line); text-align: left; }
   th { font-weight: 500; color: var(--ink-2); font-size: 13px; border-top: 0; }
   .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
-  .ctry .barcell { width: 44%; }
-  .bar { height: 10px; background: var(--ink); border-radius: 99px; }
-  .ctry tr.me td { background: var(--amber-wash); border-top-color: transparent; }
-  .ctry tr.me td:first-child { border-radius: 12px 0 0 12px; font-weight: 700; }
-  .ctry tr.me td:last-child { border-radius: 0 12px 12px 0; }
   .wallet { display: flex; gap: 8px; flex-wrap: wrap; }
   .wallet input { flex: 1 1 220px; height: 52px; border: 0; background: var(--soft); border-radius: 18px; padding: 0 18px; font: inherit; font-size: 15px; outline: 0; }
   .wallet input:focus { box-shadow: 0 0 0 2px var(--ink); }
@@ -115,7 +105,6 @@
   .lvl input { width: 36px; border: 0; border-bottom: 2px solid currentColor; background: transparent; font: inherit; color: inherit; text-align: center; }
 
   .hero, .pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .stack { display: grid; gap: 14px; align-content: start; }
   .gapcard, .pair, .how { margin-top: 14px; }
   .how p { margin: 0 0 10px; max-width: 70ch; }
   footer { margin-top: 36px; font-size: 14px; color: var(--ink-2); display: grid; gap: 4px; }
@@ -124,6 +113,7 @@
     .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
     .why-head { margin-top: 92px; }
     .pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .pair:has(> .alert[hidden]) { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 520px) {
     .logo { font-size: 18px; }
@@ -181,6 +171,6 @@ pre code { background: none; padding: 0; color: inherit; }
 .embed h1 { font-size: 22px; margin: 0 0 2px; letter-spacing: -0.03em; }
 .embed .sub { font-size: 14px; margin-bottom: 4px; }
 .embed footer { margin-top: 6px; font-size: 12px; }
-.stack .how { margin-top: 0; }
+.pair .how { margin-top: 0; }
 .r-name small.warn { background: var(--ink); color: #fff; }
 .embed footer { display: block; }

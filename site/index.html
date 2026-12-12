@@ -70,7 +70,7 @@
       <h3 id="listTitle"></h3>
       <ol class="routes" id="routes"></ol>
       <button class="pill soft" id="more" type="button" style="margin-top:10px"></button>
-      <p class="note" id="note2"><b>Before you send:</b> check that the exchange's deposit screen offers the Solana network for USDC. Sending on the wrong network can lose the money. We couldn't confirm Solana deposits for CoinDCX or WazirX.</p>
+      <p class="note" id="note2"></p>
       <p class="note" id="note"></p>
     </section>
   </div>
@@ -80,7 +80,6 @@
       <h2>Why the difference?</h2>
       <p class="sub">On Indian exchanges a digital dollar costs more than it's really worth. Here's today's board.</p>
     </div>
-    <nav class="countries" id="countries" aria-label="Pick a country"></nav>
     <div class="board" role="group" aria-label="Today's rate board">
       <div class="card">
         <div class="lbl muted">Real value</div>
@@ -104,6 +103,7 @@
       </div>
       <div class="track" aria-hidden="true"><i id="trackFill"></i><em id="trackPeak"></em></div>
       <div class="track-note"><span>0%</span><span id="peakNote"></span></div>
+      <p class="note" id="flagNote" hidden></p>
     </div>
     <button class="pill black big share" id="share" type="button">Share today's board</button>
   </aside>
@@ -114,35 +114,26 @@
   <p class="sub" id="chartSub">How much more a digital dollar (USDT) cost on CoinDCX than its real value, every day. CoinDCX has the longest record. The gap moves a lot, so the day you cash out matters.</p>
   <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
   <details id="monthsBox"><summary>See it month by month</summary><table id="months"><thead><tr><th>Month</th><th class="num">Average gap</th></tr></thead><tbody></tbody></table></details>
-  <div class="soon" id="chartSoon" hidden>The 1-year chart covers India only.</div>
 </section>
 
 <div class="pair">
-  <section class="card">
-    <h2>Other countries right now</h2>
-    <p class="sub">The same gap, measured the same way, on each country's big exchange.</p>
-    <table class="ctry" id="ctry"><tbody></tbody></table>
-    <p class="note" id="ctryNote"></p>
+  <section class="card alert" id="alertCard" hidden>
+    <svg viewBox="0 0 120 160" aria-hidden="true"><use href="#tag-alarm"/></svg>
+    <div>
+      <h2>Don't check every day</h2>
+      <p class="sub" id="alertText"></p>
+      <a class="pill black" id="alertBtn" target="_blank" rel="noopener">Join the Telegram channel</a>
+      <p class="note" id="alertLast"></p>
+    </div>
   </section>
-  <div class="stack">
-    <section class="card alert" id="alertCard" hidden>
-      <svg viewBox="0 0 120 160" aria-hidden="true"><use href="#tag-alarm"/></svg>
-      <div>
-        <h2>Don't check every day</h2>
-        <p class="sub" id="alertText"></p>
-        <a class="pill black" id="alertBtn" target="_blank" rel="noopener">Join the Telegram channel</a>
-        <p class="note" id="alertLast"></p>
-      </div>
-    </section>
-    <section class="card how" id="how">
-      <h2>Can you trust these numbers?</h2>
-      <p>Real value is CoinGecko's price of the dollar coin in rupees, which follows the official rate. The India price is what Indian exchanges pay or ask right now. Fees and tax are estimates, and we list what we can't measure.</p>
-      <p id="proofLine">Every hour we save each raw response with its fingerprint (SHA-256). Each day's fingerprints go on Solana, so nobody can quietly change them later, us included.</p>
-      <button class="pill black" type="button" id="verifyBtn">Check the latest proof yourself</button>
-      <ol class="checks" id="checks"></ol>
-      <p class="links"><a href="method.html">Method and limits</a> <a href="verify.html">Every daily proof</a></p>
-    </section>
-  </div>
+  <section class="card how" id="how">
+    <h2>Can you trust these numbers?</h2>
+    <p>Real value is CoinGecko's price of the dollar coin in rupees, which follows the official rate. The India price is what Indian exchanges pay or ask right now. Fees and tax are estimates, and we list what we can't measure.</p>
+    <p id="proofLine">Every hour we save each raw response with its fingerprint (SHA-256). Each day's fingerprints go on Solana, so nobody can quietly change them later, us included.</p>
+    <button class="pill black" type="button" id="verifyBtn">Check the latest proof yourself</button>
+    <ol class="checks" id="checks"></ol>
+    <p class="links"><a href="method.html">Method and limits</a> <a href="verify.html">Every daily proof</a></p>
+  </section>
 </div>
 
 <footer>
