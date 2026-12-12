@@ -3,8 +3,11 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { cg, usingKey, type Ticker } from "./lib/coingecko.ts";
 import { sha256, type Fetched } from "./lib/net.ts";
-import { appQuotes, coinbaseIndiaNotices, indiaBooks, sbiRate, wazirxStatus, type AppQuote, type Book, type Notice, type SbiRate } from "./lib/sources.ts";
-import { APP_AMOUNTS, COUNTRIES, FIATS } from "./config.ts";
+import {
+  appQuotes, coinbaseIndiaNotices, indiaBooks, sbiRate, wazirxNetworks, wazirxStatus,
+  type AppQuote, type Book, type Network, type Notice, type SbiRate,
+} from "./lib/sources.ts";
+import { APP_AMOUNTS, USDT_VENUES } from "./config.ts";
 
 type Src = { what: string; url: string; at: string; sha256: string };
 const sources: Src[] = [];
@@ -16,29 +19,23 @@ const problems: string[] = [];
 
 console.log(`coingecko: ${usingKey} api`);
 
-// 1. real value: coingecko's usdt and usdc price in each currency
+// 1. real value: coingecko's usdt and usdc price in rupees
 type Prices = Record<string, Record<string, number>>;
 const px = keep("CoinGecko simple price", await cg<Prices>(
-  `/simple/price?ids=tether,usd-coin&vs_currencies=${FIATS.join(",")}&precision=full&include_last_updated_at=true`,
+  "/simple/price?ids=tether,usd-coin&vs_currencies=inr&precision=full&include_last_updated_at=true",
 )).json;
 
-// 2. local prices: what usdt trades at on each country's exchanges (via coingecko tickers)
-const exchanges = [...new Set(COUNTRIES.flatMap((c) => c.venues.map((v) => v.ex)))];
-const tickers = new Map<string, Ticker[]>();
-for (const ex of exchanges) {
-  try {
-    const t = keep(`CoinGecko tether tickers on ${ex}`, await cg<{ tickers: Ticker[] }>(`/coins/tether/tickers?exchange_ids=${ex}&order=volume_desc`));
-    tickers.set(ex, t.json.tickers ?? []);
-  } catch (e) {
-    problems.push(`tether tickers ${ex}: ${(e as Error).message}`);
-  }
-}
+// 2. india price: last usdt and usdc trades on indian exchanges, via coingecko
+const exIds = USDT_VENUES.map((v) => v.ex).join(",");
+const usdtIn = keep("CoinGecko tether tickers on Indian exchanges", await cg<{ tickers: Ticker[] }>(
+  `/coins/tether/tickers?exchange_ids=${exIds}&order=volume_desc`,
+)).json.tickers ?? [];
 const usdcIn = keep("CoinGecko usd-coin tickers on Indian exchanges", await cg<{ tickers: Ticker[] }>(
-  "/coins/usd-coin/tickers?exchange_ids=coindcx,wazirx,gdax&order=volume_desc",
+  `/coins/usd-coin/tickers?exchange_ids=${exIds},gdax&order=volume_desc`,
 )).json.tickers ?? [];
 
-function pickTicker(list: Ticker[], base: string, fiat: string) {
-  const t = list.find((x) => x.base === base && x.target === fiat.toUpperCase());
+function pickTicker(list: Ticker[], base: string) {
+  const t = list.find((x) => x.base === base && x.target === "INR");
   if (!t) return null;
   if (t.is_stale) {
     problems.push(`${t.market.name} ${base}/${t.target} is stale, skipped`);
@@ -58,24 +55,17 @@ function pickTicker(list: Ticker[], base: string, fiat: string) {
   return { price: t.last, tradedAt: t.last_traded_at };
 }
 
-const countries = COUNTRIES.map((c) => {
-  const real = px.tether?.[c.fiat];
-  const venues = c.venues
-    .map((v) => ({ name: v.name, ...pickTicker(tickers.get(v.ex) ?? [], "USDT", c.fiat) }))
-    .filter((v): v is { name: string; price: number; tradedAt: string; flagged?: boolean; volumeUsd?: number } => "price" in v && typeof v.price === "number");
-  const main = venues[0];
-  return {
-    id: c.id, name: c.name, fiat: c.fiat, sym: c.sym, dp: c.dp, note: c.note ?? null,
-    real: real ?? null,
-    venues,
-    gapPct: real && main ? +((main.price / real - 1) * 100).toFixed(3) : null,
-  };
-});
+const real = { usdt: px.tether?.inr ?? null, usdc: px["usd-coin"]?.inr ?? null };
+type Venue = { name: string; price: number; tradedAt: string; flagged?: boolean; volumeUsd?: number };
+const usdtVenues = USDT_VENUES
+  .map((v) => ({ name: v.name, ...pickTicker(usdtIn.filter((t) => t.market.identifier === v.ex), "USDT") }))
+  .filter((v): v is Venue => "price" in v && typeof v.price === "number");
+const main = usdtVenues[0];
+const gapPct = real.usdt && main ? +((main.price / real.usdt - 1) * 100).toFixed(3) : null;
 
-// 3. india extras: usdc prices, sbi bank rate, transfer apps
-const india = countries.find((c) => c.id === "in")!;
+// 3. live buy and sell prices from each exchange's own api
 // coingecko calls coinbase "Coinbase Exchange"
-const usdcMarkets: Record<string, string> = { CoinDCX: "CoinDCX", WazirX: "WazirX", Coinbase: "Coinbase Exchange" };
+const usdcMarkets: Record<string, string> = { CoinDCX: "coindcx", WazirX: "wazirx", Coinbase: "gdax" };
 let books: Record<string, Record<string, Book>> = {};
 try {
   const r = await indiaBooks();
@@ -84,24 +74,31 @@ try {
 } catch (e) {
   problems.push(`exchange books: ${(e as Error).message}`);
 }
-const usdc = Object.entries(usdcMarkets).map(([name, cgName]) => ({
+const usdc = Object.entries(usdcMarkets).map(([name, id]) => ({
   name,
-  ...pickTicker(usdcIn.filter((t) => t.market.name === cgName), "USDC", "inr"),
+  ...pickTicker(usdcIn.filter((t) => t.market.identifier === id), "USDC"),
   bid: books[name]?.usdc?.bid ?? null,
   ask: books[name]?.usdc?.ask ?? null,
 }));
-for (const v of india.venues) Object.assign(v, { bid: books[v.name]?.usdt?.bid ?? null, ask: books[v.name]?.usdt?.ask ?? null });
+const usdt = usdtVenues.map((v) => ({ ...v, bid: books[v.name]?.usdt?.bid ?? null, ask: books[v.name]?.usdt?.ask ?? null }));
 
-// live fees where an exchange publishes them, and open outages
+// 4. live fees and deposit networks where an exchange publishes them, and open outages
 const liveFees: Record<string, Record<string, number>> = {};
-let wazirxDeposits: Record<string, string> = {};
 try {
   const r = await wazirxStatus();
-  keep("WazirX market status (fees, deposits)", r.f);
+  keep("WazirX market status (fees)", r.f);
   liveFees.WazirX = r.fees;
-  wazirxDeposits = r.deposits;
 } catch (e) {
   problems.push(`wazirx status: ${(e as Error).message}`);
+}
+// only wazirx lists its networks publicly. no entry = the exchange doesn't say
+const depositNetworks: Record<string, Record<string, Network[]>> = {};
+try {
+  const r = await wazirxNetworks();
+  keep("WazirX market status v3 (deposit networks)", r.f);
+  depositNetworks.WazirX = r.nets;
+} catch (e) {
+  problems.push(`wazirx networks: ${(e as Error).message}`);
 }
 let notices: Notice[] = [];
 try {
@@ -112,6 +109,7 @@ try {
   problems.push(`coinbase status: ${(e as Error).message}`);
 }
 
+// 5. the bank and the transfer apps
 let sbi: SbiRate | null = null;
 try {
   const r = await sbiRate();
@@ -136,18 +134,7 @@ const takenAt = new Date().toISOString();
 const snapshot = {
   takenAt,
   coingeckoApi: usingKey,
-  india: {
-    real: { usdt: px.tether?.inr ?? null, usdc: px["usd-coin"]?.inr ?? null },
-    usdt: india.venues,
-    usdc,
-    gapPct: india.gapPct,
-    liveFees,
-    wazirxDeposits,
-    notices,
-    sbi,
-    apps,
-  },
-  countries,
+  india: { real, usdt, usdc, gapPct, liveFees, depositNetworks, notices, sbi, apps },
   sources,
   problems,
 };
@@ -162,8 +149,9 @@ await mkdir("site/data", { recursive: true });
 await writeFile("site/data/today.json", JSON.stringify({ ...snapshot, file: `data/snapshots/${day}/${hhmm}Z.json`, sha256: sha256(body) }));
 
 console.log(`saved site/data/snapshots/${day}/${hhmm}Z.json`);
-for (const c of countries) console.log(`  ${c.name}: real ${c.real?.toFixed(2)}, local ${c.venues[0]?.price ?? "none"} (${c.venues[0]?.name ?? "-"}), gap ${c.gapPct ?? "?"}%`);
+console.log(`  real ${real.usdt?.toFixed(2)}, ${main?.name ?? "no venue"} ${main?.price ?? "?"}, gap ${gapPct ?? "?"}%`);
+for (const v of usdc) console.log(`  ${v.name} usdc bid ${v.bid ?? "?"} ask ${v.ask ?? "?"}`);
 if (notices.length) console.log(`  open notices: ${notices.map((n) => `${n.venue}: ${n.title}`).join("; ")}`);
-console.log(`  wazirx fees ${JSON.stringify(liveFees.WazirX ?? {})}`);
+console.log(`  wazirx fees ${JSON.stringify(liveFees.WazirX ?? {})}, usdc networks ${depositNetworks.WazirX?.usdc?.map((n) => n.id).join(",") ?? "?"}`);
 console.log(`  sbi tt buy ${sbi?.ttBuy ?? "?"} (${sbi?.date} ${sbi?.time})`);
 if (problems.length) console.log("problems:\n  " + problems.join("\n  "));

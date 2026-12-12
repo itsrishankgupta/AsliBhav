@@ -84,7 +84,6 @@ export async function wazirxStatus() {
   const f = await grab("https://api.wazirx.com/api/v2/market-status");
   const j = JSON.parse(f.text) as {
     markets: { baseMarket: string; quoteMarket: string; type?: string; fee?: { ask?: { taker?: number } } }[];
-    assets: { type: string; deposit: string }[];
   };
   const fees: Record<string, number> = {};
   for (const m of j.markets) {
@@ -92,9 +91,26 @@ export async function wazirxStatus() {
     const taker = m.fee?.ask?.taker;
     if (m.quoteMarket === "inr" && (m.baseMarket === "usdc" || m.baseMarket === "usdt") && typeof taker === "number") fees[m.baseMarket] = taker;
   }
-  const deposits: Record<string, string> = {};
-  for (const a of j.assets) if (["usdc", "usdt", "sol"].includes(a.type)) deposits[a.type] = a.deposit;
-  return { f, fees, deposits };
+  return { f, fees };
+}
+
+export type Network = { id: string; name: string };
+
+// which networks wazirx takes usdc and usdt deposits on. v2 doesn't list them, v3 does
+// (v3's fee numbers are all 0, so fees still come from v2)
+export async function wazirxNetworks() {
+  const f = await grab("https://api.wazirx.com/api/v3/market-status");
+  const j = JSON.parse(f.text) as {
+    assets: { type: string; deposit: string; networkList?: { network: string; name: string; depositEnable?: boolean; hidden?: { deposit?: boolean } }[] }[];
+  };
+  const nets: Record<string, Network[]> = {};
+  for (const a of j.assets) {
+    if (a.type !== "usdc" && a.type !== "usdt") continue;
+    const open = a.deposit === "enabled" ? (a.networkList ?? []).filter((n) => n.depositEnable && !n.hidden?.deposit) : [];
+    nets[a.type] = open.map((n) => ({ id: n.network, name: n.name }));
+  }
+  if (!nets.usdc) throw new Error("no usdc in wazirx v3 market status");
+  return { f, nets };
 }
 
 // coinbase's status page. we only care about open problems with rupees in india
