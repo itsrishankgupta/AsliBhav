@@ -1,4 +1,14 @@
+import { solanaDeposit } from "./money.js";
+
 const today = await fetch("data/today.json").then((r) => r.json());
+
+// wazirx is the only one that publishes its deposit networks, so this cell is live
+{
+  const w = solanaDeposit(today.india, "WazirX");
+  const nets = w.nets.join(" and ");
+  document.getElementById("wzxSol").textContent =
+    w.status === "yes" ? "Yes" : w.status === "no" ? (nets ? `No, ${nets} only` : "No, USDC deposits are off") : "Couldn't read it this hour";
+}
 const tb = document.querySelector("#sources tbody");
 const when = new Date(today.takenAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 document.getElementById("srcSub").textContent = `${today.sources.length} sources fetched ${when} IST. API keys are sent in headers, so they never appear in these URLs.`;

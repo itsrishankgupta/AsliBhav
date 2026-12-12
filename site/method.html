@@ -53,22 +53,34 @@
     <li>For "what do I get", we use each exchange's live order book from its own API. When you sell, you get the best buyer's price (the bid). When you buy, you pay the best seller's price (the ask). We never use the last trade for this, because nobody can sell at an old price.</li>
   </ul>
   <div class="formula">gap = India price / real value, minus 1</div>
+  <p>CoinGecko marks a price as an outlier when it's far from the global dollar price. That distance is the gap we're measuring, so we keep a marked price if it traded in the last 2 hours and did more than $100,000 in a day, and the page says it was marked. Thin or old marked prices are dropped. Stale prices are always dropped.</p>
 </section>
 
 <section class="card">
   <h2>What you'd get for your dollars</h2>
   <h3>Selling USDC on an Indian exchange</h3>
   <div class="formula">rupees = dollars x bid, minus the fee, minus tax<br>fee = dollars x bid x fee rate<br>tax = 31.2% x (dollars x bid, minus dollars x real value)</div>
-  <p>India taxes crypto gains at 30% plus 4% cess. Only the cost of the coin can be deducted, not fees. We assume your USDC cost what it was really worth today, as if you got paid recently. If you got it when the rupee was stronger, your gain and tax are a bit higher. The 1% TDS is held back on the sale, but you get it back when you file, so we don't count it as lost.</p>
+  <p>India taxes crypto profit at 30% plus 4% cess. Only the cost of the coin can be deducted, not fees. We take the cost as what your USDC was really worth today, as if you got paid recently. If you got it when the rupee was stronger, your profit and tax are a bit higher. The 1% TDS held back on the sale counts toward your tax when you file, so we don't count it as lost. The rules and where they come from are in <a href="#tax">Tax</a> below.</p>
   <div class="tablewrap"><table>
     <thead><tr><th>Exchange</th><th>Fee we use</th><th>Where it comes from</th></tr></thead>
     <tbody>
       <tr><td>WazirX</td><td class="num">0.472%</td><td>Read live every hour from WazirX's public market status API. It already includes tax.</td></tr>
-      <tr><td>CoinDCX</td><td class="num">0.59%</td><td>0.5% plus 18% GST, from CoinDCX's fee page for the lowest tier. We couldn't confirm the page is current.</td></tr>
+      <tr><td>CoinDCX</td><td class="num">0.59%</td><td>0.5% plus 18% GST, from CoinDCX's fees page, lowest tier.</td></tr>
       <tr><td>Coinbase</td><td class="num">0.708%</td><td>Our guess: 0.6% plus 18% GST. Coinbase doesn't publish a fee for Indian retail users that we could find.</td></tr>
     </tbody>
   </table></div>
   <p>We also read Coinbase's public status page every hour. If an open notice says rupee withdrawals are unavailable, Coinbase gets a "cash-out down" tag and the headline uses the best exchange you can actually cash out from. Any other open notice about rupees, like slow withdrawals, is quoted next to Coinbase in Coinbase's own words.</p>
+  <h3>Sending your USDC to the exchange</h3>
+  <p>An exchange only gets your USDC if you send it on a network it takes. Send it on the wrong one and the money can be lost. Here is what each exchange tells the public about USDC deposits.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Exchange</th><th>Takes USDC on Solana?</th><th>How we know</th></tr></thead>
+    <tbody>
+      <tr><td>WazirX</td><td id="wzxSol">Loading...</td><td>Read every hour from WazirX's public API, which lists the networks it takes deposits on.</td></tr>
+      <tr><td>CoinDCX</td><td>Not published</td><td>CoinDCX doesn't publish its deposit networks. It also asks you to fill a travel rule form for every deposit from your own wallet.</td></tr>
+      <tr><td>Coinbase</td><td>Not published</td><td>Coinbase doesn't publish the networks its India app takes. It holds a deposit from your own wallet until you confirm it's yours.</td></tr>
+    </tbody>
+  </table></div>
+  <p>That's why the headline names an exchange that lists Solana when there is one. If none does, it uses the best one that doesn't say, and tells you to check its deposit screen first. It never uses one we know doesn't take USDC on Solana.</p>
   <h3>Bank wire</h3>
   <div class="formula">rupees = dollars x SBI's TT buy rate</div>
   <p>From SBI's daily forex card rate sheet. This is before any bank charges.</p>
@@ -80,6 +92,25 @@
   <p>Before exchange fees and TDS.</p>
 </section>
 
+<section class="card" id="tax">
+  <h2>Tax</h2>
+  <p>We checked these rules against the Income-tax Act, 2025, which applies from 1 Apr 2026, and against Budget 2026, which didn't change the crypto rates. This is our reading, not tax advice. Ask a CA.</p>
+  <h3>30% on the profit only</h3>
+  <p>Profit from selling crypto (the law calls it a virtual digital asset) is taxed at 30%, plus 4% cess, which makes 31.2%. In the new Act this is section 194(1), table entry 4. In the old Act it was section 115BBH.</p>
+  <p>The tax is on the profit, not on the whole sale. Only the cost of the coin can be deducted. Fees can't. A loss on one coin can't reduce the tax on another, and a loss can't be carried to next year. There's no tax-free amount either: the 30% starts from the first rupee of profit.</p>
+  <div class="formula">got 500 USDC when it was worth ₹100 each: cost ₹50,000<br>sold at ₹101 each: ₹50,500<br>profit ₹500, tax ₹500 x 31.2% = ₹156</div>
+  <p>We leave out surcharge. It only applies when your total income is above ₹50 lakh.</p>
+  <h3>1% TDS</h3>
+  <p>The exchange holds back 1% of the sale value. In the new Act this is section 393 (194S in the old one). The law has yearly limits of ₹50,000 or ₹10,000, but they depend on who the buyer is, and Indian exchanges hold back 1% on every sale.</p>
+  <p>It isn't lost. It's tax already paid in your name, it shows in your Form 26AS, and it counts against your tax when you file. If it's more than you owe, the rest comes back as a refund. If your PAN isn't linked to Aadhaar, it's 20%, not 1% (from CoinDCX's help page on TDS).</p>
+  <h3>Paid in USDC for work</h3>
+  <p>If you're a freelancer paid in USDC, the payment is income on the day you get it, at its rupee value, taxed at your normal slab rate. That rupee value then becomes your cost when you sell.</p>
+  <p>No official rule says which rupee value to use: the real value, or the price on Indian exchanges. CAs differ. We use the real value. Then the extra you get above it counts as crypto profit at 31.2%. With the Indian price, more of it counts as income at your slab rate instead, and that's 31.2% at most with cess. So counted that way, your total tax comes out the same or lower, not higher.</p>
+  <p>Income tax on the payment itself isn't in our numbers, for the bank, the apps or the exchanges.</p>
+  <h3>GST and FEMA</h3>
+  <p>Two more things freelancers should know, which we don't count. Work for a foreign client is an export with 0% GST only if you're paid in foreign currency (or in rupees where RBI allows). Crypto likely doesn't count, so if you're registered for GST you may owe 18%. And FEMA expects money for exports to come into India through a bank. Ask a CA before you take payment in crypto.</p>
+</section>
+
 <section class="card">
   <h2>The 1-year chart</h2>
   <p>Each day is CoinDCX's daily close for USDT in rupees, compared with CoinGecko's USDT price in rupees at the moment that day closed (00:00 UTC the next day). CoinGecko's daily history comes from <code>/coins/tether/market_chart</code>. The last point on the chart is the live number.</p>
@@ -87,24 +118,16 @@
 </section>
 
 <section class="card">
-  <h2>Other countries</h2>
-  <p>Same gap, measured the same way: the last USDT trade on the biggest exchange CoinGecko lists for that currency, against CoinGecko's real value. Argentina and Mexico use Bitso, South Korea uses Upbit, Turkey uses BtcTurk. These countries get the board only, not the calculator.</p>
-  <p>CoinGecko marks some of these prices as outliers when they're far from the global dollar price. That distance is the gap we're measuring, so we keep a marked price if it traded in the last 2 hours and did more than $100,000 in a day, and the page says it was marked. Thin or old marked prices are dropped. Stale prices are always dropped.</p>
-  <p>Nigeria is left out. CoinGecko's naira rate hasn't moved since about 19 Nov, and the Nigerian exchanges we tried had no USDT prices on CoinGecko.</p>
-</section>
-
-<section class="card">
   <h2>What we can't measure</h2>
   <ol class="plain">
     <li><b>Big amounts.</b> We use the best price on each order book. A big sale eats into lower bids, so you'd get less than we show. We don't read how deep the book is.</li>
-    <li><b>Fees.</b> CoinDCX's fee page may be out of date, and Coinbase's fee is our guess. People who trade a lot pay less.</li>
-    <li><b>Getting your USDC to the exchange.</b> We couldn't confirm that CoinDCX or WazirX accept USDC sent on Solana. WazirX's own API shows SOL deposits switched off. Check the exchange's deposit screen for the Solana network before you send. If it's missing, moving your USDC to another network first costs a fee we don't count.</li>
+    <li><b>Fees.</b> Coinbase's fee is our guess. CoinDCX's is the lowest tier on its fees page. People who trade a lot pay less.</li>
+    <li><b>Getting your USDC to the exchange.</b> Only WazirX publishes which networks it takes. CoinDCX and Coinbase don't, so we can't tell you if they take USDC on Solana. Check the deposit screen before you send. If Solana isn't there, moving your USDC to another network first costs a fee we don't count.</li>
     <li><b>Cashing out.</b> We flag an exchange only when its own status page reports a problem. Coinbase is the only one with a public status page we read. A problem at CoinDCX or WazirX wouldn't show here.</li>
-    <li><b>Tax.</b> An estimate. No surcharge (it only hits very high incomes). It doesn't cover GST or FEMA questions that freelancers paid in crypto can have. Ask a CA.</li>
+    <li><b>Tax.</b> An estimate. We use the cautious value for what your USDC cost, and leave out surcharge, GST and FEMA. See <a href="#tax">Tax</a>. Ask a CA.</li>
     <li><b>The bank rate.</b> SBI's sheet says these "card rates for transactions between Rs. 10 lakhs and Rs. 20 lakhs" are "to be used as reference rates". For smaller amounts it says to contact a branch. Your bank may give a lower rate and charge a fee, so the real bank number is usually a little worse than ours.</li>
     <li><b>Transfer apps.</b> The quotes are for sending from a US bank account, and only for four amounts.</li>
     <li><b>Missed hours.</b> GitHub's scheduler sometimes runs late or skips an hour. A missed hour has no snapshot. We never fill it in. The page says so when its numbers are more than 3 hours old.</li>
-    <li><b>Other countries.</b> Last trade only, not live buy and sell prices. Argentina is compared with CoinGecko's peso rate, not the official wholesale rate.</li>
     <li><b>The proof.</b> It shows we haven't changed a snapshot since that day went on Solana. It can't show that a source sent us the right number. The source URLs are in every snapshot, so you can compare.</li>
   </ol>
 </section>
