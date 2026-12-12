@@ -80,6 +80,9 @@ function depositLine(r) {
   return "Doesn't publish which networks it takes USDC on. Check its deposit screen for Solana.";
 }
 
+// a slow-withdrawal note from the exchange's status page belongs next to the headline too
+const statusLine = (r) => (r.notice && !r.notice.blocking ? ` Its status page says: "${firstSentence(r.notice.latest || r.notice.title)}"` : "");
+
 function beforeYouSend() {
   const p = $("note2");
   p.textContent = "";
@@ -131,10 +134,10 @@ function update() {
     const every = "We compare the bank, transfer apps and Indian exchanges every hour, after fees and tax.";
     if (best && more > 1 && best.solana.status === "yes") {
       setHeadline([`Got ${usd} in USDC on Solana? Sell it on ${best.ex} and you get `, { hl: `${inr(more)} more` }, " than at the bank today, even after tax."]);
-      $("lede").textContent = `${best.ex} takes USDC sent on Solana and pays ₹${nf(best.px, 2)} per USDC right now. ${every}`;
+      $("lede").textContent = `${best.ex} takes USDC sent on Solana and pays ₹${nf(best.px, 2)} per USDC right now.${statusLine(best)} ${every}`;
     } else if (best && more > 1) {
       setHeadline([`Got ${usd} in USDC? In India it sells for `, { hl: `${inr(more)} more` }, " than at the bank today, even after tax."]);
-      $("lede").textContent = `That's on ${best.ex}, at ₹${nf(best.px, 2)} per USDC right now. ${best.ex} doesn't publish which networks it takes USDC on, so check its deposit screen for Solana before you send. ${every}`;
+      $("lede").textContent = `That's on ${best.ex}, at ₹${nf(best.px, 2)} per USDC right now. ${best.ex} doesn't publish which networks it takes USDC on, so check its deposit screen for Solana before you send.${statusLine(best)} ${every}`;
     } else if (best) {
       setHeadline([`Got ${usd}? Today the bank gives you more than selling USDC in India.`]);
       $("lede").textContent = every;

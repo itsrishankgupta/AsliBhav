@@ -2,11 +2,11 @@ import { solanaDeposit } from "./money.js";
 
 const today = await fetch("data/today.json").then((r) => r.json());
 
-// wazirx is the only one that publishes its deposit networks, so this cell is live
-{
-  const w = solanaDeposit(today.india, "WazirX");
+// wazirx and coinbase publish their deposit networks, so these cells are live
+for (const [ex, id] of [["WazirX", "wzxSol"], ["Coinbase", "cbSol"]]) {
+  const w = solanaDeposit(today.india, ex);
   const nets = w.nets.join(" and ");
-  document.getElementById("wzxSol").textContent =
+  document.getElementById(id).textContent =
     w.status === "yes" ? "Yes" : w.status === "no" ? (nets ? `No, ${nets} only` : "No, USDC deposits are off") : "Couldn't read it this hour";
 }
 const tb = document.querySelector("#sources tbody");
