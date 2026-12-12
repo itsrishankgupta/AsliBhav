@@ -41,7 +41,7 @@ export const feeFor = (india, venue, coin = "usdc") => {
 // open outages from the exchange's own status page, like coinbase's inr withdrawals
 export const noticeFor = (india, venue) => (india.notices ?? []).find((n) => n.venue === venue) ?? null;
 
-// can you send usdc on solana straight to this exchange? only wazirx lists its deposit
+// can you send usdc on solana straight to this exchange? wazirx and coinbase list their
 // networks publicly (read every hour). yes = solana listed, no = listed without solana,
 // unknown = the exchange doesn't publish them
 export function solanaDeposit(india, venue, coin = "usdc") {

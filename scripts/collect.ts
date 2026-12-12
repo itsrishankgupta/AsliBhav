@@ -4,7 +4,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { cg, usingKey, type Ticker } from "./lib/coingecko.ts";
 import { sha256, type Fetched } from "./lib/net.ts";
 import {
-  appQuotes, coinbaseIndiaNotices, indiaBooks, sbiRate, wazirxNetworks, wazirxStatus,
+  appQuotes, coinbaseIndiaNotices, coinbaseNetworks, indiaBooks, sbiRate, wazirxNetworks, wazirxStatus,
   type AppQuote, type Book, type Network, type Notice, type SbiRate,
 } from "./lib/sources.ts";
 import { APP_AMOUNTS, USDT_VENUES } from "./config.ts";
@@ -91,7 +91,7 @@ try {
 } catch (e) {
   problems.push(`wazirx status: ${(e as Error).message}`);
 }
-// only wazirx lists its networks publicly. no entry = the exchange doesn't say
+// wazirx and coinbase list their networks publicly. no entry = the exchange doesn't say
 const depositNetworks: Record<string, Record<string, Network[]>> = {};
 try {
   const r = await wazirxNetworks();
@@ -99,6 +99,13 @@ try {
   depositNetworks.WazirX = r.nets;
 } catch (e) {
   problems.push(`wazirx networks: ${(e as Error).message}`);
+}
+try {
+  const r = await coinbaseNetworks();
+  keep("Coinbase USDC networks", r.f);
+  depositNetworks.Coinbase = r.nets;
+} catch (e) {
+  problems.push(`coinbase networks: ${(e as Error).message}`);
 }
 let notices: Notice[] = [];
 try {
@@ -152,6 +159,6 @@ console.log(`saved site/data/snapshots/${day}/${hhmm}Z.json`);
 console.log(`  real ${real.usdt?.toFixed(2)}, ${main?.name ?? "no venue"} ${main?.price ?? "?"}, gap ${gapPct ?? "?"}%`);
 for (const v of usdc) console.log(`  ${v.name} usdc bid ${v.bid ?? "?"} ask ${v.ask ?? "?"}`);
 if (notices.length) console.log(`  open notices: ${notices.map((n) => `${n.venue}: ${n.title}`).join("; ")}`);
-console.log(`  wazirx fees ${JSON.stringify(liveFees.WazirX ?? {})}, usdc networks ${depositNetworks.WazirX?.usdc?.map((n) => n.id).join(",") ?? "?"}`);
+console.log(`  wazirx fees ${JSON.stringify(liveFees.WazirX ?? {})}, usdc networks wazirx ${depositNetworks.WazirX?.usdc?.map((n) => n.id).join(",") ?? "?"}, coinbase has sol: ${depositNetworks.Coinbase?.usdc?.some((n) => n.id === "sol") ?? "?"}`);
 console.log(`  sbi tt buy ${sbi?.ttBuy ?? "?"} (${sbi?.date} ${sbi?.time})`);
 if (problems.length) console.log("problems:\n  " + problems.join("\n  "));

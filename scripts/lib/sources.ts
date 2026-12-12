@@ -113,6 +113,19 @@ export async function wazirxNetworks() {
   return { f, nets };
 }
 
+// coinbase's public list of networks it moves usdc on. the user also saw solana on the
+// india app's deposit screen (12 dec). only count solana if it's the real usdc mint
+const USDC_MINT = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
+export async function coinbaseNetworks() {
+  const f = await grab("https://api.exchange.coinbase.com/currencies/USDC");
+  const j = JSON.parse(f.text) as { supported_networks?: { id: string; name: string; status: string; contract_address?: string }[] };
+  const usdc = (j.supported_networks ?? [])
+    .filter((n) => n.status === "online" && (n.id !== "solana" || n.contract_address === USDC_MINT))
+    .map((n) => ({ id: n.id === "solana" ? "sol" : n.id, name: n.name }));
+  if (!usdc.length) throw new Error("no usdc networks from coinbase");
+  return { f, nets: { usdc } };
+}
+
 // coinbase's status page. we only care about open problems with rupees in india
 // blocking = the title says withdrawals don't work at all. anything else is just shown as a note
 export type Notice = { venue: string; title: string; since: string; updated: string; latest: string; url: string; blocking: boolean };
