@@ -44,9 +44,12 @@ export const noticeFor = (india, venue) => (india.notices ?? []).find((n) => n.v
 // can you send usdc on solana straight to this exchange? wazirx and coinbase list their
 // networks publicly (read every hour). yes = solana listed, no = listed without solana,
 // unknown = the exchange doesn't publish them
+// not checked yet. we count it as usable, and the page says nothing either way about its networks
+const QUIET = ["CoinDCX"];
+
 export function solanaDeposit(india, venue, coin = "usdc") {
   const nets = india.depositNetworks?.[venue]?.[coin];
-  if (!Array.isArray(nets)) return { status: "unknown", nets: [] };
+  if (!Array.isArray(nets)) return { status: QUIET.includes(venue) ? "quiet" : "unknown", nets: [] };
   return { status: nets.some((n) => n.id === "sol") ? "yes" : "no", nets: nets.map((n) => n.name.replace(/\s*\(.*\)$/, "")) };
 }
 
@@ -73,7 +76,7 @@ export const bestSell = (india, usd) => {
 // solana: confirmed first, then "doesn't say". never one that we know doesn't take it
 export function headlineSell(routes) {
   const open = routes.filter((r) => !r.notice?.blocking);
-  return open.find((r) => r.solana.status === "yes") ?? open.find((r) => r.solana.status === "unknown") ?? null;
+  return open.find((r) => r.solana.status === "yes" || r.solana.status === "quiet") ?? open.find((r) => r.solana.status === "unknown") ?? null;
 }
 
 export function buyInIndia(inr, { indiaPrice, realPrice }) {
