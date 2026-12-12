@@ -25,7 +25,7 @@ So I fetch every price that matters once an hour, do the maths the way India's t
 ## What's on the page
 
 - **What you get.** Type the dollars you got. You see the bank (SBI rate), each Indian exchange (after its fee and tax on the extra) and transfer apps like Wise, best first. The headline only counts an exchange you can actually cash out from today, and never one that I know doesn't take USDC sent on Solana.
-- **Can you even send it there?** Each exchange says whether it takes USDC on Solana. WazirX and Coinbase publish their networks, and I read both every hour. Coinbase takes USDC on Solana. WazirX takes it on Ethereum only, so it gets a "no Solana" tag (I also checked both apps on 12 Dec). CoinDCX doesn't publish its list, so the page tells you to check its deposit screen first. I read Coinbase's status page every hour: from 9 Nov to 10 Dec its rupee withdrawals were down, and the page tagged it "cash-out down". Now it says withdrawals can take up to 72 hours, so the page quotes that next to Coinbase.
+- **Can you even send it there?** Each exchange says whether it takes USDC on Solana. WazirX and Coinbase publish their networks, and I read both every hour. Coinbase takes USDC on Solana. WazirX takes it on Ethereum only, so it gets a "no Solana" tag (I also checked both apps on 12 Dec). I read Coinbase's status page every hour: from 9 Nov to 10 Dec its rupee withdrawals were down, and the page tagged it "cash-out down". Now it says withdrawals can take up to 72 hours, so the page quotes that next to Coinbase.
 - **The board.** Real value next to the best Indian price, and every Indian price below it. Sell prices use the live bid, buy prices the live ask. Never the last trade.
 - **The gap over a year.** CoinDCX's daily close against CoinGecko's real value at the same moment.
 - **Alerts.** A public Telegram channel posts when the gap crosses 10%, 12% or 15%, plus one short note every morning.
@@ -50,7 +50,7 @@ The key goes in a request header, never in a URL, so it never ends up in the sav
 
 ## How Solana is used
 
-- **The money itself.** The person this is for gets paid in USDC on Solana. So the page checks, every hour, whether each exchange takes USDC on Solana. WazirX's API lists Ethereum only for USDC. Coinbase's list includes Solana, and I only count it if the mint is the real USDC mint (`EPjFWdd5...`). CoinDCX doesn't publish its networks, so the page says so and tells you to check the deposit screen before sending.
+- **The money itself.** The person this is for gets paid in USDC on Solana. So the page checks, every hour, whether each exchange takes USDC on Solana. WazirX's API lists Ethereum only for USDC. Coinbase's list includes Solana, and I only count it if the mint is the real USDC mint (`EPjFWdd5...`). The page also tells you to check the deposit screen before sending.
 - **Proof that I didn't change the numbers.** Every hourly snapshot keeps the SHA-256 of each raw response. After each day ends (UTC), `scripts/prove.ts` hashes that day's list of snapshots and writes it in a Solana memo, signed by one proof wallet:
   ```
   dollar-ka-daam <day> snapshots:<count> manifest-sha256:<hash>
@@ -104,7 +104,6 @@ The full list is on the [method page](https://itsrishankgupta.github.io/DollarKa
 
 - We use the best price on each order book, so a big sale gets less than we show.
 - CoinDCX's fee is the lowest tier on its fees page. Coinbase's fee is my guess. WazirX's is live from its API.
-- CoinDCX doesn't publish which networks it takes deposits on, so I can't say if it takes USDC on Solana.
 - Tax is an estimate: 30% plus cess on the profit only, not the whole sale. It assumes you got the USDC recently, and values it the cautious way. The [method page](https://itsrishankgupta.github.io/DollarKaDaam/method.html#tax) has the sections of the law. Ask a CA.
 - SBI calls its sheet "reference rates" for ₹10 lakh to ₹20 lakh. Your bank will likely give a bit less.
 - A missed hour has no snapshot. I never fill gaps.

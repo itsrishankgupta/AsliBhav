@@ -71,17 +71,16 @@
   </table></div>
   <p>We also read Coinbase's public status page every hour. If an open notice says rupee withdrawals are unavailable, Coinbase gets a "cash-out down" tag and the headline uses the best exchange you can actually cash out from. Any other open notice about rupees, like slow withdrawals, is quoted next to Coinbase in Coinbase's own words.</p>
   <h3>Sending your USDC to the exchange</h3>
-  <p>An exchange only gets your USDC if you send it on a network it takes. Send it on the wrong one and the money can be lost. Here is what each exchange tells the public about USDC deposits.</p>
+  <p>An exchange only gets your USDC if you send it on a network it takes. Send it on the wrong one and the money can be lost. Here is what WazirX and Coinbase tell the public about USDC deposits.</p>
   <div class="tablewrap"><table>
     <thead><tr><th>Exchange</th><th>Takes USDC on Solana?</th><th>How we know</th></tr></thead>
     <tbody>
       <tr><td>WazirX</td><td id="wzxSol">Loading...</td><td>Read every hour from WazirX's public API, which lists the networks it takes deposits on. We also checked the deposit screen in the WazirX app on 12 Dec 2026: USDC is Ethereum only.</td></tr>
       <tr><td>Coinbase</td><td id="cbSol">Loading...</td><td>Read every hour from Coinbase's public list of USDC networks. We only count Solana if the list gives the real USDC mint. We also saw Solana on the deposit screen in the Coinbase India app on 12 Dec 2026. Coinbase holds a deposit from your own wallet until you confirm it's yours.</td></tr>
-      <tr><td>CoinDCX</td><td>Not published</td><td>CoinDCX doesn't publish its deposit networks. It also asks you to fill a travel rule form for every deposit from your own wallet.</td></tr>
     </tbody>
   </table></div>
   <p>Taking SOL on Solana isn't the same as taking USDC on Solana. WazirX, for example, takes SOL on Solana but USDC only on Ethereum. So we check USDC itself.</p>
-  <p>That's why the headline names an exchange that lists Solana when there is one. If none does, it uses the best one that doesn't say, and tells you to check its deposit screen first. It never uses one we know doesn't take USDC on Solana.</p>
+  <p>The headline never uses an exchange we know doesn't take USDC on Solana.</p>
   <h3>Bank wire</h3>
   <div class="formula">rupees = dollars x SBI's TT buy rate</div>
   <p>From SBI's daily forex card rate sheet. This is before any bank charges.</p>
@@ -123,7 +122,7 @@
   <ol class="plain">
     <li><b>Big amounts.</b> We use the best price on each order book. A big sale eats into lower bids, so you'd get less than we show. We don't read how deep the book is.</li>
     <li><b>Fees.</b> Coinbase's fee is our guess. CoinDCX's is the lowest tier on its fees page. People who trade a lot pay less.</li>
-    <li><b>Getting your USDC to the exchange.</b> WazirX and Coinbase publish which networks they take, and we read both every hour. CoinDCX doesn't, so we can't tell you if it takes USDC on Solana. Check the deposit screen before you send. If Solana isn't there, moving your USDC to another network first costs a fee we don't count.</li>
+    <li><b>Getting your USDC to the exchange.</b> WazirX and Coinbase publish which networks they take, and we read both every hour. Check the deposit screen before you send. If Solana isn't there, moving your USDC to another network first costs a fee we don't count.</li>
     <li><b>Cashing out.</b> We flag an exchange only when its own status page reports a problem. Coinbase is the only one with a public status page we read. A problem at CoinDCX or WazirX wouldn't show here.</li>
     <li><b>Tax.</b> An estimate. We use the cautious value for what your USDC cost, and leave out surcharge, GST and FEMA. See <a href="#tax">Tax</a>. Ask a CA.</li>
     <li><b>The bank rate.</b> SBI's sheet says these "card rates for transactions between Rs. 10 lakhs and Rs. 20 lakhs" are "to be used as reference rates". For smaller amounts it says to contact a branch. Your bank may give a lower rate and charge a fee, so the real bank number is usually a little worse than ours.</li>
