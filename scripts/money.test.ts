@@ -65,3 +65,46 @@ test("routes: a notice that isn't an outage (slow withdrawals) doesn't hide the 
   };
   assert.equal(bestSell(india, 500).ex, "Coinbase");
 });
+
+test("solana deposits: listed networks decide it, no list means the exchange doesn't say", async () => {
+  // @ts-ignore plain js module
+  const { solanaDeposit } = await import("../site/js/money.js");
+  const india = {
+    depositNetworks: {
+      WazirX: { usdc: [{ id: "eth", name: "Ethereum (ERC20)" }] },
+      Other: { usdc: [{ id: "eth", name: "Ethereum (ERC20)" }, { id: "sol", name: "Solana" }] },
+      Off: { usdc: [] },
+    },
+  };
+  assert.deepEqual(solanaDeposit(india, "WazirX"), { status: "no", nets: ["Ethereum"] });
+  assert.equal(solanaDeposit(india, "Other").status, "yes");
+  assert.deepEqual(solanaDeposit(india, "Off"), { status: "no", nets: [] });
+  assert.equal(solanaDeposit(india, "CoinDCX").status, "unknown");
+  assert.equal(solanaDeposit({}, "WazirX").status, "unknown");
+});
+
+test("headline: never an exchange that can't take solana usdc, confirmed beats unknown", async () => {
+  // @ts-ignore plain js module
+  const { headlineSell, sellRoutes } = await import("../site/js/money.js");
+  type Net = { id: string; name: string };
+  const base = {
+    real: { usdt: 92.5, usdc: 92.5 },
+    usdc: [{ name: "WazirX", bid: 104 }, { name: "Coinbase", bid: 103 }, { name: "CoinDCX", bid: 101 }],
+    notices: [] as { venue: string; title: string; since: string; blocking: boolean }[],
+  };
+  const eth: Net[] = [{ id: "eth", name: "Ethereum (ERC20)" }];
+  // wazirx pays the most but only takes ethereum
+  let india: typeof base & { depositNetworks: Record<string, { usdc: Net[] }> } = { ...base, depositNetworks: { WazirX: { usdc: eth } } };
+  assert.equal(headlineSell(sellRoutes(india, 500)).ex, "Coinbase");
+  // a confirmed solana route wins over a better price that isn't confirmed
+  india = { ...base, depositNetworks: { WazirX: { usdc: eth }, CoinDCX: { usdc: [{ id: "sol", name: "Solana" }] } } };
+  assert.equal(headlineSell(sellRoutes(india, 500)).ex, "CoinDCX");
+  // nothing left once the unknown one has a cash-out outage
+  india = {
+    ...base,
+    usdc: [{ name: "WazirX", bid: 104 }, { name: "Coinbase", bid: 103 }],
+    depositNetworks: { WazirX: { usdc: eth } },
+    notices: [{ venue: "Coinbase", title: "INR withdrawals unavailable", since: "2026-11-09T00:00:00Z", blocking: true }],
+  };
+  assert.equal(headlineSell(sellRoutes(india, 500)), null);
+});

@@ -4,7 +4,7 @@ export const TAX = 0.312; // 30% + 4% cess. surcharge left out on purpose
 export const DCX_FEE = 0.0059; // coindcx 0.5% fee + 18% gst on the fee
 export const TDS = 0.01;
 // trading fee + 18% gst on the fee, per exchange. used only when we can't read it live.
-// coindcx: 0.5% from its fee page. coinbase publishes no india retail fee, 0.6% is our guess
+// coindcx: 0.5% from its fees page, lowest tier. coinbase publishes no india retail fee, 0.6% is our guess
 export const FEES = { CoinDCX: 0.0059, WazirX: 0.00472, Coinbase: 0.00708 };
 
 export const gapPct = (local, real) => (local / real - 1) * 100;
@@ -41,6 +41,15 @@ export const feeFor = (india, venue, coin = "usdc") => {
 // open outages from the exchange's own status page, like coinbase's inr withdrawals
 export const noticeFor = (india, venue) => (india.notices ?? []).find((n) => n.venue === venue) ?? null;
 
+// can you send usdc on solana straight to this exchange? only wazirx lists its deposit
+// networks publicly (read every hour). yes = solana listed, no = listed without solana,
+// unknown = the exchange doesn't publish them
+export function solanaDeposit(india, venue, coin = "usdc") {
+  const nets = india.depositNetworks?.[venue]?.[coin];
+  if (!Array.isArray(nets)) return { status: "unknown", nets: [] };
+  return { status: nets.some((n) => n.id === "sol") ? "yes" : "no", nets: nets.map((n) => n.name.replace(/\s*\(.*\)$/, "")) };
+}
+
 // every way to sell usdc for rupees right now, most rupees first
 export function sellRoutes(india, usd) {
   const real = india.real.usdc ?? india.real.usdt;
@@ -49,7 +58,7 @@ export function sellRoutes(india, usd) {
     const px = v.bid ?? v.price;
     if (typeof px !== "number" || px <= 0) continue;
     const fee = feeFor(india, v.name);
-    out.push({ ...sellInIndia(usd, { indiaPrice: px, realPrice: real, fee: fee.rate }), ex: v.name, px, fee, notice: noticeFor(india, v.name) });
+    out.push({ ...sellInIndia(usd, { indiaPrice: px, realPrice: real, fee: fee.rate }), ex: v.name, px, fee, notice: noticeFor(india, v.name), solana: solanaDeposit(india, v.name) });
   }
   return out.sort((a, b) => b.net - a.net);
 }
@@ -59,6 +68,13 @@ export const bestSell = (india, usd) => {
   const all = sellRoutes(india, usd);
   return all.find((r) => !r.notice?.blocking) ?? all[0] ?? null;
 };
+
+// the route the headline talks about. it has to cash out today, and take usdc sent on
+// solana: confirmed first, then "doesn't say". never one that we know doesn't take it
+export function headlineSell(routes) {
+  const open = routes.filter((r) => !r.notice?.blocking);
+  return open.find((r) => r.solana.status === "yes") ?? open.find((r) => r.solana.status === "unknown") ?? null;
+}
 
 export function buyInIndia(inr, { indiaPrice, realPrice }) {
   const got = inr / indiaPrice;
