@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-10T11:47:44.750Z",
+ "builtAt": "2026-12-14T12:14:03.792Z",
  "columns": [
   "day",
   "coindcxClose",
@@ -11,49 +11,21 @@
  "sources": [
   {
    "url": "https://public.coindcx.com/market_data/candles?pair=I-USDT_INR&interval=1d&limit=400",
-   "at": "2026-12-10T11:47:43.909Z",
-   "sha256": "dbe98d567a7d578e88d64561c8d3c5dac39a29a3154f8f139c7d3847a156b0b1"
+   "at": "2026-12-14T12:14:02.665Z",
+   "sha256": "d4af72241492a49fab975e29c12c1fd771aac10179d63ae3a8771446bc6312e5"
   },
   {
    "url": "https://api.wazirx.com/sapi/v1/klines?symbol=usdtinr&interval=1d&limit=400",
-   "at": "2026-12-10T11:47:44.068Z",
-   "sha256": "0773fb1cbea371f1204fa1b632dd54d844d41692d198679fe0a6b0a00c0bdb0b"
+   "at": "2026-12-14T12:14:03.597Z",
+   "sha256": "68f7739419399bc171b81832a48f2ffea2c7ce21714f751cefa57f7b5bcff84d"
   },
   {
-   "url": "https://api.coingecko.com/api/v3/coins/tether/market_chart?vs_currency=inr&days=365&interval=daily",
-   "at": "2026-12-10T11:47:44.746Z",
-   "sha256": "e0138c550772b25f16d37b00a00398ec7c1f1e1cdf622cc952d9110904020414"
+   "url": "https://pro-api.coingecko.com/api/v3/coins/tether/market_chart?vs_currency=inr&days=365&interval=daily",
+   "at": "2026-12-14T12:14:03.790Z",
+   "sha256": "be109d201571800a50dcfd4d87e3db88b1e3b335f37b9befbccb6a3d2197432f"
   }
  ],
  "rows": [
-  [
-   "2025-12-11",
-   91.38,
-   90.9,
-   90.5458,
-   0.921
-  ],
-  [
-   "2025-12-12",
-   90.8,
-   91.22,
-   90.6001,
-   0.221
-  ],
-  [
-   "2025-12-13",
-   90.17,
-   90.84,
-   90.6031,
-   -0.478
-  ],
-  [
-   "2025-12-14",
-   90.87,
-   90.3,
-   90.7944,
-   0.083
-  ],
   [
    "2025-12-15",
    91.3,
@@ -2576,10 +2548,38 @@
   ],
   [
    "2026-12-10",
-   101.1,
-   100.1,
-   92.4756,
-   9.326
+   101.12,
+   100.99,
+   92.6863,
+   9.099
+  ],
+  [
+   "2026-12-11",
+   101.16,
+   101.49,
+   92.3196,
+   9.576
+  ],
+  [
+   "2026-12-12",
+   101.4,
+   101.21,
+   92.3439,
+   9.807
+  ],
+  [
+   "2026-12-13",
+   101.2,
+   100.89,
+   92.3505,
+   9.583
+  ],
+  [
+   "2026-12-14",
+   99.76,
+   100.53,
+   92.3413,
+   8.034
   ]
  ]
 }
