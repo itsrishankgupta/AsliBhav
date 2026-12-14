@@ -64,11 +64,26 @@ function setHeadline(parts) {
   }
 }
 
-function row({ name, tag, warn, amount, how, diff }) {
+// one row in the "every way" list. details open on tap
+function row({ name, tags = [], amount, bar = null, diff, how }) {
   const li = el("li");
-  const nm = el("div", "r-name", name);
-  if (tag) nm.appendChild(el("small", warn ? "warn" : null, tag));
-  li.append(nm, el("div", "r-amt", amount), el("div", "r-how", how), el("div", "r-diff", diff));
+  const box = el(how ? "details" : "div");
+  const top = el(how ? "summary" : "div", "r-head");
+  const nm = el("span", "r-name", name);
+  for (const t of tags) nm.appendChild(el("small", t.warn ? "warn" : null, t.text));
+  top.append(nm, el("span", "r-amt", amount));
+  if (bar != null) {
+    const b = el("span", "r-bar");
+    const fill = el("i");
+    fill.style.width = Math.max(2, bar * 100).toFixed(1) + "%";
+    b.appendChild(fill);
+    top.appendChild(b);
+  }
+  top.appendChild(el("span", "r-diff", diff));
+  if (how) top.appendChild(el("span", "r-more"));
+  box.appendChild(top);
+  if (how) box.appendChild(el("p", "r-how", how));
+  li.appendChild(box);
   return li;
 }
 
@@ -81,22 +96,32 @@ function depositLine(r) {
   return "Doesn't publish which networks it takes USDC on. Check its deposit screen for Solana.";
 }
 
-// a slow-withdrawal note from the exchange's status page belongs next to the headline too
-const statusLine = (r) => (r.notice && !r.notice.blocking ? ` Its status page says: "${firstSentence(r.notice.latest || r.notice.title)}"` : "");
-
+const RANK = { yes: 0, unknown: 1, no: 2 };
 function beforeYouSend() {
-  const p = $("note2");
-  p.textContent = "";
-  const all = IN.usdc.map((v) => ({ ex: v.name, ...solanaDeposit(IN, v.name) }));
-  const yes = all.filter((x) => x.status === "yes").map((x) => x.ex);
-  const unknown = all.filter((x) => x.status === "unknown").map((x) => x.ex);
-  const lines = ["Open the exchange's deposit screen and send only on a network it lists. The wrong network can lose the money."];
-  if (yes.length) lines.push(`${and(yes)} ${yes.length > 1 ? "list" : "lists"} Solana for USDC.`);
-  for (const x of all.filter((x) => x.status === "no")) lines.push(x.nets.length ? `${x.ex} takes USDC on ${and(x.nets)} only.` : `${x.ex} isn't taking USDC deposits right now.`);
-  if (unknown.length) lines.push(`${and(unknown)} ${unknown.length > 1 ? "don't publish theirs" : "doesn't publish its list"}.`);
-  p.append(el("b", null, "Before you send:"), " " + lines.join(" "));
+  const box = $("send");
+  box.textContent = "";
+  const all = IN.usdc
+    .map((v) => ({ ex: v.name, ...solanaDeposit(IN, v.name) }))
+    .filter((x) => x.status !== "quiet")
+    .sort((a, b) => RANK[a.status] - RANK[b.status]);
+  if (!all.length) return;
+  box.appendChild(el("b", null, "Before you send USDC from a Solana wallet"));
+  const ul = el("ul");
+  for (const x of all) {
+    const li = el("li");
+    const txt = x.status === "yes" ? "Takes it on Solana" : x.status === "no" ? (x.nets.length ? `${and(x.nets)} only` : "Deposits off") : "Check its deposit screen";
+    li.append(el("span", null, x.ex), el("span", x.status === "yes" ? "ok" : null, txt));
+    ul.appendChild(li);
+  }
+  box.append(ul, el("p", null, "Send only on a network the deposit screen lists. The wrong network can lose the money."));
 }
 beforeYouSend();
+
+function head(kicker, parts, lede) {
+  $("kicker").textContent = kicker;
+  setHeadline(parts);
+  $("lede").textContent = lede;
+}
 
 function update() {
   const inp = $("amt");
@@ -119,13 +144,13 @@ function update() {
       else if (r.notice) how += ` ${r.ex}'s status page, ${shortDate((r.notice.updated ?? r.notice.since).slice(0, 10))}: "${firstSentence(r.notice.latest || r.notice.title)}"`;
       const dl = depositLine(r);
       if (dl) how += " " + dl;
-      return { name: `Sell USDC on ${r.ex}`, got: r.net, how, blocked: !!r.notice?.blocking, noted: !!r.notice && !r.notice.blocking, noSolana: r.solana.status === "no" };
+      return { name: `Sell on ${r.ex}`, got: r.net, how, blocked: !!r.notice?.blocking, noted: !!r.notice && !r.notice.blocking, noSolana: r.solana.status === "no" };
     });
-    if (bank != null) list.push({ name: "Bank wire, SBI rate", got: bank, how: `SBI buys at ₹${IN.sbi.ttBuy}, before bank charges`, bank: true });
+    if (bank != null) list.push({ name: "SBI bank wire", got: bank, how: `SBI buys at ₹${IN.sbi.ttBuy}, before bank charges.`, bank: true });
     const { size, quotes } = closestQuotes(IN.apps, amt);
     for (const q of quotes) {
       const got = viaApp(amt, q);
-      if (got > 0) list.push({ name: q.name, got, how: size === amt ? `sent from a US bank, quote for $${size}` : `sent from a US bank, worked out from the $${size} quote` });
+      if (got > 0) list.push({ name: q.name, got, how: size === amt ? `Sent from a US bank. Quote for $${size}.` : `Sent from a US bank. Worked out from the $${size} quote.` });
     }
     list.sort((a, b) => b.got - a.got);
 
@@ -133,47 +158,51 @@ function update() {
     const best = headlineSell(routes);
     const more = best && bank != null ? best.net - bank : 0;
     const usd = "$" + nf(amt, 0, "en-US");
-    const every = "We compare the bank, transfer apps and Indian exchanges every hour, after fees and tax.";
-    if (best && more > 1 && best.solana.status === "yes") {
-      setHeadline([`Got ${usd} in USDC on Solana? Sell it on ${best.ex} and you get `, { hl: `${inr(more)} more` }, " than at the bank today, even after tax."]);
-      $("lede").textContent = `${best.ex} takes USDC sent on Solana and pays ₹${nf(best.px, 2)} per USDC right now.${statusLine(best)} ${every}`;
-    } else if (best && more > 1 && best.solana.status === "quiet") {
-      setHeadline([`Got ${usd} in USDC? Sell it on ${best.ex} and you get `, { hl: `${inr(more)} more` }, " than at the bank today, even after tax."]);
-      $("lede").textContent = `${best.ex} pays ₹${nf(best.px, 2)} per USDC right now.${statusLine(best)} ${every}`;
+    const slow = best?.notice && !best.notice.blocking ? ` ${best.ex} has an open notice about rupee withdrawals, see below.` : "";
+    if (!amt) {
+      head("Type the dollars you got below", ["Your dollars in rupees"], "");
+    } else if (best && bank == null) {
+      head(`Your ${usd} in USDC, sold on ${best.ex} today`, [{ hl: inr(best.net) }], `After fees and tax. No SBI rate today to compare with.${slow}`);
     } else if (best && more > 1) {
-      setHeadline([`Got ${usd} in USDC? In India it sells for `, { hl: `${inr(more)} more` }, " than at the bank today, even after tax."]);
-      $("lede").textContent = `That's on ${best.ex}, at ₹${nf(best.px, 2)} per USDC right now. ${best.ex} doesn't publish which networks it takes USDC on, so check its deposit screen for Solana before you send.${statusLine(best)} ${every}`;
+      const on = best.solana.status === "yes" ? " on Solana" : "";
+      const where = best.solana.status === "unknown" ? "sold in India" : `sold on ${best.ex}`;
+      const check = best.solana.status === "unknown" ? ` That's on ${best.ex}. Check its deposit screen for Solana before you send.` : "";
+      head(`Your ${usd} in USDC${on}, ${where} today`, [{ hl: `${inr(more)} more` }, " than the bank"], `After fees and tax.${check}${slow}`);
     } else if (best) {
-      setHeadline([`Got ${usd}? Today the bank gives you more than selling USDC in India.`]);
-      $("lede").textContent = every;
+      head(`Your ${usd} in USDC today`, ["The bank pays more today"], `Selling on ${best.ex} gets ${inr(-more)} less, after fees and tax.`);
     } else {
-      setHeadline([`Got ${usd} in USDC? Here's every way to turn it into rupees today.`]);
-      $("lede").textContent = `None of the Indian exchanges we track can both take USDC on Solana and pay out to a bank right now. ${every}`;
+      head(`Your ${usd} in USDC today`, ["No exchange route today"], "None of the exchanges we track can take USDC on Solana and pay out right now. The bank and the apps are below.");
     }
     $("hint").textContent = "How many dollars did you get?";
     $("t1l").textContent = "At the bank (SBI rate)";
     $("t1v").textContent = bank != null ? inr(bank) : "no rate today";
-    $("t2l").textContent = best ? `Selling USDC on ${best.ex}, after tax` : "Selling USDC in India";
+    $("t2l").textContent = best ? `Sold on ${best.ex}, after tax` : "Sold in India";
     $("t2v").textContent = best ? inr(best.net) : "no route today";
-    $("diff").textContent = more > 1 ? `${inr(more)} more` : bank != null && best ? `${inr(-more)} less` : "";
-    $("listTitle").textContent = "Paid by bank or an app instead? Every way, best first";
+    $("diff").textContent = more > 1 ? `+${inr(more)}` : "";
+    $("listTitle").textContent = "Every way to get rupees, best first";
     const top = list.find((x) => !x.blocked);
+    const maxExtra = bank != null ? Math.max(0, ...list.map((r) => r.got - bank)) : 0;
     list.forEach((r, i) => {
       if (!showAll && i >= 4) return;
       const d = bank != null ? r.got - bank : 0;
+      const tags = [];
+      if (r.blocked) tags.push({ text: "cash-out down", warn: true });
+      else if (r === top) tags.push({ text: "most rupees" });
+      if (r.noSolana) tags.push({ text: "no Solana", warn: true });
+      if (r.noted) tags.push({ text: "see note", warn: true });
       ol.appendChild(row({
         name: r.name,
-        tag: r.blocked ? "cash-out down" : r === top ? "most rupees" : r.noSolana ? "no Solana" : r.noted ? "read the note" : null,
-        warn: r.blocked || (r !== top && (r.noSolana || r.noted)),
+        tags,
         amount: inr(r.got),
+        bar: !r.bank && d > 0 && maxExtra > 0 ? d / maxExtra : null,
+        diff: r.bank ? "The others are compared to this" : Math.abs(d) < 1 ? "Same as the bank" : d > 0 ? `+${inr(d)} vs the bank` : `${inr(-d)} less than the bank`,
         how: r.how,
-        diff: r.bank ? "others are compared to this" : Math.abs(d) < 1 ? "same as the bank" : `${inr(Math.abs(d))} ${d > 0 ? "more" : "less"} than the bank`,
       }));
     });
     $("more").hidden = list.length <= 4;
     $("more").textContent = showAll ? "Show less" : `Show ${list.length - 4} more`;
-    $("note2").hidden = false;
-    $("note").textContent = "Rough numbers, not advice. Tax here is 30% plus cess on the profit only: what you sell for, minus what the USDC was worth when you got it. CAs value it two ways, and we use the one with more tax. The exchange holds back 1% TDS, which counts toward your tax when you file. Income tax on the payment itself isn't counted. Ask a CA. ";
+    $("send").hidden = false;
+    $("note").textContent = "Estimates, not advice. Tax is 30% plus cess on the profit only, and the 1% TDS counts toward your tax when you file. Income tax on the payment isn't included. ";
     const a = el("a", null, "How we count tax");
     a.href = "method.html#tax";
     $("note").appendChild(a);
@@ -182,24 +211,27 @@ function update() {
     const venues = usdtVenues.map((v) => ({ ...v, price: v.ask ?? v.price })).sort((a, b) => a.price - b.price);
     const best = venues[0];
     const b = buyInIndia(amt, { indiaPrice: best.price, realPrice: realUsdt });
-    setHeadline([`Buying USDT with ${inr(amt)}? `, { hl: inr(b.extra) }, " of it is the extra today."]);
-    $("lede").textContent = `Even the cheapest Indian exchange charges ${BUYS[0].gap.toFixed(1)}% above the real dollar rate right now. A year ago the gap was ${SERIES[0][4].toFixed(1)}%. It moves a lot, so a better day can save you real money.`;
+    if (!amt) head("Type what you're spending below", ["Your rupees in USDT"], "");
+    else head(`Spending ${inr(amt)} on USDT today`, [{ hl: inr(b.extra) }, " of it is the extra"], `Even the cheapest exchange, ${best.name}, charges ${gapPct(best.price, realUsdt).toFixed(1)}% above the real rate. A year ago the gap was ${SERIES[0][4].toFixed(1)}%.`);
     $("hint").textContent = "How much are you spending?";
     $("t1l").textContent = "At the real rate you'd get";
-    $("t1v").textContent = `${nf(b.fair, 2)} USDT`;
+    const usdt = (box, n) => {
+      box.textContent = "";
+      box.append(nf(n, 2), el("small", "unit", " USDT"));
+    };
+    usdt($("t1v"), b.fair);
     $("t2l").textContent = `On ${best.name} today you get`;
-    $("t2v").textContent = `${nf(b.got, 2)} USDT`;
-    $("diff").textContent = `${inr(b.extra)} extra`;
+    usdt($("t2v"), b.got);
+    $("diff").textContent = amt ? `${inr(b.extra)} extra` : "";
     $("listTitle").textContent = "Cheapest place to buy today";
     venues.forEach((v, i) => ol.appendChild(row({
       name: v.name,
-      tag: i === 0 && venues.length > 1 ? "cheapest" : null,
+      tags: i === 0 && venues.length > 1 ? [{ text: "cheapest" }] : [],
       amount: `₹${nf(v.price, 2)}`,
-      how: "price of 1 USDT if you buy now",
-      diff: `${nf(amt / v.price, 2)} USDT for your ${inr(amt)}`,
+      diff: `per USDT now, so ${inr(amt)} gets ${nf(amt / v.price, 2)} USDT`,
     })));
     $("more").hidden = true;
-    $("note2").hidden = true;
+    $("send").hidden = true;
     $("note").textContent = "Before exchange fees and 1% TDS. Prices are what sellers ask on each exchange at the time shown. Not advice.";
   }
 }

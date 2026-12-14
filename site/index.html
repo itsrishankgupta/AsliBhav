@@ -56,6 +56,7 @@
       <button type="button" data-mode="paid" aria-pressed="true">I got paid in dollars</button>
       <button type="button" data-mode="buy" aria-pressed="false">I'm buying crypto</button>
     </div>
+    <p class="kicker" id="kicker">&nbsp;</p>
     <h1 id="headline">&nbsp;</h1>
     <p class="lede" id="lede"></p>
 
@@ -64,13 +65,12 @@
       <p class="hint muted" id="hint"></p>
       <div class="compare">
         <div class="tile"><span id="t1l"></span><b id="t1v"></b></div>
-        <div class="tile dark"><span id="t2l"></span><b id="t2v"></b></div>
+        <div class="tile dark"><span id="t2l"></span><b id="t2v"></b><i class="plus" id="diff"></i></div>
       </div>
-      <div class="diffrow"><span class="gappill" id="diff"></span></div>
       <h3 id="listTitle"></h3>
       <ol class="routes" id="routes"></ol>
       <button class="pill soft" id="more" type="button" style="margin-top:10px"></button>
-      <p class="note" id="note2"></p>
+      <div class="send" id="send"></div>
       <p class="note" id="note"></p>
     </section>
   </div>
