@@ -55,7 +55,7 @@ export function drawChart(box, tip, series) {
     lastMonth = mo;
     const mm = +r[0].slice(5, 7);
     if ((W < 500 && mm % 3 !== 1) || (W >= 500 && mm % 2 !== 1)) return;
-    const label = new Date(r[0] + "T00:00:00Z").toLocaleDateString("en-IN", { month: "short", timeZone: "UTC" }) + (mm === 1 ? " " + r[0].slice(0, 4) : "");
+    const label = new Date(r[0] + "T00:00:00Z").toLocaleDateString("en-IN", { month: "short", timeZone: "UTC" }) + (mm === 1 && W >= 500 ? " " + r[0].slice(0, 4) : "");
     add("text", { x: x(i), y: H - 6, "font-size": 12, fill: "#666" }, label);
   });
   let line = "";

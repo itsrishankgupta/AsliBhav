@@ -1,0 +1,650 @@
+{
+ "builtAt": "2026-12-14T19:33:37.422Z",
+ "rule": "Coingecko says the coin's home chain is Solana, and it has a rupee market on one of these exchanges.",
+ "venues": [
+  "CoinDCX",
+  "WazirX",
+  "KoinBX",
+  "Coinbase"
+ ],
+ "tokens": [
+  {
+   "id": "act-i-the-ai-prophecy",
+   "symbol": "ACT",
+   "name": "Act I The AI Prophecy",
+   "mint": "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump",
+   "decimals": 6,
+   "markets": {
+    "CoinDCX": "ACTINR"
+   }
+  },
+  {
+   "id": "comedian",
+   "symbol": "BAN",
+   "name": "Comedian",
+   "mint": "9PR7nCP9DpcUotnDPVLUBUZKu5WAYkwrCUx9wDnSpump",
+   "decimals": 6,
+   "markets": {
+    "CoinDCX": "BANINR"
+   }
+  },
+  {
+   "id": "book-of-meme",
+   "symbol": "BOME",
+   "name": "BOOK OF MEME",
+   "mint": "ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82",
+   "decimals": 6,
+   "markets": {
+    "WazirX": "BOME",
+    "CoinDCX": "BOMEINR"
+   }
+  },
+  {
+   "id": "bonk",
+   "symbol": "BONK",
+   "name": "Bonk",
+   "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "decimals": 5,
+   "markets": {
+    "WazirX": "BONK",
+    "CoinDCX": "BONKINR"
+   }
+  },
+  {
+   "id": "chill-guy",
+   "symbol": "CHILLGUY",
+   "name": "Just a chill guy",
+   "mint": "Df6yfrKC8kZE3KNkrHERKzAetSxbrWeniQfyJY4Jpump",
+   "decimals": 6,
+   "markets": {
+    "CoinDCX": "CHILLGUYINR"
+   }
+  },
+  {
+   "id": "drift-protocol",
+   "symbol": "DRIFT",
+   "name": "Drift Protocol",
+   "mint": "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7",
+   "decimals": 6,
+   "markets": {
+    "CoinDCX": "DRIFTINR"
+   }
+  },
+  {
+   "id": "elizaos",
+   "symbol": "ELIZAOS",
+   "name": "ElizaOS",
+   "mint": "DuMbhu7mvQvqQHGcnikDgb4XegXJRyhUBfdU22uELiZA",
+   "decimals": 9,
+   "markets": {
+    "CoinDCX": "ELIZAOSINR"
+   }
+  },
+  {
+   "id": "fartcoin",
+   "symbol": "FARTCOIN",
+   "name": "Fartcoin",
+   "mint": "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+   "decimals": 6,
+   "markets": {
+    "KoinBX": "FARTCOIN",
+    "CoinDCX": "FARTCOININR"
+   }
+  },
+  {
+   "id": "bonfida",
+   "symbol": "FIDA",
+   "name": "Bonfida",
+   "mint": "EchesyfXePKdLtoiZSL8pBe8Myagyy8ZRqsACNCFGnvp",
+   "decimals": 6,
+   "markets": {
+    "CoinDCX": "FIDAINR"
+   }
+  },
+  {
+   "id": "stepn",
+   "symbol": "GMT",
+   "name": "GMT",
+   "mint": "7i5KKsX2weiTkry7jA4ZwSuXGhs5eJBEjY8vVxR4pfRx",
+   "decimals": 9,
+   "markets": {
+    "CoinDCX": "GMTINR"
+   }
+  },
+  {
+   "id": "goatseus-maximus",
+   "symbol": "GOAT",
+   "name": "Goatseus Maximus",
+   "mint": "CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump",
+   "decimals": 6,
+   "markets": {
+    "CoinDCX": "GOATINR"
+   }
+  },
+  {
+   "id": "grass",
+   "symbol": "GRASS",
+   "name": "Grass",
+   "mint": "Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs",
+   "decimals": 9,
+   "markets": {
+    "CoinDCX": "GRASSINR"
+   }
+  },
+  {
+   "id": "griffain",
+   "symbol": "GRIFFAIN",
+   "name": "GRIFFAIN",
+   "mint": "KENJSUYLASHUMfHyy5o4Hp2FdNqZg1AsUPhfH2kYvEP",
+   "decimals": 6,
+   "markets": {
+    "CoinDCX": "GRIFFAININR"
+   }
+  },
+  {
+   "id": "helium",
+   "symbol": "HNT",
+   "name": "Helium",
+   "mint": "hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux",
+   "decimals": 8,
+   "markets": {
+    "WazirX": "HNT",
+    "CoinDCX": "HNTINR"
+   }
+  },
+  {
+   "id": "huma-finance",
+   "symbol": "HUMA",
+   "name": "Huma Finance",
+   "mint": "HUMA1821qVDKta3u2ovmfDQeW2fSQouSKE8fkF44wvGw",
+   "decimals": 6,
+   "markets": {
+    "CoinDCX": "HUMAINR"
+   }
+  },
+  {
+   "id": "io",
+   "symbol": "IO",
+   "name": "io.net",
+   "mint": "BZLbGTNCSFfoth2GYDtwr7e4imWzpR5jqcUuGEwr646K",
+   "decimals": 8,
+   "markets": {
+    "CoinDCX": "IOINR"
+   }
+  },
+  {
+   "id": "jupiter-exchange-solana",
+   "symbol": "JUP",
+   "name": "Jupiter",
+   "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "decimals": 6,
+   "markets": {
+    "KoinBX": "JUP",
+    "CoinDCX": "JUPINR"
+   }
+  },
+  {
+   "id": "solayer",
+   "symbol": "LAYER",
+   "name": "Solayer",
+   "mint": "LAYER4xPpTCb3QL8S9u41EAhAX7mhBn8Q6xMTwY2Yzc",
+   "decimals": 9,
+   "markets": {
+    "CoinDCX": "LAYERINR"
+   }
+  },
+  {
+   "id": "magic-eden",
+   "symbol": "ME",
+   "name": "Magic Eden",
+   "mint": "MEFNBXixkEbait3xn9bkm8WsJzXtVsaJEn4c8Sam21u",
+   "decimals": 6,
+   "markets": {
+    "CoinDCX": "MEINR"
+   }
+  },
+  {
+   "id": "melania-meme",
+   "symbol": "MELANIA",
+   "name": "Melania Meme",
+   "mint": "FUAfBo2jgks6gB4Z4LfZkqSZgzNucisEHqnNebaRxM1P",
+   "decimals": 6,
+   "markets": {
+    "CoinDCX": "MELANIAINR"
+   }
+  },
+  {
+   "id": "cat-in-a-dogs-world",
+   "symbol": "MEW",
+   "name": "cat in a dogs world",
+   "mint": "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5",
+   "decimals": 5,
+   "markets": {
+    "CoinDCX": "MEWINR"
+   }
+  },
+  {
+   "id": "moo-deng",
+   "symbol": "MOODENG",
+   "name": "Moo Deng",
+   "mint": "ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY",
+   "decimals": 6,
+   "markets": {
+    "CoinDCX": "MOODENGINR"
+   }
+  },
+  {
+   "id": "myro",
+   "symbol": "MYRO",
+   "name": "MYRO",
+   "mint": "Bm3dgkZrjH7eaz1GBH1R2ZHkp7nZUoPNJhjekoxepump",
+   "decimals": 6,
+   "markets": {
+    "CoinDCX": "MYROINR"
+   }
+  },
+  {
+   "id": "orca",
+   "symbol": "ORCA",
+   "name": "Orca",
+   "mint": "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE",
+   "decimals": 6,
+   "markets": {
+    "CoinDCX": "ORCAINR"
+   }
+  },
+  {
+   "id": "pudgy-penguins",
+   "symbol": "PENGU",
+   "name": "Pudgy Penguins",
+   "mint": "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv",
+   "decimals": 6,
+   "markets": {
+    "CoinDCX": "PENGUINR"
+   }
+  },
+  {
+   "id": "peanut-the-squirrel",
+   "symbol": "PNUT",
+   "name": "Peanut the Squirrel",
+   "mint": "2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump",
+   "decimals": 6,
+   "markets": {
+    "CoinDCX": "PNUTINR"
+   }
+  },
+  {
+   "id": "ponke",
+   "symbol": "PONKE",
+   "name": "PONKE",
+   "mint": "5z3EqYQo9HiCEs3R84RCDMu2n7anpDMxRhdK8PSWmrRC",
+   "decimals": 9,
+   "markets": {
+    "CoinDCX": "PONKEINR"
+   }
+  },
+  {
+   "id": "popcat",
+   "symbol": "POPCAT",
+   "name": "Popcat",
+   "mint": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+   "decimals": 9,
+   "markets": {
+    "CoinDCX": "POPCATINR"
+   }
+  },
+  {
+   "id": "parcl",
+   "symbol": "PRCL",
+   "name": "Parcl",
+   "mint": "4LLbsb5ReP3yEtYzmXewyGjcir5uXtKFURtaEUVC2AHs",
+   "decimals": 6,
+   "markets": {
+    "CoinDCX": "PRCLINR"
+   }
+  },
+  {
+   "id": "pump-fun",
+   "symbol": "PUMP",
+   "name": "Pump.fun",
+   "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+   "decimals": 6,
+   "markets": {
+    "KoinBX": "PUMP",
+    "CoinDCX": "PUMPINR"
+   }
+  },
+  {
+   "id": "pyth-network",
+   "symbol": "PYTH",
+   "name": "Pyth Network",
+   "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+   "decimals": 6,
+   "markets": {
+    "KoinBX": "PYTH",
+    "CoinDCX": "PYTHINR"
+   }
+  },
+  {
+   "id": "raydium",
+   "symbol": "RAY",
+   "name": "Raydium",
+   "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+   "decimals": 6,
+   "markets": {
+    "CoinDCX": "RAYINR"
+   }
+  },
+  {
+   "id": "solana",
+   "symbol": "SOL",
+   "name": "Solana",
+   "mint": "So11111111111111111111111111111111111111112",
+   "decimals": 9,
+   "markets": {
+    "WazirX": "SOL",
+    "KoinBX": "SOL",
+    "Coinbase": "SOL",
+    "CoinDCX": "SOLINR"
+   }
+  },
+  {
+   "id": "tensor",
+   "symbol": "TNSR",
+   "name": "Tensor",
+   "mint": "TNSRxcUxoT9xBG3de7PiJyTDYu7kskLqcpddxnEJAS6",
+   "decimals": 9,
+   "markets": {
+    "CoinDCX": "TNSRINR"
+   }
+  },
+  {
+   "id": "official-trump",
+   "symbol": "TRUMP",
+   "name": "Official Trump",
+   "mint": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+   "decimals": 6,
+   "markets": {
+    "KoinBX": "TRUMP",
+    "CoinDCX": "TRUMPINR"
+   }
+  },
+  {
+   "id": "global-dollar",
+   "symbol": "USDG",
+   "name": "Global Dollar",
+   "mint": "2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH",
+   "decimals": 6,
+   "markets": {
+    "KoinBX": "USDG"
+   }
+  },
+  {
+   "id": "vine",
+   "symbol": "VINE",
+   "name": "Vine",
+   "mint": "6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump",
+   "decimals": 6,
+   "markets": {
+    "CoinDCX": "VINEINR"
+   }
+  },
+  {
+   "id": "wormhole",
+   "symbol": "W",
+   "name": "Wormhole",
+   "mint": "85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ",
+   "decimals": 6,
+   "markets": {
+    "CoinDCX": "WINR"
+   }
+  },
+  {
+   "id": "dogwifcoin",
+   "symbol": "WIF",
+   "name": "dogwifhat",
+   "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+   "decimals": 6,
+   "markets": {
+    "WazirX": "WIF",
+    "KoinBX": "WIF",
+    "CoinDCX": "WIFINR"
+   }
+  },
+  {
+   "id": "zerebro",
+   "symbol": "ZEREBRO",
+   "name": "Zerebro",
+   "mint": "8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn",
+   "decimals": 6,
+   "markets": {
+    "CoinDCX": "ZEREBROINR"
+   }
+  }
+ ],
+ "elsewhere": [
+  "aave",
+  "aethir",
+  "aixbt",
+  "apecoin",
+  "as-roma-fan-token",
+  "audius",
+  "basic-attention-token",
+  "bio-protocol",
+  "bitrise-token",
+  "chaingpt",
+  "chainlink",
+  "chiliz",
+  "coin98",
+  "connect-token-wct",
+  "dao-maker",
+  "de-fi",
+  "ethena",
+  "ethena-usde",
+  "gala",
+  "geodnet",
+  "injective-protocol",
+  "og-fan-token",
+  "ordinals",
+  "pancakeswap-token",
+  "paris-saint-germain-fan-token",
+  "pax-gold",
+  "portal-2",
+  "render-token",
+  "rif-token",
+  "simon-s-cat",
+  "solidus-aitech",
+  "spx6900",
+  "starknet",
+  "sushi",
+  "tether",
+  "usd-coin",
+  "virtual-protocol",
+  "world-liberty-financial",
+  "zetachain",
+  "zignaly"
+ ],
+ "overrides": {
+  "zetachain": "ZetaChain is its own blockchain."
+ },
+ "skipped": [
+  "CoinDCX BBINR: price isn't near any coin called BB",
+  "CoinDCX RWAINR: price isn't near any coin called RWA"
+ ],
+ "sources": [
+  {
+   "what": "Coingecko solana-ecosystem coins, page 1",
+   "url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=inr&category=solana-ecosystem&per_page=250&page=1",
+   "at": "2026-12-14T19:32:51.245Z",
+   "sha256": "6dcb1027253a76fda7aea04235cd7048da0366fae5fb0182032c9823bdf4b089"
+  },
+  {
+   "what": "Coingecko solana-ecosystem coins, page 2",
+   "url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=inr&category=solana-ecosystem&per_page=250&page=2",
+   "at": "2026-12-14T19:32:51.862Z",
+   "sha256": "2c322742bf1c71f5f22f21317d0764f7a321d88134e55c6e179dd59985bc6963"
+  },
+  {
+   "what": "Coingecko solana-ecosystem coins, page 3",
+   "url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=inr&category=solana-ecosystem&per_page=250&page=3",
+   "at": "2026-12-14T19:32:52.564Z",
+   "sha256": "f971cc2ba8e8d195f060c44b577562332cfe6ec4c5f3a50b2452489d3d418248"
+  },
+  {
+   "what": "Coingecko solana-ecosystem coins, page 4",
+   "url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=inr&category=solana-ecosystem&per_page=250&page=4",
+   "at": "2026-12-14T19:32:53.219Z",
+   "sha256": "abac2dacb4ad390ec027649760b00123f7028b5fff2c483390cc0e36d9cd85e9"
+  },
+  {
+   "what": "Coingecko solana-ecosystem coins, page 5",
+   "url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=inr&category=solana-ecosystem&per_page=250&page=5",
+   "at": "2026-12-14T19:32:53.811Z",
+   "sha256": "6c14857b127423706b7f9d8dd3032b5522e297c3638b7ba08dde6f781bc98046"
+  },
+  {
+   "what": "Coingecko solana-ecosystem coins, page 6",
+   "url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=inr&category=solana-ecosystem&per_page=250&page=6",
+   "at": "2026-12-14T19:32:54.788Z",
+   "sha256": "cafa1c321f82f40aa28ee3dd32c9cdfe0f9cac713e323cdd6136a1af614cf1a9"
+  },
+  {
+   "what": "Coingecko solana-ecosystem coins, page 7",
+   "url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=inr&category=solana-ecosystem&per_page=250&page=7",
+   "at": "2026-12-14T19:32:55.471Z",
+   "sha256": "c818a09ca46841a935c0ddd82850c06ce95c9485ed65a84e379c1319ee24c591"
+  },
+  {
+   "what": "Coingecko solana-ecosystem coins, page 8",
+   "url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=inr&category=solana-ecosystem&per_page=250&page=8",
+   "at": "2026-12-14T19:32:56.273Z",
+   "sha256": "84f5998bd9eee8e91e0cef8b84ceee77b2c1b8fe99bcbaf05f42b37776a09696"
+  },
+  {
+   "what": "Coingecko solana-ecosystem coins, page 9",
+   "url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=inr&category=solana-ecosystem&per_page=250&page=9",
+   "at": "2026-12-14T19:32:56.884Z",
+   "sha256": "ed0c78c8d283824940aea8cac3b9b76cc2ddb30a8252cf88358277b9d0b3fe7a"
+  },
+  {
+   "what": "Coingecko solana-ecosystem coins, page 10",
+   "url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=inr&category=solana-ecosystem&per_page=250&page=10",
+   "at": "2026-12-14T19:32:57.631Z",
+   "sha256": "ac8950a0fa699a09a3bc56d26bee8e729eb2d489cf706237b0a907f04a22fb46"
+  },
+  {
+   "what": "Coingecko WazirX tickers, page 1",
+   "url": "https://pro-api.coingecko.com/api/v3/exchanges/wazirx/tickers?page=1",
+   "at": "2026-12-14T19:32:57.982Z",
+   "sha256": "a0f108d8eacd18c465e6d68c49c4b52c90a0381498a65b6ec36ef8cae440384f"
+  },
+  {
+   "what": "Coingecko WazirX tickers, page 2",
+   "url": "https://pro-api.coingecko.com/api/v3/exchanges/wazirx/tickers?page=2",
+   "at": "2026-12-14T19:32:58.317Z",
+   "sha256": "29923c4b39aa6c1d966c263efc67fcd9292ad35235241e74747f749b24bfdd58"
+  },
+  {
+   "what": "Coingecko KoinBX tickers, page 1",
+   "url": "https://pro-api.coingecko.com/api/v3/exchanges/koinbazar/tickers?page=1",
+   "at": "2026-12-14T19:32:58.666Z",
+   "sha256": "b7900316079054feac844671882153c2ca94adea5697050b76a9e175bf0881c7"
+  },
+  {
+   "what": "Coingecko KoinBX tickers, page 2",
+   "url": "https://pro-api.coingecko.com/api/v3/exchanges/koinbazar/tickers?page=2",
+   "at": "2026-12-14T19:32:59.493Z",
+   "sha256": "9821e9a7ac2c2d777d62a398ac661b9be0bc22e8116d57598f64d97cadc629ef"
+  },
+  {
+   "what": "Coingecko Coinbase tickers, page 1",
+   "url": "https://pro-api.coingecko.com/api/v3/exchanges/gdax/tickers?page=1",
+   "at": "2026-12-14T19:32:59.846Z",
+   "sha256": "7812e695f8b7e18c65596763bf512cf4b3ff7843c0570ca40e0715fe6719e788"
+  },
+  {
+   "what": "Coingecko Coinbase tickers, page 2",
+   "url": "https://pro-api.coingecko.com/api/v3/exchanges/gdax/tickers?page=2",
+   "at": "2026-12-14T19:33:00.198Z",
+   "sha256": "68bbc81eda3bf00a272e0682e9b0a26bae9d6147a7a8fbca0daa2e0ac5e0a854"
+  },
+  {
+   "what": "Coingecko Coinbase tickers, page 3",
+   "url": "https://pro-api.coingecko.com/api/v3/exchanges/gdax/tickers?page=3",
+   "at": "2026-12-14T19:33:00.630Z",
+   "sha256": "5a43c3bd13502521d5168d2af7c433c4d5d5dbc32136037e8e460d9b89fda0af"
+  },
+  {
+   "what": "Coingecko Coinbase tickers, page 4",
+   "url": "https://pro-api.coingecko.com/api/v3/exchanges/gdax/tickers?page=4",
+   "at": "2026-12-14T19:33:01.221Z",
+   "sha256": "3db87518e1d631b4ed00957e8c600351853618b39693b7306bfe4506f777a178"
+  },
+  {
+   "what": "Coingecko Coinbase tickers, page 5",
+   "url": "https://pro-api.coingecko.com/api/v3/exchanges/gdax/tickers?page=5",
+   "at": "2026-12-14T19:33:01.775Z",
+   "sha256": "6abe38d18a6ad0e6a1bcf47a69d22f928dbe1968e0d102966d644a366d95276f"
+  },
+  {
+   "what": "Coingecko top coins by market cap, page 1",
+   "url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=inr&order=market_cap_desc&per_page=250&page=1",
+   "at": "2026-12-14T19:33:02.651Z",
+   "sha256": "b095289ca0456d8e1c61a2bd1cdd8427e77ae0bd69410af7c507bb15870cb4b8"
+  },
+  {
+   "what": "Coingecko top coins by market cap, page 2",
+   "url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=inr&order=market_cap_desc&per_page=250&page=2",
+   "at": "2026-12-14T19:33:03.248Z",
+   "sha256": "135538ea728b436de604ed6bd386306a6671ed6945c19676168579c6f410554d"
+  },
+  {
+   "what": "Coingecko top coins by market cap, page 3",
+   "url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=inr&order=market_cap_desc&per_page=250&page=3",
+   "at": "2026-12-14T19:33:03.759Z",
+   "sha256": "24834a107a51ca6e13680bdf73d5fc8e6a9948409d14387dd2c16f9c84ede292"
+  },
+  {
+   "what": "Coingecko top coins by market cap, page 4",
+   "url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=inr&order=market_cap_desc&per_page=250&page=4",
+   "at": "2026-12-14T19:33:04.322Z",
+   "sha256": "4bd05ff68101e249777826c35f0c80933865c5b403b8949d9c26026858054b41"
+  },
+  {
+   "what": "Coingecko top coins by market cap, page 5",
+   "url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=inr&order=market_cap_desc&per_page=250&page=5",
+   "at": "2026-12-14T19:33:04.880Z",
+   "sha256": "230de34802acf255a757b7d7e9e78c83bd0f50fd41d3582f53e5a5d8cc5ce7f4"
+  },
+  {
+   "what": "Coingecko top coins by market cap, page 6",
+   "url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=inr&order=market_cap_desc&per_page=250&page=6",
+   "at": "2026-12-14T19:33:05.389Z",
+   "sha256": "dd8d6633aab72f38f077cb04e927dd4f4b1bbf807f6d26a32b788c93b68d6c24"
+  },
+  {
+   "what": "Coingecko top coins by market cap, page 7",
+   "url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=inr&order=market_cap_desc&per_page=250&page=7",
+   "at": "2026-12-14T19:33:05.952Z",
+   "sha256": "b8d5a2fe4aff79f3cb3c4d6eb204b4200f23f106174da700efa149ca62a91055"
+  },
+  {
+   "what": "Coingecko top coins by market cap, page 8",
+   "url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=inr&order=market_cap_desc&per_page=250&page=8",
+   "at": "2026-12-14T19:33:06.453Z",
+   "sha256": "e65ac2a1eccfa7495afec9784ad07ccf0bb3abae8dc1b01d7c705a08e867fdba"
+  },
+  {
+   "what": "CoinDCX markets",
+   "url": "https://api.coindcx.com/exchange/v1/markets_details",
+   "at": "2026-12-14T19:33:06.682Z",
+   "sha256": "578fa458aef6c0b420e52df72f3ca2458721f1b9bae89a26467662ad90ad4457"
+  },
+  {
+   "what": "CoinDCX ticker",
+   "url": "https://api.coindcx.com/exchange/ticker",
+   "at": "2026-12-14T19:33:06.710Z",
+   "sha256": "1fba74b7afe7adc7560d8e906354bcb48b6f3b4e3b0e0952d4a1459c33b8c298"
+  }
+ ]
+}

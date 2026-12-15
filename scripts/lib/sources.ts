@@ -55,20 +55,24 @@ export async function wazirxDaily() {
 }
 
 export type Book = { bid: number; ask: number; last: number };
+export type DcxTick = { market: string; bid: string; ask: string; last_price: string; volume: string };
+export type WzxTick = { symbol: string; baseAsset: string; quoteAsset: string; bidPrice: string; askPrice: string; lastPrice: string };
 
 // bid = what you get when you sell now, ask = what you pay when you buy now.
 // coingecko gives the last trade; the exchanges' own apis give these two
-export async function indiaBooks(): Promise<{ fs: Fetched[]; books: Record<string, Record<string, Book>> }> {
+export async function indiaBooks(): Promise<{ fs: Fetched[]; books: Record<string, Record<string, Book>>; dcxAll: DcxTick[]; wzxAll: WzxTick[] }> {
   const books: Record<string, Record<string, Book>> = { CoinDCX: {}, WazirX: {}, Coinbase: {} };
   const fs: Fetched[] = [];
   const dcx = await grab("https://api.coindcx.com/exchange/ticker");
   fs.push(dcx);
-  for (const t of JSON.parse(dcx.text) as { market: string; bid: string; ask: string; last_price: string }[]) {
+  const dcxAll = JSON.parse(dcx.text) as DcxTick[];
+  for (const t of dcxAll) {
     if (t.market === "USDCINR" || t.market === "USDTINR") books.CoinDCX[t.market.slice(0, 4).toLowerCase()] = { bid: +t.bid, ask: +t.ask, last: +t.last_price };
   }
   const wzx = await grab("https://api.wazirx.com/sapi/v1/tickers/24hr");
   fs.push(wzx);
-  for (const t of JSON.parse(wzx.text) as { symbol: string; bidPrice: string; askPrice: string; lastPrice: string }[]) {
+  const wzxAll = JSON.parse(wzx.text) as WzxTick[];
+  for (const t of wzxAll) {
     if (t.symbol === "usdcinr" || t.symbol === "usdtinr") books.WazirX[t.symbol.slice(0, 4)] = { bid: +t.bidPrice, ask: +t.askPrice, last: +t.lastPrice };
   }
   // coinbase only has usdc/inr, no usdt
@@ -76,7 +80,7 @@ export async function indiaBooks(): Promise<{ fs: Fetched[]; books: Record<strin
   fs.push(cb);
   const c = JSON.parse(cb.text) as { bid: string; ask: string; price: string };
   books.Coinbase.usdc = { bid: +c.bid, ask: +c.ask, last: +c.price };
-  return { fs, books };
+  return { fs, books, dcxAll, wzxAll };
 }
 
 // wazirx publishes its fee per market, tax included. read it instead of guessing
@@ -87,10 +91,22 @@ export async function wazirxStatus() {
   };
   const fees: Record<string, number> = {};
   for (const m of j.markets) {
-    // the spot market has a fee object per side. "ask" is a sell order
+    // the spot market has a fee object per side. "ask" is a sell order. every inr market,
+    // the solana tokens page needs the buy side too but wazirx charges the same both ways
     const taker = m.fee?.ask?.taker;
-    if (m.quoteMarket === "inr" && (m.baseMarket === "usdc" || m.baseMarket === "usdt") && typeof taker === "number") fees[m.baseMarket] = taker;
+    if (m.quoteMarket === "inr" && typeof taker === "number") fees[m.baseMarket] = taker;
   }
+  return { f, fees };
+}
+
+// koinbx publishes a fee per pair through the api behind its fees page (koinbx.com/fees).
+// the page says these are before gst
+export async function koinbxFees() {
+  const f = await grab("https://trade-api.koinbx.com/master-trade-pairs/maker-taker/fees", { origin: "https://koinbx.com" }, 3, JSON.stringify({ search: "" }));
+  const rows = (JSON.parse(f.text) as { data?: { Pair_Name: string; TakerFeesPercentage: number }[] }).data ?? [];
+  const fees: Record<string, number> = {};
+  for (const r of rows) if (r.Pair_Name.endsWith("-INR") && typeof r.TakerFeesPercentage === "number") fees[r.Pair_Name.slice(0, -4)] = r.TakerFeesPercentage;
+  if (!Object.keys(fees).length) throw new Error("no inr pairs in koinbx fees");
   return { f, fees };
 }
 

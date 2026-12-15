@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana tokens in rupees: AsliBhav</title>
+<meta name="description" content="What every Solana token you can buy with rupees costs in India today, next to its world price and its price on Solana. Updated every hour.">
+<link rel="icon" href="img/daam.svg" type="image/svg+xml">
+<meta property="og:title" content="Solana tokens in rupees: what India pays over the world price">
+<meta property="og:description" content="Every Solana token you can buy with rupees, on CoinDCX, WazirX, KoinBX and Coinbase, next to its world price and its price on Solana. Updated every hour.">
+<meta property="og:image" content="https://itsrishankgupta.github.io/AsliBhav/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tag" viewBox="0 0 120 160">
+    <path d="M60 40 C54 22 64 8 82 10 C96 12 98 26 88 30" stroke="#f2a516" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <path d="M60 28 L95 58 Q99 62 99 68 L99 132 Q99 146 85 146 L35 146 Q21 146 21 132 L21 68 Q21 62 25 58 Z" fill="#0e0e0e"/>
+    <circle cx="60" cy="52" r="6.5" style="fill: var(--hole, #f3f2ef)"/>
+    <circle cx="46" cy="88" r="11" fill="#fff"/><circle cx="74" cy="88" r="11" fill="#fff"/>
+    <circle cx="48" cy="90" r="5" fill="#0e0e0e"/><circle cx="76" cy="90" r="5" fill="#0e0e0e"/>
+    <path d="M51 112 Q60 119 69 112" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M46 146 L44 157 M74 146 L76 157" stroke="#f2a516" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="tag-alarm" viewBox="0 0 120 160">
+    <path d="M60 40 C56 20 60 6 70 4 M60 40 C64 20 76 10 90 12" stroke="#f2a516" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <path d="M60 28 L95 58 Q99 62 99 68 L99 132 Q99 146 85 146 L35 146 Q21 146 21 132 L21 68 Q21 62 25 58 Z" fill="#0e0e0e"/>
+    <circle cx="60" cy="52" r="6.5" style="fill: var(--hole, #f3f2ef)"/>
+    <circle cx="46" cy="88" r="13" fill="#fff"/><circle cx="74" cy="88" r="13" fill="#fff"/>
+    <circle cx="46" cy="88" r="3.4" fill="#0e0e0e"/><circle cx="74" cy="88" r="3.4" fill="#0e0e0e"/>
+    <path d="M34 70 Q46 60 57 68 M63 68 Q74 60 86 70" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="60" cy="116" rx="6" ry="7.5" fill="#fff"/>
+    <path d="M46 146 L42 157 M74 146 L78 157" stroke="#f2a516" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<div class="wrap">
+
+<header class="top">
+  <a class="logo" href="./"><svg viewBox="0 0 120 160" aria-hidden="true"><use href="#tag"/></svg>AsliBhav</a>
+  <a class="pill soft" href="method.html#solana">How we measure</a>
+</header>
+
+<p class="updated" id="updated">Loading today's numbers...</p>
+
+<div class="hero">
+  <div class="hero-main">
+    <p class="kicker" id="kicker">&nbsp;</p>
+    <h1 id="headline">&nbsp;</h1>
+    <p class="lede" id="lede"></p>
+  </div>
+  <aside class="card sol-facts" id="facts" aria-label="What it means on 10,000 rupees"></aside>
+</div>
+
+<section class="card gapcard" id="year" hidden>
+  <h2>A year of it</h2>
+  <p class="sub" id="yearSub"></p>
+  <div class="chart" id="bandChart"><div class="tip" id="bandTip"></div></div>
+  <p class="credit">World prices: data provided by <a href="https://www.coingecko.com/?utm_source=aslibhav&amp;utm_medium=referral">Coingecko</a>. India prices: CoinDCX daily closes, one per token. <span id="yearEvent"></span></p>
+  <details><summary>See it month by month</summary><div class="tablewrap"><table id="yearMonths"><thead><tr><th>Month</th><th class="num">Middle token</th><th class="num">Dollar (USDT)</th><th class="num">Tokens</th></tr></thead><tbody></tbody></table></div></details>
+</section>
+
+<section class="card swapbox" id="swap">
+  <h2>Already have USDC on Solana?</h2>
+  <p class="sub">Say you got paid in USDC and want a Solana token. You can swap on Solana, or sell the USDC for rupees and buy the token in India. Here is what each way gets you.</p>
+  <div class="swap-in">
+    <label class="swap-amt"><span>$</span><input id="swapAmt" inputmode="numeric" autocomplete="off" value="1000" aria-label="USDC amount"></label>
+    <select id="swapTok" aria-label="Token"></select>
+  </div>
+  <div class="compare">
+    <div class="tile" id="tSol"><span>Swap on Solana, with Jupiter</span><b id="swSol"></b><i class="plus" id="swSolNote"></i></div>
+    <div class="tile" id="tInr"><span id="swInrLbl">Through rupees</span><b id="swInr"></b><i class="plus" id="swInrNote"></i></div>
+  </div>
+  <p class="swap-diff" id="swDiff"></p>
+  <ul class="swap-notes" id="swNotes"></ul>
+  <button class="pill soft" id="swLive" type="button">Get a fresh quote from Jupiter</button>
+  <p class="credit">Swap quotes from <a href="https://jup.ag" target="_blank" rel="noopener">Jupiter</a>, Solana's swap router. World price: data provided by <a href="https://www.coingecko.com/?utm_source=aslibhav&amp;utm_medium=referral">Coingecko</a>. Nothing is bought or sold on this site.</p>
+</section>
+
+<section class="card sol-list" id="list">
+  <div class="sol-tools">
+    <input id="find" type="search" placeholder="Find a token, like SOL or BONK" autocomplete="off" aria-label="Find a token">
+    <select id="sort" aria-label="Sort">
+      <option value="vol">Most traded in India</option>
+      <option value="pct">Biggest extra</option>
+      <option value="name">A to Z</option>
+    </select>
+  </div>
+  <ol class="routes toks" id="toks"></ol>
+  <p class="note muted" id="empty" hidden>No token matches that.</p>
+  <p class="credit">World price and Solana DEX price: powered by <a href="https://www.coingecko.com/en/api/?utm_source=aslibhav&amp;utm_medium=referral">Coingecko API</a>. India prices: last trades on KoinBX, WazirX and Coinbase via Coingecko, and on CoinDCX from its own API. Buy prices from CoinDCX and WazirX.</p>
+</section>
+
+<section class="card how">
+  <h2>How to read this</h2>
+  <p>Each row is a coin whose home chain is Solana, according to Coingecko, that you can buy with rupees on CoinDCX, WazirX, KoinBX or Coinbase. All four are registered with India's FIU.</p>
+  <p>The percentage is how far the lowest Indian last trade sits above the coin's world price. A last trade is what someone paid a moment ago, not a quote. Buying right now usually costs a little more, so tap a row to see the buy price where the exchange publishes one.</p>
+  <p>The Solana DEX price is what the coin trades for on Solana itself, from Coingecko's onchain data. We only show it when it's within 5% of the world price, because a thin or fake pool can drag it far off.</p>
+  <p class="links"><a href="method.html#solana">Method and limits</a> <a href="./">Got paid in dollars? Start here</a></p>
+</section>
+
+<footer>
+  <div>Data provided by <a href="https://www.coingecko.com/?utm_source=aslibhav&amp;utm_medium=referral">Coingecko</a>. India prices from CoinDCX, WazirX, KoinBX and Coinbase.</div>
+  <div class="links"><a href="method.html#solana">Method and limits</a> <a href="verify.html">Proof on Solana</a> <a href="method.html#data">Raw data and embed</a> <a href="https://github.com/itsrishankgupta/AsliBhav">Code</a></div>
+  <div>Not financial or tax advice.</div>
+  <div>Made by Rishank Gupta</div>
+</footer>
+
+</div>
+<script type="module" src="js/solana-page.js"></script>
+</body>
+</html>

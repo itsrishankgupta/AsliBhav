@@ -13,12 +13,14 @@ export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 export const sha256 = (data: Uint8Array | string) => createHash("sha256").update(data).digest("hex");
 
 // fetch with a few retries. keeps the raw bytes + hash so every number can be traced back
-export async function grab(url: string, headers: Record<string, string> = {}, tries = 3): Promise<Fetched> {
+export async function grab(url: string, headers: Record<string, string> = {}, tries = 3, body?: string): Promise<Fetched> {
   let lastErr: unknown;
   for (let i = 0; i < tries; i++) {
     try {
       const res = await fetch(url, {
-        headers: { "user-agent": "dollar-ka-daam/0.1", accept: "*/*", ...headers },
+        method: body ? "POST" : "GET",
+        body,
+        headers: { "user-agent": "aslibhav/0.1", accept: "*/*", ...(body ? { "content-type": "application/json" } : {}), ...headers },
         redirect: "follow",
         signal: AbortSignal.timeout(30_000),
       });

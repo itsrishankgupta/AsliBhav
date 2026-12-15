@@ -24,6 +24,7 @@ export async function cg<T = unknown>(path: string): Promise<Fetched & { json: T
 
 export type Ticker = {
   base: string;
+  coin_id?: string;
   target: string;
   market: { name: string; identifier: string };
   last: number;

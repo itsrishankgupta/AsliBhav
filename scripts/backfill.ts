@@ -42,7 +42,7 @@ const lastYear = rows.slice(-365);
 const out = {
   builtAt: new Date().toISOString(),
   columns: ["day", "coindcxClose", "wazirxClose", "realInr", "gapPct"],
-  note: "Real value is CoinGecko's USDT price in INR. Each daily close is compared with CoinGecko's price at the moment that candle closed.",
+  note: "Real value is Coingecko's USDT price in INR. Each daily close is compared with Coingecko's price at the moment that candle closed.",
   sources: [dcx.f, wzx.f, ref].map((f) => ({ url: f.url, at: f.at, sha256: f.sha256 })),
   rows: lastYear,
 };
