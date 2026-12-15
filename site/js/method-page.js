@@ -9,6 +9,13 @@ for (const [ex, id] of [["WazirX", "wzxSol"], ["Coinbase", "cbSol"]]) {
   document.getElementById(id).textContent =
     w.status === "yes" ? "Yes" : w.status === "no" ? (nets ? `No, ${nets} only` : "No, USDC deposits are off") : "Couldn't read it this hour";
 }
+// the solana token list, rebuilt once a day
+fetch("data/sol-tokens.json").then((r) => (r.ok ? r.json() : null)).then((u) => {
+  if (!u) return;
+  const day = new Date(u.builtAt).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short" });
+  document.getElementById("solCount").textContent = `Today's list has ${u.tokens.length} tokens (built ${day}). ${u.elsewhere.length} coins in Coingecko's Solana category trade in rupees but live on another chain, so they're left out.`;
+}).catch(() => {});
+
 const tb = document.querySelector("#sources tbody");
 const when = new Date(today.takenAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 document.getElementById("srcSub").textContent = `${today.sources.length} sources fetched ${when} IST. API keys are sent in headers, so they never appear in these URLs.`;

@@ -32,7 +32,7 @@ const tag = `<g transform="translate(70 44) scale(0.5)">
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#f3f2ef"/>
   ${tag}
-  <text x="140" y="100" font-family="Geist" font-weight="800" font-size="34" fill="#0e0e0e" letter-spacing="-1">Dollar Ka Daam</text>
+  <text x="140" y="100" font-family="Geist" font-weight="800" font-size="34" fill="#0e0e0e" letter-spacing="-1">AsliBhav</text>
   <text x="70" y="236" font-family="Geist" font-weight="500" font-size="40" fill="#555">A digital dollar sells for</text>
   <text x="66" y="370" font-family="Geist" font-weight="800" font-size="140" fill="#0e0e0e" letter-spacing="-7">${esc(inr(best.px))}</text>
   <text x="70" y="432" font-family="Geist" font-weight="800" font-size="40" fill="#0e0e0e" letter-spacing="-1">in India right now.</text>
@@ -42,7 +42,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" v
   <text x="965" y="345" text-anchor="middle" font-family="Geist" font-weight="800" font-size="96" fill="#fff" letter-spacing="-4">+${gap.toFixed(1)}%</text>
   <rect x="855" y="390" width="220" height="52" rx="26" fill="#f2a516"/>
   <text x="965" y="425" text-anchor="middle" font-family="Geist" font-weight="800" font-size="24" fill="#0e0e0e">${esc(best.ex)}, ${best.coin}</text>
-  <text x="70" y="580" font-family="Geist" font-weight="500" font-size="24" fill="#666">Updated ${esc(when)} IST. Data by CoinGecko API.</text>
+  <text x="70" y="580" font-family="Geist" font-weight="500" font-size="24" fill="#666">Updated ${esc(when)} IST. Data provided by Coingecko.</text>
 </svg>`;
 
 const fontDir = join(import.meta.dirname, "fonts");

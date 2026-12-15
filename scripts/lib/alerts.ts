@@ -53,14 +53,14 @@ export function plan(today: Today, hist: { rows: [string, number, number | null,
   const IN = today.india;
   const main = IN.usdt[0];
   const gap = gapPct(main.price, IN.real.usdt);
-  const sell = bestSell(IN, 500);
-  const bank = IN.sbi ? bankWire(500, IN.sbi.ttBuy) : null;
+  const sell = bestSell(IN, 1000);
+  const bank = IN.sbi ? bankWire(1000, IN.sbi.ttBuy) : null;
   const buy = IN.usdt.map((v) => ({ name: v.name, px: v.ask ?? v.price })).sort((a, b) => a.px - b.px)[0];
   const at = now.toISOString();
-  const gapLine = `The India gap is ${gap.toFixed(1)}% (${main.name}, USDT, against CoinGecko's real value of ₹${nf(IN.real.usdt, 2)}).`;
+  const gapLine = `The India gap is ${gap.toFixed(1)}% (${main.name}, USDT, against Coingecko's real value of ₹${nf(IN.real.usdt, 2)}).`;
   const sellLine = sell ? `Most rupees for USDC right now: ${sell.ex}, ₹${nf(sell.px, 2)} per USDC.` : "";
   const moreLine = sell && bank != null && sell.net > bank
-    ? `$500 in USDC gets about ${inr(sell.net - bank)} more than the SBI rate, after fee and tax (estimate).`
+    ? `$1,000 in USDC gets about ${inr(sell.net - bank)} more than the SBI rate, after fee and tax (estimate).`
     : "";
 
   const band = bandFor(gap, state.band);
@@ -90,7 +90,7 @@ export function plan(today: Today, hist: { rows: [string, number, number | null,
       buy ? `Cheapest USDT to buy: ₹${nf(buy.px, 2)} on ${buy.name}.` : "",
       IN.sbi ? `SBI buys dollars at ₹${nf(IN.sbi.ttBuy, 2)}.` : "",
       moreLine,
-      "Not advice. Data by CoinGecko API.",
+      "Not advice. Data provided by Coingecko (coingecko.com).",
       SITE_URL,
     ];
     posts.push({ at, kind: "morning", text: lines.filter(Boolean).join("\n") });

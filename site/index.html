@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dollar Ka Daam: get more rupees for your dollars</title>
-<meta name="description" content="What a digital dollar really costs in India today, and how to get the most rupees for your dollars. Updated every hour with CoinGecko data.">
+<title>AsliBhav: the real price of your dollars and Solana tokens in India</title>
+<meta name="description" content="What a digital dollar really costs in India today, and how to get the most rupees for your dollars. Updated every hour with Coingecko data.">
 <link rel="icon" href="img/daam.svg" type="image/svg+xml">
 <!-- link previews. the image is redrawn every hour with the live numbers -->
-<meta property="og:title" content="Dollar Ka Daam: what a digital dollar really costs in India">
+<meta property="og:title" content="AsliBhav: the real price of your dollars and Solana tokens in India">
 <meta property="og:description" content="Paid in USDC? See how many more rupees you get in India than at the bank, after fees and tax. Updated every hour.">
-<meta property="og:image" content="https://itsrishankgupta.github.io/DollarKaDaam/og.png">
+<meta property="og:image" content="https://itsrishankgupta.github.io/AsliBhav/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -44,7 +44,7 @@
 <div class="wrap">
 
 <header class="top">
-  <a class="logo" href="./"><svg viewBox="0 0 120 160" aria-hidden="true"><use href="#tag"/></svg>Dollar Ka Daam</a>
+  <a class="logo" href="./"><svg viewBox="0 0 120 160" aria-hidden="true"><use href="#tag"/></svg>AsliBhav</a>
   <a class="pill soft" href="method.html">How we measure</a>
 </header>
 
@@ -63,6 +63,7 @@
     <section class="card calc" aria-label="Your money">
       <label class="amount"><span class="cur" id="amtCur">$</span><input id="amt" inputmode="numeric" autocomplete="off" aria-label="Amount"></label>
       <p class="hint muted" id="hint"></p>
+      <div class="pick" id="pickWrap" hidden><select id="pick" aria-label="What are you buying?"></select></div>
       <div class="compare">
         <div class="tile"><span id="t1l"></span><b id="t1v"></b></div>
         <div class="tile dark"><span id="t2l"></span><b id="t2v"></b><i class="plus" id="diff"></i></div>
@@ -84,7 +85,7 @@
       <div class="card">
         <div class="lbl muted">Real value</div>
         <div class="big" id="realBig"></div>
-        <div class="src muted">CoinGecko</div>
+        <div class="src muted">Source: <a href="https://www.coingecko.com/?utm_source=aslibhav&amp;utm_medium=referral">Coingecko</a></div>
       </div>
       <div class="card black">
         <svg class="mascot-perch" id="perch" viewBox="0 0 120 160" aria-hidden="true"><use href="#tag"/></svg>
@@ -96,8 +97,9 @@
     </div>
     <div class="boardline" id="boardLine"></div>
     <div class="card stats" id="stats">
+      <p class="stats-title">The market gap: USDT on CoinDCX, last trade</p>
       <div class="stats-row">
-        <div class="stat"><b id="sToday"></b><span>today on CoinDCX</span></div>
+        <div class="stat"><b id="sToday"></b><span>today</span></div>
         <div class="stat"><b id="s30"></b><span>last 30 days</span></div>
         <div class="stat"><b id="sYear"></b><span>a year ago</span></div>
       </div>
@@ -109,10 +111,23 @@
   </aside>
 </div>
 
+<section class="card sol-tease" id="solTease" hidden>
+  <div>
+    <h2>Solana tokens in rupees</h2>
+    <p class="sub" id="solTeaseText"></p>
+    <a class="pill black" href="solana.html" id="solTeaseBtn">See every Solana token</a>
+  </div>
+  <div>
+    <div id="solTeaseRows"></div>
+    <p class="credit">World price: data provided by <a href="https://www.coingecko.com/?utm_source=aslibhav&amp;utm_medium=referral">Coingecko</a>. Last trades from KoinBX, WazirX and Coinbase via Coingecko, and from CoinDCX.</p>
+  </div>
+</section>
+
 <section class="card gapcard">
   <h2>The gap, last 12 months</h2>
   <p class="sub" id="chartSub">How much more a digital dollar (USDT) cost on CoinDCX than its real value, every day. CoinDCX has the longest record. The gap moves a lot, so the day you cash out matters.</p>
   <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
+  <p class="credit">Real value: data provided by <a href="https://www.coingecko.com/?utm_source=aslibhav&amp;utm_medium=referral">Coingecko</a>. India price: CoinDCX daily closes.</p>
   <details id="monthsBox"><summary>See it month by month</summary><table id="months"><thead><tr><th>Month</th><th class="num">Average gap</th></tr></thead><tbody></tbody></table></details>
 </section>
 
@@ -128,7 +143,7 @@
   </section>
   <section class="card how" id="how">
     <h2>Can you trust these numbers?</h2>
-    <p>Real value is CoinGecko's price of the dollar coin in rupees, which follows the official rate. The India price is what Indian exchanges pay or ask right now. Fees and tax are estimates, and we list what we can't measure.</p>
+    <p>Real value is Coingecko's price of the dollar coin in rupees, which follows the official rate. The India price is what Indian exchanges pay or ask right now. Fees and tax are estimates, and we list what we can't measure.</p>
     <p id="proofLine">Every hour we save each raw response with its fingerprint (SHA-256). Each day's fingerprints go on Solana, so nobody can quietly change them later, us included.</p>
     <button class="pill black" type="button" id="verifyBtn">Check the latest proof yourself</button>
     <ol class="checks" id="checks"></ol>
@@ -137,8 +152,8 @@
 </div>
 
 <footer>
-  <div>Data by <a href="https://www.coingecko.com/en/api">CoinGecko API</a>. India prices from CoinDCX, WazirX and Coinbase (last trades via CoinGecko, buy and sell prices from each exchange). Bank rate from SBI. Transfer app quotes from Wise's comparison.</div>
-  <div class="links"><a href="method.html">Method and limits</a> <a href="verify.html">Proof on Solana</a> <a href="method.html#data">Raw data and embed</a> <a href="https://github.com/itsrishankgupta/DollarKaDaam">Code</a></div>
+  <div>Data provided by <a href="https://www.coingecko.com/?utm_source=aslibhav&amp;utm_medium=referral">Coingecko</a>: real value and last trades. Buy and sell prices come from CoinDCX, WazirX and Coinbase directly. Bank rate from SBI. Transfer app quotes from Wise's comparison.</div>
+  <div class="links"><a href="method.html">Method and limits</a> <a href="verify.html">Proof on Solana</a> <a href="method.html#data">Raw data and embed</a> <a href="solana.html">Solana tokens</a> <a href="https://github.com/itsrishankgupta/AsliBhav">Code</a></div>
   <div>Not financial or tax advice.</div>
   <div>Made by Rishank Gupta</div>
 </footer>

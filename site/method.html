@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How we measure, and what we can't: Dollar Ka Daam</title>
-<meta name="description" content="Every source, every formula, and the limits of Dollar Ka Daam's numbers.">
+<title>How we measure, and what we can't: AsliBhav</title>
+<meta name="description" content="Every source, every formula, and the limits of AsliBhav's numbers.">
 <link rel="icon" href="img/daam.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,23 +37,23 @@
 <div class="wrap doc">
 
 <header class="top">
-  <a class="logo" href="./"><svg viewBox="0 0 120 160" aria-hidden="true"><use href="#tag"/></svg>Dollar Ka Daam</a>
+  <a class="logo" href="./"><svg viewBox="0 0 120 160" aria-hidden="true"><use href="#tag"/></svg>AsliBhav</a>
   <a class="pill soft" href="./">Today's numbers</a>
 </header>
 
 <h1>How we measure, and what we can't</h1>
-<p class="lede">Every number on Dollar Ka Daam comes from a public source we fetch every hour. Here is each source, the maths, and the things we know we get wrong.</p>
+<p class="lede">Every number on AsliBhav comes from a public source we fetch every hour. Here is each source, the maths, and the things we know we get wrong.</p>
 
 <section class="card">
   <h2>The gap</h2>
-  <p><b>Real value</b> is CoinGecko's price of USDT (and USDC) in rupees. It follows the official dollar rate.</p>
+  <p><b>Real value</b> is Coingecko's price of USDT (and USDC) in rupees. It follows the official dollar rate.</p>
   <p><b>India price</b> depends on the question:</p>
   <ul>
-    <li>For the gap on the board, the stats and the 1-year chart, we use the last trade of USDT for rupees on CoinDCX, from CoinGecko. CoinDCX has the longest history, so today's number and last year's are measured the same way.</li>
+    <li>For the gap on the board, the stats and the 1-year chart, we use the last trade of USDT for rupees on CoinDCX, from Coingecko. CoinDCX has the longest history, so today's number and last year's are measured the same way.</li>
     <li>For "what do I get", we use each exchange's live order book from its own API. When you sell, you get the best buyer's price (the bid). When you buy, you pay the best seller's price (the ask). We never use the last trade for this, because nobody can sell at an old price.</li>
   </ul>
   <div class="formula">gap = India price / real value, minus 1</div>
-  <p>CoinGecko marks a price as an outlier when it's far from the global dollar price. That distance is the gap we're measuring, so we keep a marked price if it traded in the last 2 hours and did more than $100,000 in a day, and the page says it was marked. Thin or old marked prices are dropped. Stale prices are always dropped.</p>
+  <p>India's prices sit far from the global dollar price, and Coingecko marks prices like that (<code>is_anomaly</code>). That distance is the gap we're measuring, so we keep a marked price if it traded in the last 2 hours and did more than $100,000 in a day, and the page says it was marked. Thin or old marked prices are dropped. Stale prices are always dropped.</p>
 </section>
 
 <section class="card">
@@ -113,8 +113,41 @@
 
 <section class="card">
   <h2>The 1-year chart</h2>
-  <p>Each day is CoinDCX's daily close for USDT in rupees, compared with CoinGecko's USDT price in rupees at the moment that day closed (00:00 UTC the next day). CoinGecko's daily history comes from <code>/coins/tether/market_chart</code>. The last point on the chart is the live number.</p>
-  <p>The chart before 10 Dec 2026 comes from CoinDCX's and CoinGecko's history, not from our own hourly snapshots. Our snapshots, and the proof on Solana, start on 10 Dec 2026.</p>
+  <p>Each day is CoinDCX's daily close for USDT in rupees, compared with Coingecko's USDT price in rupees at the moment that day closed (00:00 UTC the next day). Coingecko's daily history comes from <code>/coins/tether/market_chart</code>. The last point on the chart is the live number.</p>
+  <p>The chart before 10 Dec 2026 comes from CoinDCX's and Coingecko's history, not from our own hourly snapshots. Our snapshots, and the proof on Solana, start on 10 Dec 2026.</p>
+</section>
+
+<section class="card" id="solana">
+  <h2>Solana tokens in rupees</h2>
+  <p>The <a href="solana.html">Solana tokens page</a> shows what each Solana token costs in India against its world price. <span id="solCount"></span></p>
+  <h3>Which tokens</h3>
+  <p>A coin is on the list if Coingecko gives Solana as its home chain (<code>asset_platform_id</code> from <code>/coins/{id}</code>) and it has a rupee market on CoinDCX, WazirX, KoinBX or Coinbase. The list is rebuilt once a day.</p>
+  <p>For CoinDCX we read its own market list and match by symbol. A symbol can belong to several coins, and some coins from other chains, like TRX and PEPE, have bridged copies on Solana. So we take the biggest coin with that symbol among Coingecko's top 2,000, check that CoinDCX's price is between 0.8 and 1.4 times its world price, and only then look at its home chain. ZetaChain is left out by hand, because it's its own chain.</p>
+  <h3>Which exchanges</h3>
+  <p>CoinDCX, WazirX, KoinBX and Coinbase India are all on the list of FIU-IND registered VDA service providers given in Parliament (Lok Sabha unstarred question 5805, answered 30 March 2026). Koinpark trades many of the same coins, but we couldn't find it on that list, so we leave it out.</p>
+  <h3>Prices</h3>
+  <p>For each exchange we use the last trade: from Coingecko's exchange tickers for WazirX, KoinBX and Coinbase, and from CoinDCX's own ticker. An exchange drops out of a row if its last trade is more than 24 hours old or Coingecko marks it stale, or for CoinDCX, if nothing traded in the last day. A last trade below 0.8 or above 1.5 times the world price is dropped too: that's a different coin or a dead market, not a premium.</p>
+  <div class="formula">extra on ₹10,000 = 10,000 × (1 − world price ÷ lowest Indian last trade)</div>
+  <p><b>World price</b> is Coingecko's price in rupees (<code>/simple/price</code>). <b>Solana DEX price</b> is from Coingecko's onchain API (<code>/onchain/simple/networks/solana/token_price</code>), and we show it only when it's within 5% of the world price. A thin or fake pool can drag it further.</p>
+  <p><b>Busy and quiet.</b> Busy means over ₹10 lakh traded in India in the last day, on the exchanges we read. Quiet means under ₹1 lakh. Coingecko gives volume in dollars, which we turn into rupees at its USDC price. CoinDCX gives rupees.</p>
+  <h3>A year of it</h3>
+  <p>For every token CoinDCX lists, we compare each daily close with Coingecko's price in rupees at the moment that candle closed (00:00 UTC the next day), the same way as the dollar chart (<code>/coins/{id}/market_chart</code>, 365 days). A day only counts if at least 5 tokens traded. The line is the middle token, and the shaded band holds the middle half of tokens. The dashed line is the dollar chart's USDT series.</p>
+  <p>Shaded spans are dated events we can point to a source for, shown as context, not as causes. We left out the Income-tax Act 2025 (in force 1 April 2026), because it kept crypto's 30% tax and 1% TDS as they were.</p>
+  <h3>Already have USDC on Solana?</h3>
+  <p>The box on the Solana page compares two ways to turn your USDC into a token.</p>
+  <ul>
+    <li><b>On Solana.</b> A quote from Jupiter, Solana's swap router (<code>lite-api.jup.ag/swap/v1/quote</code>, 0.5% slippage allowed). Every hour we save a $500 quote for each token, with the hash of the raw answer like every other source. When you change the amount or the token, your browser asks Jupiter again.</li>
+    <li><b>Through rupees.</b> Sell the USDC where the home page would, after that exchange's fee and India's 30% tax plus cess on the gain over its real value. Then buy the token where those rupees get the most after the fee. WazirX's fee comes live from its API. KoinBX publishes a fee per pair before GST, so we add 18%. CoinDCX's fee is the lowest tier on its fees page, and Coinbase's is our guess.</li>
+  </ul>
+  <div class="formula">through rupees = rupees left after selling × (1 − buy fee) ÷ last trade</div>
+  <p>A swap also counts as selling your USDC under India's tax rules. We value the USDC at the world price, so the gain on a swap is close to zero and we show no tax for it. How the 1% TDS applies to a swap on a DEX isn't settled, so we leave it out and say so. If your wallet has never held the token, opening its token account takes a refundable deposit of about 0.002 SOL, which we mention but don't subtract.</p>
+  <h3>Limits</h3>
+  <ul>
+    <li>A last trade can be a buy or a sell, so on a thin market it can sit anywhere between the two. Only CoinDCX and WazirX publish a buy price we can read, so only they show one.</li>
+    <li>We don't read order book depth. A big buy pays more than the last trade.</li>
+    <li>Coinbase's rupee market lists only SOL among Solana tokens.</li>
+    <li>The year chart uses CoinDCX only. Coingecko keeps no history of an exchange's own prices, so the other exchanges have no year to show.</li>
+  </ul>
 </section>
 
 <section class="card">
@@ -152,15 +185,15 @@
     </tbody>
   </table></div>
   <h3>Put the chart on your site</h3>
-<pre><code>&lt;iframe src="https://itsrishankgupta.github.io/DollarKaDaam/embed.html"
+<pre><code>&lt;iframe src="https://itsrishankgupta.github.io/AsliBhav/embed.html"
   width="100%" height="400" style="border:0" loading="lazy"
   title="India's digital dollar gap"&gt;&lt;/iframe&gt;</code></pre>
   <p><a href="embed.html">See the embed</a></p>
 </section>
 
 <footer>
-  <div>Data by <a href="https://www.coingecko.com/en/api">CoinGecko API</a>.</div>
-  <div class="links"><a href="./">Today's numbers</a> <a href="method.html">Method and limits</a> <a href="verify.html">Proof on Solana</a> <a href="https://github.com/itsrishankgupta/DollarKaDaam">Code</a></div>
+  <div>Data provided by <a href="https://www.coingecko.com/?utm_source=aslibhav&amp;utm_medium=referral">Coingecko</a>.</div>
+  <div class="links"><a href="./">Today's numbers</a> <a href="method.html">Method and limits</a> <a href="verify.html">Proof on Solana</a> <a href="https://github.com/itsrishankgupta/AsliBhav">Code</a></div>
   <div>Not financial or tax advice.</div>
 </footer>
 

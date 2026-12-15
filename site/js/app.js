@@ -1,6 +1,7 @@
 import { bankWire, buyInIndia, closestQuotes, gapPct, headlineSell, sellRoutes, solanaDeposit, viaApp } from "./money.js";
 import { drawChart, peakOf, seriesFrom, shortDate } from "./chart.js";
 import { checkProof, loadProofs } from "./verify.js";
+import { buyChoices, feeSource, jupTokens, solanaRows, summary, twoWays } from "./solana.js";
 
 const $ = (id) => document.getElementById(id);
 const nf = (n, dp = 0, loc = "en-IN") =>
@@ -47,13 +48,39 @@ const hoursOld = Math.floor((Date.now() - when.getTime()) / 3600_000);
 // the hourly job can run late. say so instead of pretending these are live
 $("updated").textContent = hoursOld >= 3
   ? `Updated ${ist} IST, ${hoursOld} hours ago. The hourly update is late, so prices may have moved.`
-  : `Updated ${ist} IST. Live prices from CoinGecko.`;
+  : `Updated ${ist} IST.`;
 
 /* ---------- your money ---------- */
 
 let mode = "paid";
 let showAll = false;
-const amounts = { paid: "500", buy: "1,00,000" };
+const amounts = { paid: "1,000", buy: "1,000" };
+
+// buy mode: usdt, or any solana token you can buy with rupees
+let pick = "usdt";
+const SOL_ROWS = solanaRows(today.solana);
+{
+  const sel = $("pick");
+  const opt = (value, text) => {
+    const o = el("option", null, text);
+    o.value = value;
+    return o;
+  };
+  sel.appendChild(opt("usdt", "USDT, a digital dollar"));
+  if (SOL_ROWS.length) {
+    const g = el("optgroup");
+    g.label = "Solana tokens, most traded first";
+    for (const r of SOL_ROWS) if (buyChoices(today, r.id, 1)) g.appendChild(opt(r.id, `${r.name} (${r.symbol})`));
+    sel.appendChild(g);
+  }
+  sel.addEventListener("change", () => {
+    pick = sel.value;
+    update();
+  });
+}
+// bonk costs a fraction of a rupee, sol thousands
+const units = (n) => (n >= 1e7 ? `${nf(n / 1e7, 2)} crore` : n >= 1e5 ? `${nf(n / 1e5, 2)} lakh` : n >= 1000 ? nf(n) : n >= 1 ? nf(n, 2) : new Intl.NumberFormat("en-IN", { maximumSignificantDigits: 4 }).format(n));
+const priceOf = (n) => "₹" + (n >= 1000 ? nf(n) : n >= 1 ? nf(n, 2) : new Intl.NumberFormat("en-IN", { maximumSignificantDigits: 4 }).format(n));
 
 function setHeadline(parts) {
   const h = $("headline");
@@ -70,7 +97,7 @@ function row({ name, tags = [], amount, bar = null, diff, how }) {
   const box = el(how ? "details" : "div");
   const top = el(how ? "summary" : "div", "r-head");
   const nm = el("span", "r-name", name);
-  for (const t of tags) nm.appendChild(el("small", t.warn ? "warn" : null, t.text));
+  for (const t of tags) nm.appendChild(el("small", t.cls ?? (t.warn ? "warn" : null), t.text));
   top.append(nm, el("span", "r-amt", amount));
   if (bar != null) {
     const b = el("span", "r-bar");
@@ -117,6 +144,31 @@ function beforeYouSend() {
 }
 beforeYouSend();
 
+// the amount box is exactly as wide as its digits, so it stays centred. measured, not guessed
+const ruler = el("span");
+ruler.setAttribute("aria-hidden", "true");
+ruler.style.cssText = "position:absolute;visibility:hidden;white-space:pre;left:-9999px;top:0";
+document.body.appendChild(ruler);
+function fitAmount() {
+  const inp = $("amt");
+  const cs = getComputedStyle(inp);
+  for (const k of ["fontFamily", "fontSize", "fontWeight", "letterSpacing", "fontVariantNumeric"]) ruler.style[k] = cs[k];
+  ruler.textContent = inp.value || "0";
+  inp.style.width = Math.ceil(ruler.getBoundingClientRect().width) + 2 + "px";
+}
+// same for the coin picker, or the arrow sits miles away at the width of the longest token name
+function fitPick() {
+  const sel = $("pick");
+  const cs = getComputedStyle(sel);
+  for (const k of ["fontFamily", "fontSize", "fontWeight", "letterSpacing"]) ruler.style[k] = cs[k];
+  ruler.textContent = sel.selectedOptions[0]?.textContent ?? "";
+  sel.style.width = Math.ceil(ruler.getBoundingClientRect().width) + 18 + 44 + 2 + "px";
+}
+// geist arrives after the first paint and is wider than the fallback
+const fitAll = () => (fitAmount(), fitPick());
+document.fonts?.ready.then(fitAll);
+addEventListener("resize", fitAll);
+
 function head(kicker, parts, lede) {
   $("kicker").textContent = kicker;
   setHeadline(parts);
@@ -127,8 +179,8 @@ function update() {
   const inp = $("amt");
   const digits = inp.value.replace(/[^0-9]/g, "").slice(0, 9);
   const amt = +digits || 0;
-  inp.value = digits ? nf(amt, 0, mode === "paid" ? "en-US" : "en-IN") : "";
-  inp.style.width = Math.max(1, inp.value.length - 0.25 * (inp.value.match(/,/g) || []).length) + 0.15 + "ch";
+  inp.value = digits ? nf(amt, 0, "en-US") : "";
+  fitAll();
   amounts[mode] = inp.value;
   const ol = $("routes");
   ol.textContent = "";
@@ -150,7 +202,7 @@ function update() {
     const { size, quotes } = closestQuotes(IN.apps, amt);
     for (const q of quotes) {
       const got = viaApp(amt, q);
-      if (got > 0) list.push({ name: q.name, got, how: size === amt ? `Sent from a US bank. Quote for $${size}.` : `Sent from a US bank. Worked out from the $${size} quote.` });
+      if (got > 0) list.push({ name: q.name, got, how: size === amt ? `Sent from a US bank. Quote for $${nf(size, 0, "en-US")}.` : `Sent from a US bank. Worked out from the $${nf(size, 0, "en-US")} quote.` });
     }
     list.sort((a, b) => b.got - a.got);
 
@@ -207,32 +259,43 @@ function update() {
     a.href = "method.html#tax";
     $("note").appendChild(a);
   } else {
-    // buying means paying the best seller's price right now (ask)
-    const venues = usdtVenues.map((v) => ({ ...v, price: v.ask ?? v.price })).sort((a, b) => a.price - b.price);
-    const best = venues[0];
-    const b = buyInIndia(amt, { indiaPrice: best.price, realPrice: realUsdt });
-    if (!amt) head("Type what you're spending below", ["Your rupees in USDT"], "");
-    else head(`Spending ${inr(amt)} on USDT today`, [{ hl: inr(b.extra) }, " of it is the extra"], `Even the cheapest exchange, ${best.name}, charges ${gapPct(best.price, realUsdt).toFixed(1)}% above the real rate. A year ago the gap was ${SERIES[0][4].toFixed(1)}%.`);
-    $("hint").textContent = "How much are you spending?";
-    $("t1l").textContent = "At the real rate you'd get";
-    const usdt = (box, n) => {
-      box.textContent = "";
-      box.append(nf(n, 2), el("small", "unit", " USDT"));
-    };
-    usdt($("t1v"), b.fair);
-    $("t2l").textContent = `On ${best.name} today you get`;
-    usdt($("t2v"), b.got);
-    $("diff").textContent = amt ? `${inr(b.extra)} extra` : "";
-    $("listTitle").textContent = "Cheapest place to buy today";
-    venues.forEach((v, i) => ol.appendChild(row({
-      name: v.name,
-      tags: i === 0 && venues.length > 1 ? [{ text: "cheapest" }] : [],
-      amount: `₹${nf(v.price, 2)}`,
-      diff: `per USDT now, so ${inr(amt)} gets ${nf(amt / v.price, 2)} USDT`,
-    })));
+    // buying $x of a coin: what it costs in rupees on each exchange, after the fee, cheapest first
+    const c = buyChoices(today, pick, amt || 1) ?? buyChoices(today, "usdt", amt || 1);
+    const best = c.best;
+    const sym = c.symbol;
+    const isUsdt = c.pick === "usdt";
+    const what = isUsdt ? "USDT" : c.name === sym ? sym : `${c.name} (${sym})`;
+    let lede = `At ${isUsdt ? "the real rate" : "the world price"} it would cost ${inr(c.worldCost)}. The cheapest exchange after its fee, ${best.name}${best.isLast ? ", going by its last trade," : ","} charges ${best.pct.toFixed(1)}% more.`;
+    if (isUsdt) lede += ` A year ago the gap was ${SERIES[0][4].toFixed(1)}%.`;
+    // most of a token's extra is the dollar's own, when the numbers say so
+    else if (best.pct > 0 && GAP / best.pct >= 0.5) lede += ` The dollar itself costs ${GAP.toFixed(1)}% more in India today, so most of that is the dollar's extra.`;
+    if (!amt) head("Type the dollars you're buying below", [`Dollars of ${sym} in rupees`], "");
+    else head(`Buying $${nf(amt, 0, "en-US")} of ${what} today`, [{ hl: inr(best.extra) }, " of it is the extra"], lede);
+    $("hint").textContent = "How many dollars of crypto are you buying, and which?";
+    $("t1l").textContent = isUsdt ? "At the real rate it costs" : "At the world price it costs";
+    $("t1v").textContent = inr(c.worldCost);
+    $("t2l").textContent = `On ${best.name} today it costs`;
+    $("t2v").textContent = inr(best.cost);
+    $("diff").textContent = amt ? `${inr(best.extra)} extra` : "";
+    $("listTitle").textContent = "Where to buy today, cheapest first";
+    c.venues.forEach((v, i) => {
+      const tags = [];
+      if (i === 0 && c.venues.length > 1) tags.push({ text: "cheapest" });
+      if (v.isLast) tags.push({ text: "last trade", cls: "soft" });
+      const src = feeSource(v.name, v.fee);
+      ol.appendChild(row({
+        name: v.name,
+        tags,
+        amount: inr(v.cost),
+        diff: `${units(c.units)} ${sym} at ${priceOf(v.price)} each${v.isLast ? ", its last trade. A buy can cost a bit more" : ", the price to buy now"}. Includes its ${(v.fee.rate * 100).toFixed(2)}% fee, ${inr(v.feePaid)}${src ? ` (${src})` : ""}.`,
+      }));
+    });
     $("more").hidden = true;
     $("send").hidden = true;
-    $("note").textContent = "Before exchange fees and 1% TDS. Prices are what sellers ask on each exchange at the time shown. Not advice.";
+    $("note").textContent = "The extra is the price over the world price. The fee comes on top: WazirX and KoinBX publish theirs, CoinDCX's is the lowest tier on its fees page and Coinbase's is our estimate. 1% TDS isn't included. Not advice. ";
+    const a = el("a", null, isUsdt ? "Every Solana token in rupees" : `${sym} and every other Solana token`);
+    a.href = "solana.html";
+    $("note").appendChild(a);
   }
 }
 
@@ -241,7 +304,9 @@ function setMode(m) {
   showAll = false;
   document.querySelectorAll("#seg button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === m));
   $("amt").value = amounts[m];
-  $("amtCur").textContent = m === "paid" ? "$" : "₹";
+  $("amtCur").textContent = "$";
+  $("pickWrap").hidden = m !== "buy";
+  if (teaseText) $("solTeaseText").textContent = teaseText(m);
   $("alertText").textContent = m === "paid"
     ? "Our Telegram channel posts when the India gap goes above 10%, 12% or 15%, plus a short note every morning at 9. Cash out on a good day. No sign-up."
     : "Our Telegram channel posts when the India gap drops back below 15%, 12% or 10%, plus a short note every morning at 9. Buy on a cheaper day. No sign-up.";
@@ -265,7 +330,7 @@ function board() {
   const q = mode === "buy" ? BUYS[0] : SELLS[0];
   bigNum($("realBig"), "₹", nf(realFor(q.coin), 2));
   bigNum($("localBig"), "₹", nf(q.px, 2));
-  $("localLbl").textContent = mode === "buy" ? "Cheapest to buy in India" : "Best sell price in India";
+  $("localLbl").textContent = mode === "buy" ? "Cheapest live price in India" : "Best sell price in India";
   $("localSrc").textContent = `${q.ex}, ${q.coin}`;
   $("gapPill").textContent = Math.abs(q.gap) < 0.3 ? "about the same" : `${q.gap > 0 ? "+" : ""}${q.gap.toFixed(1)}% ${q.gap > 0 ? "extra" : "less"}`;
   $("perch").querySelector("use").setAttribute("href", q.gap >= 12 ? "#tag-alarm" : "#tag");
@@ -283,7 +348,7 @@ function board() {
 // coingecko marks prices far from the global price. that distance is the gap, so say why we still use it
 if (mainVenue.flagged) {
   $("flagNote").hidden = false;
-  $("flagNote").textContent = `CoinGecko marks ${mainVenue.name}'s price as an outlier because it's far from the global dollar price, which is the gap itself. We still use it because it traded $${nf(mainVenue.volumeUsd / 1e6, 1, "en-US")}M in the last day.`;
+  $("flagNote").textContent = `${mainVenue.name}'s price is marked as far from the global dollar price. That distance is the gap itself, and we use the price because it traded $${nf(mainVenue.volumeUsd / 1e6, 1, "en-US")}M in the last day.`;
 }
 
 {
@@ -302,13 +367,49 @@ $("share").addEventListener("click", async () => {
   const b = SELLS[0];
   const text = `A digital dollar sells for ₹${nf(b.px, 2)} in India right now (${b.ex}). It's really worth ₹${nf(realFor(b.coin), 2)}. That's ${b.gap.toFixed(1)}% extra.`;
   try {
-    if (navigator.share) await navigator.share({ title: "Dollar Ka Daam", text, url: location.href });
+    if (navigator.share) await navigator.share({ title: "AsliBhav", text, url: location.href });
     else {
       await navigator.clipboard.writeText(`${text} ${location.href}`);
       $("share").textContent = "Copied, paste it anywhere";
     }
   } catch { /* closed the share sheet, fine */ }
 });
+
+/* ---------- solana tokens teaser ---------- */
+
+// set once the numbers are worked out, then again on every mode switch
+let teaseText = null;
+
+{
+  const rows = solanaRows(today.solana);
+  if (rows.length) {
+    const s = summary(rows);
+    const sol = rows.find((r) => r.id === "solana");
+    const sign = (p) => `${p >= 0 ? "+" : "−"}${Math.abs(p).toFixed(1)}%`;
+    const tokenLine = `Across ${s.count} Solana tokens you can buy here, the middle one costs ${s.median.toFixed(1)}% more in India than its world price${sol ? `, and SOL is ${sign(sol.pct)} even on the cheapest exchange, ${sol.low.name}` : ""}.`;
+    // for someone already holding usdc: the hourly jupiter quote against selling for rupees and buying back
+    let swapLine = "";
+    const out = jupTokens(today.solana.tokens.find((t) => t.id === "solana"));
+    const usd = today.solana.jupiterUsd;
+    if (sol && out && usd) {
+      const w = twoWays(today, sol, usd, out);
+      if (w.diff > 0 && w.diffInr >= 1) swapLine = `$${nf(usd, 0, "en-US")} of USDC swapped on Solana got ${w.diff.toFixed(2)} SOL more than selling it for rupees and buying SOL here, about ${inr(w.diffInr)}, after fees and tax.`;
+    }
+    teaseText = (m) => m === "buy"
+      ? `${tokenLine} Pick any of them above to see what it costs you here.`
+      : `${swapLine ? `Got USDC on Solana and want a Solana token? ${swapLine} ` : ""}${tokenLine}`;
+    $("solTeaseText").textContent = teaseText(mode);
+    $("solTeaseBtn").textContent = `See all ${s.count} Solana tokens`;
+    const box = $("solTeaseRows");
+    box.appendChild(el("div", "vtitle", "Most traded in India, lowest last trade"));
+    for (const r of rows.slice(0, 5)) {
+      const v = el("div", "vrow");
+      v.append(el("span", null, `${r.name}, ${r.low.name}`), el("b", null, `₹${r.low.last >= 1000 ? nf(r.low.last) : r.low.last >= 1 ? nf(r.low.last, 2) : r.low.last.toPrecision(3)}`), el("span", "muted", sign(r.pct)));
+      box.appendChild(v);
+    }
+    $("solTease").hidden = false;
+  }
+}
 
 /* ---------- chart ---------- */
 
