@@ -1,9 +1,9 @@
 {
-  "name": "dollar-ka-daam",
+  "name": "aslibhav",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "What a digital dollar really costs in India today, and what it means for your money",
+  "description": "The real price of your dollars and Solana tokens in India, every hour",
   "engines": {
     "node": ">=24"
   },
@@ -15,7 +15,9 @@
     "test": "node --test scripts/*.test.ts",
     "prove": "node --env-file-if-exists=.env scripts/prove.ts",
     "card": "node scripts/card.ts",
-    "alert": "node --env-file-if-exists=.env scripts/alert.ts"
+    "alert": "node --env-file-if-exists=.env scripts/alert.ts",
+    "tokens": "node --env-file-if-exists=.env scripts/tokens.ts",
+    "solhistory": "node --env-file-if-exists=.env scripts/solhistory.ts"
   },
   "dependencies": {
     "@solana/web3.js": "^1.99.0",

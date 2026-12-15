@@ -27,12 +27,23 @@ jobs:
           node-version: 26
           cache: npm
       - run: npm ci
+      # if this fails, yesterday's list still works
+      - name: solana token list, once a day
+        continue-on-error: true
+        run: npm run tokens -- --daily
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
       - name: snapshot
         run: npm run collect
         env:
           COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
       - name: history, once a day
         run: npm run backfill -- --daily
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+      - name: a year of solana tokens, once a day
+        continue-on-error: true
+        run: npm run solhistory -- --daily
         env:
           COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
       - run: npm run card
