@@ -1,6 +1,6 @@
 # AsliBhav
 
-The real price of your dollars and Solana tokens in India. Asli bhav is Hindi for "the real price". Until 15 Dec this project was called Dollar Ka Daam.
+The real price of your dollars and Solana tokens in India. In India, "asli bhav" means the real price. Until 15 Dec this project was called Dollar Ka Daam.
 
 On 10 Dec 2026, a digital dollar (USDC) sold for ₹101.65 in India while it was really worth ₹92.74. That's 9.6% extra. So if you got paid $500 in USDC, selling it on an Indian exchange got you about ₹2,692 more than the SBI rate, even after the fee and India's 30% crypto tax.
 
