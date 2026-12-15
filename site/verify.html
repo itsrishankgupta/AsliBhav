@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Check our numbers yourself: Dollar Ka Daam</title>
+<title>Check our numbers yourself: AsliBhav</title>
 <meta name="description" content="Every snapshot is fingerprinted, and each day's fingerprint is written on Solana. Check any day in your browser.">
 <link rel="icon" href="img/daam.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,7 +37,7 @@
 <div class="wrap doc">
 
 <header class="top">
-  <a class="logo" href="./"><svg viewBox="0 0 120 160" aria-hidden="true"><use href="#tag"/></svg>Dollar Ka Daam</a>
+  <a class="logo" href="./"><svg viewBox="0 0 120 160" aria-hidden="true"><use href="#tag"/></svg>AsliBhav</a>
   <a class="pill soft" href="./">Today's numbers</a>
 </header>
 
@@ -54,15 +54,23 @@
 <section class="card">
   <h2>Or check by hand</h2>
   <p>You don't need this page. Pick a day, download its list of files, and hash it:</p>
-<pre><code>curl -sO https://itsrishankgupta.github.io/DollarKaDaam/data/snapshots/2026-12-10/manifest.json
+<pre><code>curl -sO https://itsrishankgupta.github.io/AsliBhav/data/snapshots/2026-12-10/manifest.json
 shasum -a 256 manifest.json</code></pre>
   <p>The hash should match the <code>manifest-sha256</code> in that day's memo on Solana. The manifest lists every snapshot file with its own SHA-256, so you can hash each of those the same way. Inside each snapshot, every source has its URL, the time we fetched it and the SHA-256 of the raw response.</p>
+  <p>The project was called Dollar Ka Daam until 15 Dec, so the memos for 10, 11 and 12 Dec start with <code>dollar-ka-daam</code>. Later ones start with <code>aslibhav</code>. The check only looks for the hash, so both work.</p>
+  <p>From 15 Dec on, each memo also carries that day's numbers, so the record on Solana makes sense without this site:</p>
+  <ul>
+    <li><code>usdt</code>: the dollar's extra, USDT on CoinDCX against its real value.</li>
+    <li><code>sol</code>: SOL's extra at the cheapest Indian exchange.</li>
+    <li><code>tokens</code>: the middle Solana token's extra.</li>
+  </ul>
+  <p>Each is the median over the day's hourly snapshots, worked out by <code>site/js/daynums.js</code>. "Check this day" works them out again from the files and compares them with the memo it reads from Solana.</p>
   <p>What this proves: we haven't changed a snapshot since the day it was written on Solana. What it can't prove: that a source sent us the right number in the first place. For that, the URLs are in each file, so you can compare with the source.</p>
 </section>
 
 <footer>
-  <div>Data by <a href="https://www.coingecko.com/en/api">CoinGecko API</a>.</div>
-  <div class="links"><a href="./">Today's numbers</a> <a href="method.html">Method and limits</a> <a href="verify.html">Proof on Solana</a> <a href="https://github.com/itsrishankgupta/DollarKaDaam">Code</a></div>
+  <div>Data provided by <a href="https://www.coingecko.com/?utm_source=aslibhav&amp;utm_medium=referral">Coingecko</a>.</div>
+  <div class="links"><a href="./">Today's numbers</a> <a href="method.html">Method and limits</a> <a href="verify.html">Proof on Solana</a> <a href="https://github.com/itsrishankgupta/AsliBhav">Code</a></div>
   <div>Not financial or tax advice.</div>
 </footer>
 
