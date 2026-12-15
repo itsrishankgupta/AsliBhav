@@ -31,5 +31,21 @@
   "manifest": "data/snapshots/2026-12-12/manifest.json",
   "manifestSha256": "bc69f0a8a2e09bdb81752f411e310c2d076a09743c603538503a1e307768a83f",
   "snapshots": 2
+ },
+ {
+  "day": "2026-12-14",
+  "at": "2026-12-15T00:03:12.904Z",
+  "cluster": "mainnet-beta",
+  "signer": "ApfZD51ioJu9zcqEJ2SDKKtcxRnC2rCVExMPZwux9HPn",
+  "signature": "4AYrAkxoEhEYgkj3WhA4x3k1YTXCqeDo1BCa5YwfDW3Qy4Z9U8jMnUmGRiuSrxs8T1U9oQF7Z6ZwXz7HatUrqsBK",
+  "memo": "aslibhav 2026-12-14 snapshots:7 manifest-sha256:a4176588896a3569e8132c69bde54d1973a7623fff468223ac3a19ec1c51cf4c usdt:9.30% sol:8.35% tokens:11.03%",
+  "manifest": "data/snapshots/2026-12-14/manifest.json",
+  "manifestSha256": "a4176588896a3569e8132c69bde54d1973a7623fff468223ac3a19ec1c51cf4c",
+  "snapshots": 7,
+  "numbers": {
+   "usdt": "9.30",
+   "sol": "8.35",
+   "tokens": "11.03"
+  }
  }
 ]
