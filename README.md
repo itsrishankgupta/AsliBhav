@@ -8,6 +8,12 @@ AsliBhav shows that gap every hour, with every way to turn your dollars into rup
 
 Live: https://itsrishankgupta.github.io/AsliBhav/
 
+## Watch the demo (2 min 39 s)
+
+[![Watch the AsliBhav demo on YouTube](docs/video.png)](https://youtu.be/DBPvGCQ41hA)
+
+**Video: https://youtu.be/DBPvGCQ41hA**
+
 ## Judges: 60 seconds
 
 1. Open the [live page](https://itsrishankgupta.github.io/AsliBhav/). The first line answers "what do I get for my dollars today". Change $1,000 to your amount.
