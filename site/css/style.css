@@ -219,7 +219,7 @@ pre code { background: none; padding: 0; color: inherit; }
 @media (min-width: 1024px) {
   .sol-tease { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
 }
-.doc p code { overflow-wrap: anywhere; }
+.doc p code, .doc p a { overflow-wrap: anywhere; }
 .swapbox { margin-top: 14px; }
 .swapbox h2 { margin-top: 0; }
 .swap-in { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 12px; }
