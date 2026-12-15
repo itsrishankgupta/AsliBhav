@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-14T12:14:03.792Z",
+ "builtAt": "2026-12-15T15:33:19.804Z",
  "columns": [
   "day",
   "coindcxClose",
@@ -7,32 +7,25 @@
   "realInr",
   "gapPct"
  ],
- "note": "Real value is CoinGecko's USDT price in INR. Each daily close is compared with CoinGecko's price at the moment that candle closed.",
+ "note": "Real value is Coingecko's USDT price in INR. Each daily close is compared with Coingecko's price at the moment that candle closed.",
  "sources": [
   {
    "url": "https://public.coindcx.com/market_data/candles?pair=I-USDT_INR&interval=1d&limit=400",
-   "at": "2026-12-14T12:14:02.665Z",
-   "sha256": "d4af72241492a49fab975e29c12c1fd771aac10179d63ae3a8771446bc6312e5"
+   "at": "2026-12-15T15:33:18.727Z",
+   "sha256": "59a93f33aa9ee62fe1bb30fc88ca9995186772d36803a581811abf4758bed2d0"
   },
   {
    "url": "https://api.wazirx.com/sapi/v1/klines?symbol=usdtinr&interval=1d&limit=400",
-   "at": "2026-12-14T12:14:03.597Z",
-   "sha256": "68f7739419399bc171b81832a48f2ffea2c7ce21714f751cefa57f7b5bcff84d"
+   "at": "2026-12-15T15:33:19.637Z",
+   "sha256": "a473235a276db7a4af329e1696dd64066fb9c8a9c4b6b305d7b6cce2e0265724"
   },
   {
    "url": "https://pro-api.coingecko.com/api/v3/coins/tether/market_chart?vs_currency=inr&days=365&interval=daily",
-   "at": "2026-12-14T12:14:03.790Z",
-   "sha256": "be109d201571800a50dcfd4d87e3db88b1e3b335f37b9befbccb6a3d2197432f"
+   "at": "2026-12-15T15:33:19.802Z",
+   "sha256": "863e0e2998cae20c1052cd92dabb940037586765ef02897a3384a685b3b0df1b"
   }
  ],
  "rows": [
-  [
-   "2025-12-15",
-   91.3,
-   91.01,
-   90.9523,
-   0.382
-  ],
   [
    "2025-12-16",
    91.21,
@@ -2576,10 +2569,17 @@
   ],
   [
    "2026-12-14",
-   99.76,
-   100.53,
-   92.3413,
-   8.034
+   100.7,
+   101.08,
+   92.1285,
+   9.304
+  ],
+  [
+   "2026-12-15",
+   100.79,
+   100.11,
+   92.1116,
+   9.422
   ]
  ]
 }
