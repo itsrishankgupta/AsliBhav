@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-17T00:59:48.925Z",
+ "builtAt": "2026-12-18T00:59:33.189Z",
  "columns": [
   "day",
   "coindcxClose",
@@ -11,28 +11,21 @@
  "sources": [
   {
    "url": "https://public.coindcx.com/market_data/candles?pair=I-USDT_INR&interval=1d&limit=400",
-   "at": "2026-12-17T00:59:47.780Z",
-   "sha256": "63d6a88930cccf8acbdea127264f35587ae57c848eba35d16846b7bbee38dd9c"
+   "at": "2026-12-18T00:59:32.103Z",
+   "sha256": "72c1164a5a1d11ff57158b2099068058dbf2267cd352c03a317facd5b873349d"
   },
   {
    "url": "https://api.wazirx.com/sapi/v1/klines?symbol=usdtinr&interval=1d&limit=400",
-   "at": "2026-12-17T00:59:48.731Z",
-   "sha256": "fd5251d95b4fc4f42e4b3ee64e15b7fac61cb3b06951115fa5387ca44847ab7f"
+   "at": "2026-12-18T00:59:33.044Z",
+   "sha256": "be75411a9b2f8d98ee5f86b61397c0d0a72db1d2002833e691b3ec497a62ac6c"
   },
   {
    "url": "https://pro-api.coingecko.com/api/v3/coins/tether/market_chart?vs_currency=inr&days=365&interval=daily",
-   "at": "2026-12-17T00:59:48.923Z",
-   "sha256": "b76b890f96578f6d357b09dcacabfdae63630eaebed49320d79915daafaa9fe4"
+   "at": "2026-12-18T00:59:33.187Z",
+   "sha256": "bdfac046433b0330847293a769b16bb2f5d55880b0e1491865c5dccd6d34f8c9"
   }
  ],
  "rows": [
-  [
-   "2025-12-18",
-   92.31,
-   92,
-   89.5378,
-   3.096
-  ],
   [
    "2025-12-19",
    91.85,
@@ -2576,10 +2569,17 @@
   ],
   [
    "2026-12-17",
-   101.45,
-   100.63,
-   92.0036,
-   10.267
+   100.45,
+   99.99,
+   92.1796,
+   8.972
+  ],
+  [
+   "2026-12-18",
+   100.43,
+   100.26,
+   92.1784,
+   8.952
   ]
  ]
 }
