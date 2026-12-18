@@ -1,0 +1,2190 @@
+{
+ "takenAt": "2026-12-18T05:46:20.828Z",
+ "coingeckoApi": "analyst",
+ "india": {
+  "real": {
+   "usdt": 92.19890266702885,
+   "usdc": 92.2525134468799
+  },
+  "usdt": [
+   {
+    "name": "CoinDCX",
+    "price": 100.17,
+    "tradedAt": "2026-12-18T05:44:01+00:00",
+    "bid": 100,
+    "ask": 100.17
+   },
+   {
+    "name": "WazirX",
+    "price": 100.1,
+    "tradedAt": "2026-12-18T05:36:38+00:00",
+    "bid": 100.1,
+    "ask": 100.2
+   }
+  ],
+  "usdtLastOnly": [
+   {
+    "name": "KoinBX",
+    "price": 100.01,
+    "tradedAt": "2026-12-18T05:43:58+00:00"
+   }
+  ],
+  "usdc": [
+   {
+    "name": "CoinDCX",
+    "price": 99.81161,
+    "tradedAt": "2026-12-18T05:32:09+00:00",
+    "bid": 99.68312,
+    "ask": 100.19183
+   },
+   {
+    "name": "WazirX",
+    "price": 99.84,
+    "tradedAt": "2026-12-18T01:26:17+00:00",
+    "bid": 98.68,
+    "ask": 100
+   },
+   {
+    "name": "Coinbase",
+    "price": 100.972,
+    "tradedAt": "2026-12-18T05:42:56+00:00",
+    "bid": 100.415,
+    "ask": 100.958
+   }
+  ],
+  "gapPct": 8.646,
+  "liveFees": {
+   "WazirX": {
+    "btc": 0.00472,
+    "ltc": 0.00472,
+    "bchold": 0.00472,
+    "xrp": 0.00472,
+    "eth": 0.00472,
+    "trx": 0.00472,
+    "eos": 0.00472,
+    "zil": 0.00472,
+    "ncash": 0.00472,
+    "bat": 0.00472,
+    "gnt": 0.00472,
+    "zrx": 0.00472,
+    "storm": 0.00472,
+    "req": 0.00472,
+    "sub": 0.00472,
+    "iost": 0.00472,
+    "snt": 0.00472,
+    "npxs": 0.00472,
+    "cs": 0.00472,
+    "theta": 0.00472,
+    "dent": 0.00472,
+    "qkc": 0.00472,
+    "stq": 0.00472,
+    "zco": 0.00472,
+    "hot": 0.00472,
+    "ocn": 0.00472,
+    "poe": 0.00472,
+    "noah": 0.00472,
+    "fun": 0.00472,
+    "usdt": 0.00472,
+    "wrx": 0.00472,
+    "matic": 0.00472,
+    "bch": 0.00472,
+    "bnb": 0.00472,
+    "yfi": 0.00472,
+    "uni": 0.00472,
+    "link": 0.00472,
+    "sxp": 0.00472,
+    "ada": 0.00472,
+    "atom": 0.00472,
+    "xlm": 0.00472,
+    "fet": 0.00472,
+    "xem": 0.00472,
+    "zec": 0.00472,
+    "busd": 0.00472,
+    "yfii": 0.00472,
+    "doge": 0.00472,
+    "dot": 0.00472,
+    "vet": 0.00472,
+    "easy": 0.00472,
+    "crv": 0.00472,
+    "enj": 0.00472,
+    "mana": 0.00472,
+    "hbar": 0.00472,
+    "uma": 0.00472,
+    "chr": 0.00472,
+    "paxg": 0.00472,
+    "1inch": 0.00472,
+    "etc": 0.00472,
+    "dock": 0.00472,
+    "fil": 0.00472,
+    "win": 0.00472,
+    "avax": 0.00472,
+    "dgb": 0.00472,
+    "cvc": 0.00472,
+    "cake": 0.00472,
+    "ftm": 0.00472,
+    "hnt": 0.00472,
+    "ark": 0.00472,
+    "ctsi": 0.00472,
+    "sol": 0.00472,
+    "coti": 0.00472,
+    "iotx": 0.00472,
+    "shib": 0.00472,
+    "trb": 0.00472,
+    "icp": 0.00472,
+    "ckb": 0.00472,
+    "pnt": 0.00472,
+    "vite": 0.00472,
+    "pha": 0.00472,
+    "mir": 0.00472,
+    "data": 0.00472,
+    "nkn": 0.00472,
+    "axs": 0.00472,
+    "celr": 0.00472,
+    "comp": 0.00472,
+    "alice": 0.00472,
+    "sand": 0.00472,
+    "front": 0.00472,
+    "lrc": 0.00472,
+    "stx": 0.00472,
+    "algo": 0.00472,
+    "alpaca": 0.00472,
+    "xec": 0.00472,
+    "stpt": 0.00472,
+    "burger": 0.00472,
+    "key": 0.00472,
+    "slp": 0.00472,
+    "ocean": 0.00472,
+    "sushi": 0.00472,
+    "mkr": 0.00472,
+    "gto": 0.00472,
+    "gala": 0.00472,
+    "tlm": 0.00472,
+    "ens": 0.00472,
+    "quickold": 0.00472,
+    "ooki": 0.00472,
+    "amp": 0.00472,
+    "near": 0.00472,
+    "grt": 0.00472,
+    "bttc": 0.00472,
+    "cream": 0.00472,
+    "qnt": 0.00472,
+    "jasmy": 0.00472,
+    "ach": 0.00472,
+    "imx": 0.00472,
+    "bake": 0.00472,
+    "ape": 0.00472,
+    "rndr": 0.00472,
+    "bnxold": 0.00472,
+    "polyx": 0.00472,
+    "usdc": 0.00472,
+    "gft": 0.00472,
+    "floki": 0.00472,
+    "brise": 0.00472,
+    "arb": 0.00472,
+    "inj": 0.00472,
+    "pepe": 0.00472,
+    "combo": 0.00472,
+    "aave": 0.00472,
+    "rsr": 0.00472,
+    "pendle": 0.00472,
+    "loom": 0.00472,
+    "wld": 0.00472,
+    "lovelyold": 0.00472,
+    "vib": 0.00472,
+    "tomo": 0.00472,
+    "stmx": 0.00472,
+    "token": 0.00472,
+    "bonk": 0.00472,
+    "htx": 0.00472,
+    "sui": 0.00472,
+    "kas": 0.00472,
+    "wif": 0.00472,
+    "bome": 0.00472,
+    "qrdo": 0.00472,
+    "ondo": 0.00472,
+    "omni": 0.00472,
+    "open": 0.00472,
+    "lovely": 0.00472,
+    "render": 0.00472,
+    "s": 0.00472,
+    "cheq": 0.00472,
+    "pol": 0.00472,
+    "sky": 0.00472,
+    "shm": 0.00472
+   }
+  },
+  "depositNetworks": {
+   "WazirX": {
+    "usdc": [
+     {
+      "id": "eth",
+      "name": "Ethereum (ERC20)"
+     }
+    ],
+    "usdt": [
+     {
+      "id": "eth",
+      "name": "Ethereum (ERC20)"
+     },
+     {
+      "id": "trx",
+      "name": "Tron (TRC20)"
+     }
+    ]
+   },
+   "Coinbase": {
+    "usdc": [
+     {
+      "id": "algorand",
+      "name": "Algorand"
+     },
+     {
+      "id": "aptos",
+      "name": "Aptos"
+     },
+     {
+      "id": "arbitrum",
+      "name": "Arbitrum"
+     },
+     {
+      "id": "arc",
+      "name": "Arc"
+     },
+     {
+      "id": "avacchain",
+      "name": "Avalanche C-Chain"
+     },
+     {
+      "id": "base",
+      "name": "Base"
+     },
+     {
+      "id": "ethereum",
+      "name": "Ethereum"
+     },
+     {
+      "id": "hyperliquid",
+      "name": "HyperEVM"
+     },
+     {
+      "id": "monad",
+      "name": "Monad"
+     },
+     {
+      "id": "optimism",
+      "name": "Optimism"
+     },
+     {
+      "id": "polkadot",
+      "name": "Polkadot"
+     },
+     {
+      "id": "polygon",
+      "name": "Polygon"
+     },
+     {
+      "id": "sol",
+      "name": "Solana"
+     },
+     {
+      "id": "sui",
+      "name": "Sui"
+     },
+     {
+      "id": "tempo",
+      "name": "Tempo"
+     },
+     {
+      "id": "unichain",
+      "name": "Unichain"
+     }
+    ]
+   }
+  },
+  "notices": [
+   {
+    "venue": "Coinbase",
+    "title": "INR withdrawals are now available",
+    "since": "2026-11-09T03:07:44.350-08:00",
+    "updated": "2026-12-10T21:00:27.918-08:00",
+    "latest": "Due to delays at our banking partner, your money may take up to 72 hours to reach your bank account. Your funds are safe.",
+    "url": "https://stspg.io/4bfdft1bd8kn",
+    "blocking": false
+   }
+  ],
+  "sbi": {
+   "ttBuy": 91.83,
+   "ttSell": 92.68,
+   "date": "18-12-2026",
+   "time": "9:09 AM"
+  },
+  "apps": {
+   "100": [
+    {
+     "name": "WorldRemit",
+     "fee": 0.99,
+     "rate": 91.893405484,
+     "received": 9098.37
+    },
+    {
+     "name": "Western Union",
+     "fee": 1.99,
+     "rate": 91.8484059162,
+     "received": 9002.06
+    },
+    {
+     "name": "Wells Fargo",
+     "fee": 0,
+     "rate": 89.4093042586,
+     "received": 8940.93
+    },
+    {
+     "name": "Xoom",
+     "fee": 2.99,
+     "rate": 91.9052950967,
+     "received": 8915.73
+    },
+    {
+     "name": "Remitly",
+     "fee": 3.99,
+     "rate": 91.9497475954,
+     "received": 8828.1
+    },
+    {
+     "name": "Wise",
+     "fee": 7.5,
+     "rate": 92.275,
+     "received": 8535.44
+    },
+    {
+     "name": "Chase (US)",
+     "fee": 5,
+     "rate": 89.4188413135,
+     "received": 8494.79
+    }
+   ],
+   "500": [
+    {
+     "name": "Western Union",
+     "fee": 0,
+     "rate": 91.8484059162,
+     "received": 45924.2
+    },
+    {
+     "name": "WorldRemit",
+     "fee": 0.99,
+     "rate": 91.893405484,
+     "received": 45855.73
+    },
+    {
+     "name": "Xoom",
+     "fee": 3.49,
+     "rate": 91.9052950967,
+     "received": 45631.9
+    },
+    {
+     "name": "Remitly",
+     "fee": 3.99,
+     "rate": 91.9497475954,
+     "received": 45607.99
+    },
+    {
+     "name": "Wise",
+     "fee": 9.18,
+     "rate": 92.275,
+     "received": 45290.42
+    },
+    {
+     "name": "Wells Fargo",
+     "fee": 0,
+     "rate": 89.4093042586,
+     "received": 44704.65
+    },
+    {
+     "name": "Chase (US)",
+     "fee": 5,
+     "rate": 89.4222515856,
+     "received": 44264.01
+    },
+    {
+     "name": "OFX",
+     "fee": 5,
+     "rate": 89.1792045999,
+     "received": 44143.71
+    }
+   ],
+   "1000": [
+    {
+     "name": "Remitly",
+     "fee": 0,
+     "rate": 92.0398159152,
+     "received": 92039.82
+    },
+    {
+     "name": "Xoom",
+     "fee": 0,
+     "rate": 91.9052950967,
+     "received": 91905.3
+    },
+    {
+     "name": "WorldRemit",
+     "fee": 0.99,
+     "rate": 91.9770179324,
+     "received": 91885.96
+    },
+    {
+     "name": "Western Union",
+     "fee": 0,
+     "rate": 91.8484059162,
+     "received": 91848.41
+    },
+    {
+     "name": "Wise",
+     "fee": 11.27,
+     "rate": 92.2725,
+     "received": 91232.59
+    },
+    {
+     "name": "Wells Fargo",
+     "fee": 0,
+     "rate": 89.4093042586,
+     "received": 89409.3
+    },
+    {
+     "name": "Chase (US)",
+     "fee": 5,
+     "rate": 89.4222515856,
+     "received": 88975.14
+    },
+    {
+     "name": "OFX",
+     "fee": 5,
+     "rate": 89.1792045999,
+     "received": 88733.31
+    }
+   ],
+   "2500": [
+    {
+     "name": "Remitly",
+     "fee": 0,
+     "rate": 92.0398159152,
+     "received": 230099.54
+    },
+    {
+     "name": "WorldRemit",
+     "fee": 0.99,
+     "rate": 91.9857041796,
+     "received": 229873.19
+    },
+    {
+     "name": "Western Union",
+     "fee": 0,
+     "rate": 91.940725929,
+     "received": 229851.81
+    },
+    {
+     "name": "Xoom",
+     "fee": 0,
+     "rate": 91.7718933603,
+     "received": 229429.73
+    },
+    {
+     "name": "Wise",
+     "fee": 17.53,
+     "rate": 92.275,
+     "received": 229069.92
+    },
+    {
+     "name": "Wells Fargo",
+     "fee": 0,
+     "rate": 89.416401235,
+     "received": 223541
+    },
+    {
+     "name": "Chase (US)",
+     "fee": 5,
+     "rate": 89.4222515856,
+     "received": 223108.52
+    },
+    {
+     "name": "OFX",
+     "fee": 5,
+     "rate": 89.1792045999,
+     "received": 222502.12
+    }
+   ]
+  }
+ },
+ "solana": {
+  "listBuiltAt": "2026-12-18T00:58:28.420Z",
+  "usdInr": 92.2525134468799,
+  "jupiterUsd": 1000,
+  "koinbxFeesPct": {
+   "ADA": 0.21,
+   "ALGO": 0.21,
+   "ALICE": 0.21,
+   "AMI": 0.4,
+   "APE": 0.21,
+   "ARB": 0.21,
+   "ASTER": 0.21,
+   "ATOM": 0.21,
+   "AVAX": 0.21,
+   "BCH": 0.21,
+   "BDX": 0.4,
+   "BERA": 0.21,
+   "BNB": 0.21,
+   "BOME": 0.4,
+   "BONE": 0.4,
+   "BONK": 0.4,
+   "BRISE": 0.4,
+   "BTC": 0.21,
+   "BTT": 0.4,
+   "C98": 0.21,
+   "CKB": 0.21,
+   "CNC": 0.4,
+   "CONGRATS": 0.4,
+   "CRO": 0.4,
+   "DOG": 0.4,
+   "DOGE": 0.21,
+   "DOGECOIN": 0.4,
+   "DOT": 0.21,
+   "ENA": 0.21,
+   "ETC": 0.21,
+   "ETH": 0.21,
+   "ETHI": 0.4,
+   "FARTCOIN": 0.4,
+   "FLOKI": 0.4,
+   "FORM": 0.21,
+   "FPS": 0.4,
+   "GALA": 0.21,
+   "GARI": 0.4,
+   "GCOIN": 0.4,
+   "HBDC": 0.4,
+   "IMX": 0.21,
+   "ISLM": 0.4,
+   "JASMY": 0.21,
+   "JUP": 0.21,
+   "JYAI": 0.4,
+   "KAVA": 0.4,
+   "KBC": 0.4,
+   "LDO": 0.21,
+   "LEVER": 0.4,
+   "LINA": 0.4,
+   "LINK": 0.21,
+   "LPNT": 0.4,
+   "LQTY": 0.21,
+   "LTC": 0.21,
+   "LUNC": 0.4,
+   "MEAN": 0.4,
+   "MELANIA": 0.4,
+   "MEME": 0.4,
+   "MEW": 0.4,
+   "MON": 0.4,
+   "MTG": 0.4,
+   "NAKA": 0.4,
+   "NEAR": 0.4,
+   "ONDO": 0.4,
+   "ORBS": 0.4,
+   "OZONE": 0.4,
+   "PEPE": 0.4,
+   "POL": 0.21,
+   "PUMP": 0.4,
+   "PYTH": 0.21,
+   "REGENT": 0.4,
+   "RENDER": 0.4,
+   "RXT": 0.4,
+   "SAND": 0.21,
+   "SFP": 0.21,
+   "SHIBDOGE(1M)": 0.4,
+   "SKL": 0.21,
+   "SOL": 0.21,
+   "SOURCE": 0.4,
+   "SPA": 0.4,
+   "STC": 1.69,
+   "SUL": 0.4,
+   "SUNDOG": 0.4,
+   "TLM": 0.21,
+   "TLOS": 0.4,
+   "TOKEN": 0.4,
+   "TON": 0.4,
+   "TRUMP": 0.21,
+   "TRX": 0.21,
+   "TURBO": 0.21,
+   "UBIT": 0.4,
+   "USDC": 0.21,
+   "USDe": 0.4,
+   "USDG": 0.4,
+   "USDQ": 0.4,
+   "USDS": 0.4,
+   "USDT": 0.4,
+   "USTC": 0.4,
+   "VIRTUAL": 0.4,
+   "VRA": 0.4,
+   "VRS": 0.4,
+   "W": 0.21,
+   "WIF": 0.21,
+   "WIN": 0.21,
+   "WLD": 0.21,
+   "WLFI": 0.21,
+   "WOM": 0.4,
+   "XAUt": 0.4,
+   "XEC": 0.21,
+   "XL1": 0.42,
+   "XNO": 0.21,
+   "XRP": 0.21,
+   "XYO": 0.42,
+   "ZAX": 0.4,
+   "ZBU": 0.4,
+   "ZIL": 0.21,
+   "ZRO": 0.21
+  },
+  "tokens": [
+   {
+    "id": "act-i-the-ai-prophecy",
+    "symbol": "ACT",
+    "name": "Act I The AI Prophecy",
+    "mint": "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump",
+    "decimals": 6,
+    "world": {
+     "inr": 0.7106644659250916,
+     "usd": 0.0076990227106752355
+    },
+    "dexUsd": 0.007666933996349488,
+    "jupiter": {
+     "out": "129064393952",
+     "impactPct": 0.009833812181861742,
+     "route": [
+      "BisonFi",
+      "Raydium"
+     ]
+    },
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 0.768,
+      "bid": 0.768,
+      "ask": 0.774,
+      "volInr": 183968
+     }
+    ]
+   },
+   {
+    "id": "comedian",
+    "symbol": "BAN",
+    "name": "Comedian",
+    "mint": "9PR7nCP9DpcUotnDPVLUBUZKu5WAYkwrCUx9wDnSpump",
+    "decimals": 6,
+    "world": {
+     "inr": 4.620503062202883,
+     "usd": 0.05005647491371001
+    },
+    "dexUsd": 0.0486452506802514,
+    "jupiter": {
+     "out": "20444781422",
+     "impactPct": 0.004680940839312975,
+     "route": [
+      "BisonFi",
+      "Raydium"
+     ]
+    },
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 4.75,
+      "bid": 4.691,
+      "ask": 5.099,
+      "volInr": 149990
+     }
+    ]
+   },
+   {
+    "id": "book-of-meme",
+    "symbol": "BOME",
+    "name": "BOOK OF MEME",
+    "mint": "ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82",
+    "decimals": 6,
+    "world": {
+     "inr": 0.03990646122886145,
+     "usd": 0.00043232885002029937
+    },
+    "dexUsd": 0.0004309968344260459,
+    "jupiter": {
+     "out": "2305450514513",
+     "impactPct": 0.00451826098255185,
+     "route": [
+      "BisonFi",
+      "Raydium"
+     ]
+    },
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 0.043638,
+      "bid": 0.042963,
+      "ask": 0.043703,
+      "volInr": 191294
+     },
+     {
+      "name": "WazirX",
+      "last": 0.04324,
+      "bid": 0.04324,
+      "ask": 0.04328,
+      "tradedAt": "2026-12-18T03:51:32+00:00",
+      "volInr": 2403
+     }
+    ]
+   },
+   {
+    "id": "bonk",
+    "symbol": "BONK",
+    "name": "Bonk",
+    "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "decimals": 5,
+    "world": {
+     "inr": 0.0001764640091343661,
+     "usd": 0.0000019117325813860117
+    },
+    "dexUsd": 0.0000019123420187403628,
+    "jupiter": {
+     "out": "52177180000000",
+     "impactPct": 0.00023000577571773438,
+     "route": [
+      "Deriverse",
+      "Scorch"
+     ]
+    },
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 0.0001932,
+      "bid": 0.0001912,
+      "ask": 0.000193,
+      "volInr": 160722
+     },
+     {
+      "name": "WazirX",
+      "last": 0.0001934,
+      "bid": 0.0001934,
+      "ask": 0.0001969,
+      "tradedAt": "2026-12-18T01:56:28+00:00",
+      "volInr": 8472
+     }
+    ]
+   },
+   {
+    "id": "chill-guy",
+    "symbol": "CHILLGUY",
+    "name": "Just a chill guy",
+    "mint": "Df6yfrKC8kZE3KNkrHERKzAetSxbrWeniQfyJY4Jpump",
+    "decimals": 6,
+    "world": {
+     "inr": 0.64172791253008,
+     "usd": 0.006952194755104126
+    },
+    "dexUsd": 0.006955018827495538,
+    "jupiter": {
+     "out": "143210754543",
+     "impactPct": 0.0021564651638507426,
+     "route": [
+      "BisonFi",
+      "Raydium"
+     ]
+    },
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 0.7122,
+      "bid": 0.6891,
+      "ask": 0.7077,
+      "volInr": 12047
+     }
+    ]
+   },
+   {
+    "id": "drift-protocol",
+    "symbol": "DRIFT",
+    "name": "Drift Protocol",
+    "mint": "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7",
+    "decimals": 6,
+    "world": {
+     "inr": 0.5490958028493462,
+     "usd": 0.005948659682837122
+    },
+    "dexUsd": 0.005956386564323844,
+    "jupiter": {
+     "out": "159506326979",
+     "impactPct": 0.04787592528604109,
+     "route": [
+      "Deriverse",
+      "BisonFi",
+      "Whirlpool"
+     ]
+    },
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 0.6031,
+      "bid": 0.5857,
+      "ask": 0.6132,
+      "volInr": 147390
+     }
+    ]
+   },
+   {
+    "id": "elizaos",
+    "symbol": "ELIZAOS",
+    "name": "ElizaOS",
+    "mint": "DuMbhu7mvQvqQHGcnikDgb4XegXJRyhUBfdU22uELiZA",
+    "decimals": 9,
+    "world": {
+     "inr": 0.01810128523416661,
+     "usd": 0.0001961012725306976
+    },
+    "dexUsd": 0.00019943922588334126,
+    "jupiter": {
+     "out": "4716538963519902",
+     "impactPct": 0.07692717863455505,
+     "route": [
+      "Deriverse",
+      "BisonFi",
+      "Raydium CLMM"
+     ]
+    },
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 0.01921,
+      "bid": 0.01941,
+      "ask": 0.01981,
+      "volInr": 176934
+     }
+    ]
+   },
+   {
+    "id": "fartcoin",
+    "symbol": "FARTCOIN",
+    "name": "Fartcoin",
+    "mint": "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+    "decimals": 6,
+    "world": {
+     "inr": 6.163010299348542,
+     "usd": 0.06676731219288407
+    },
+    "dexUsd": 0.06656354159635247,
+    "jupiter": {
+     "out": "14943378300",
+     "impactPct": 0.002164541863916355,
+     "route": [
+      "Deriverse",
+      "Scorch"
+     ]
+    },
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 6.708,
+      "bid": 6.583,
+      "ask": 6.708,
+      "volInr": 1061621
+     },
+     {
+      "name": "KoinBX",
+      "last": 6.677327999999999,
+      "tradedAt": "2026-12-18T05:43:58+00:00",
+      "volInr": 1830732
+     }
+    ]
+   },
+   {
+    "id": "bonfida",
+    "symbol": "FIDA",
+    "name": "Bonfida",
+    "mint": "EchesyfXePKdLtoiZSL8pBe8Myagyy8ZRqsACNCFGnvp",
+    "decimals": 6,
+    "world": {
+     "inr": 1.0071276034746164,
+     "usd": 0.010910772472077284
+    },
+    "dexUsd": 0.010725135643223733,
+    "jupiter": null,
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 1.0879,
+      "bid": 1.0755,
+      "ask": 1.1156,
+      "volInr": 17102
+     }
+    ]
+   },
+   {
+    "id": "stepn",
+    "symbol": "GMT",
+    "name": "GMT",
+    "mint": "7i5KKsX2weiTkry7jA4ZwSuXGhs5eJBEjY8vVxR4pfRx",
+    "decimals": 9,
+    "world": {
+     "inr": 0.4027284011043803,
+     "usd": 0.004362980358530229
+    },
+    "dexUsd": 0.0044402403517528185,
+    "jupiter": {
+     "out": "219298593097115",
+     "impactPct": 0.013563626925765793,
+     "route": [
+      "StepN"
+     ]
+    },
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 0.4465,
+      "bid": 0.4293,
+      "ask": 0.4477,
+      "volInr": 21147
+     }
+    ]
+   },
+   {
+    "id": "goatseus-maximus",
+    "symbol": "GOAT",
+    "name": "Goatseus Maximus",
+    "mint": "CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump",
+    "decimals": 6,
+    "world": {
+     "inr": 0.8859050914576387,
+     "usd": 0.009597501698296698
+    },
+    "dexUsd": 0.00961914084165147,
+    "jupiter": {
+     "out": "103567103099",
+     "impactPct": 0.0021153929598405454,
+     "route": [
+      "BisonFi",
+      "Raydium"
+     ]
+    },
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 0.933,
+      "bid": 0.913,
+      "ask": 0.975,
+      "volInr": 45833
+     }
+    ]
+   },
+   {
+    "id": "grass",
+    "symbol": "GRASS",
+    "name": "Grass",
+    "mint": "Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs",
+    "decimals": 9,
+    "world": {
+     "inr": 27.350550281418247,
+     "usd": 0.2963036958545493
+    },
+    "dexUsd": 0.29638820572366065,
+    "jupiter": {
+     "out": "3369360000000",
+     "impactPct": 0.003929471809040323,
+     "route": [
+      "Deriverse",
+      "Scorch"
+     ]
+    },
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 30.154,
+      "bid": 29.161,
+      "ask": 30.149,
+      "volInr": 70194
+     }
+    ]
+   },
+   {
+    "id": "griffain",
+    "symbol": "GRIFFAIN",
+    "name": "GRIFFAIN",
+    "mint": "KENJSUYLASHUMfHyy5o4Hp2FdNqZg1AsUPhfH2kYvEP",
+    "decimals": 6,
+    "world": {
+     "inr": 0.7729254965924388,
+     "usd": 0.00837353102237754
+    },
+    "dexUsd": 0.008338822119455204,
+    "jupiter": {
+     "out": "118920489442",
+     "impactPct": 0.006347484817266569,
+     "route": [
+      "BisonFi",
+      "Raydium"
+     ]
+    },
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 0.8665,
+      "bid": 0.8,
+      "ask": 0.8644,
+      "volInr": 19867
+     }
+    ]
+   },
+   {
+    "id": "helium",
+    "symbol": "HNT",
+    "name": "Helium",
+    "mint": "hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux",
+    "decimals": 8,
+    "world": {
+     "inr": 16.14814132040487,
+     "usd": 0.17494178015380737
+    },
+    "dexUsd": 0.17552738231406356,
+    "jupiter": {
+     "out": "562235206898",
+     "impactPct": 0.011376408443387019,
+     "route": [
+      "BisonFi",
+      "Raydium"
+     ]
+    },
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 17.72,
+      "bid": 17.51,
+      "ask": 17.95,
+      "volInr": 108867
+     },
+     {
+      "name": "WazirX",
+      "last": 17.38,
+      "bid": 17.35,
+      "ask": 18.78,
+      "tradedAt": "2026-12-17T22:46:38+00:00",
+      "volInr": 24720
+     }
+    ]
+   },
+   {
+    "id": "huma-finance",
+    "symbol": "HUMA",
+    "name": "Huma Finance",
+    "mint": "HUMA1821qVDKta3u2ovmfDQeW2fSQouSKE8fkF44wvGw",
+    "decimals": 6,
+    "world": {
+     "inr": 0.46381514798347434,
+     "usd": 0.005024767002007895
+    },
+    "dexUsd": 0.0050241620829617134,
+    "jupiter": {
+     "out": "195986365610",
+     "impactPct": 0.011081774959934988,
+     "route": [
+      "Meteora DAMM v2"
+     ]
+    },
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 0.4923,
+      "bid": 0.4962,
+      "ask": 0.5134,
+      "volInr": 546
+     }
+    ]
+   },
+   {
+    "id": "io",
+    "symbol": "IO",
+    "name": "io.net",
+    "mint": "BZLbGTNCSFfoth2GYDtwr7e4imWzpR5jqcUuGEwr646K",
+    "decimals": 8,
+    "world": {
+     "inr": 6.792290178190139,
+     "usd": 0.07358465048806075
+    },
+    "dexUsd": 0.0720501837654374,
+    "jupiter": {
+     "out": "1332426623664",
+     "impactPct": 0.01894457280858386,
+     "route": [
+      "Deriverse",
+      "BisonFi",
+      "Raydium CLMM"
+     ]
+    },
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 7.209,
+      "bid": 7.289,
+      "ask": 7.498,
+      "volInr": 20801
+     }
+    ]
+   },
+   {
+    "id": "jupiter-exchange-solana",
+    "symbol": "JUP",
+    "name": "Jupiter",
+    "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+    "decimals": 6,
+    "world": {
+     "inr": 17.876358692114785,
+     "usd": 0.1936645184244733
+    },
+    "dexUsd": 0.19371399031692327,
+    "jupiter": {
+     "out": "5163541224",
+     "impactPct": 0.001091119068642591,
+     "route": [
+      "BisonFi",
+      "Whirlpool"
+     ]
+    },
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 19.345,
+      "bid": 19.282,
+      "ask": 19.631,
+      "volInr": 56890
+     },
+     {
+      "name": "KoinBX",
+      "last": 19.39224,
+      "tradedAt": "2026-12-18T05:43:58+00:00",
+      "volInr": 1599938
+     }
+    ]
+   },
+   {
+    "id": "solayer",
+    "symbol": "LAYER",
+    "name": "Solayer",
+    "mint": "LAYER4xPpTCb3QL8S9u41EAhAX7mhBn8Q6xMTwY2Yzc",
+    "decimals": 9,
+    "world": {
+     "inr": 3.1956721821029803,
+     "usd": 0.034620490942735976
+    },
+    "dexUsd": 0.033652501668905654,
+    "jupiter": {
+     "out": "28125337453886",
+     "impactPct": 0.051567958793592265,
+     "route": [
+      "BisonFi",
+      "Whirlpool"
+     ]
+    },
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 3.433,
+      "bid": 3.424,
+      "ask": 3.536,
+      "volInr": 343
+     }
+    ]
+   },
+   {
+    "id": "magic-eden",
+    "symbol": "ME",
+    "name": "Magic Eden",
+    "mint": "MEFNBXixkEbait3xn9bkm8WsJzXtVsaJEn4c8Sam21u",
+    "decimals": 6,
+    "world": {
+     "inr": 2.669219525153931,
+     "usd": 0.028917137030605413
+    },
+    "dexUsd": 0.028843001409271013,
+    "jupiter": {
+     "out": "34153883414",
+     "impactPct": 0.013292698993549327,
+     "route": [
+      "Raydium CLMM"
+     ]
+    },
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 2.9393,
+      "bid": 2.8517,
+      "ask": 2.92,
+      "volInr": 1851
+     }
+    ]
+   },
+   {
+    "id": "melania-meme",
+    "symbol": "MELANIA",
+    "name": "Melania Meme",
+    "mint": "FUAfBo2jgks6gB4Z4LfZkqSZgzNucisEHqnNebaRxM1P",
+    "decimals": 6,
+    "world": {
+     "inr": 4.075837980364485,
+     "usd": 0.04415581569146092
+    },
+    "dexUsd": 0.044759020179706864,
+    "jupiter": {
+     "out": "20909220091",
+     "impactPct": 0.06673914235444246,
+     "route": [
+      "Meteora DLMM"
+     ]
+    },
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 4.5033,
+      "bid": 4.4012,
+      "ask": 4.4902,
+      "volInr": 35073
+     }
+    ]
+   },
+   {
+    "id": "cat-in-a-dogs-world",
+    "symbol": "MEW",
+    "name": "cat in a dogs world",
+    "mint": "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5",
+    "decimals": 5,
+    "world": {
+     "inr": 0.02351578090237464,
+     "usd": 0.0002547595101592275
+    },
+    "dexUsd": 0.00025400710653817167,
+    "jupiter": {
+     "out": "391014933837",
+     "impactPct": 0.005574839405414602,
+     "route": [
+      "BisonFi",
+      "Raydium"
+     ]
+    },
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 0.02602,
+      "bid": 0.02518,
+      "ask": 0.0263,
+      "volInr": 3334
+     }
+    ]
+   },
+   {
+    "id": "moo-deng",
+    "symbol": "MOODENG",
+    "name": "Moo Deng",
+    "mint": "ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY",
+    "decimals": 6,
+    "world": {
+     "inr": 2.1383945994076936,
+     "usd": 0.02316641590317035
+    },
+    "dexUsd": 0.023199550920639467,
+    "jupiter": {
+     "out": "43013586473",
+     "impactPct": 0,
+     "route": [
+      "BisonFi",
+      "Raydium"
+     ]
+    },
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 2.31,
+      "bid": 2.315,
+      "ask": 2.353,
+      "volInr": 13380
+     }
+    ]
+   },
+   {
+    "id": "myro",
+    "symbol": "MYRO",
+    "name": "MYRO",
+    "mint": "Bm3dgkZrjH7eaz1GBH1R2ZHkp7nZUoPNJhjekoxepump",
+    "decimals": 6,
+    "world": {
+     "inr": 0.08654269977553869,
+     "usd": 0.0009375651140059288
+    },
+    "dexUsd": 0.0009372576018406678,
+    "jupiter": {
+     "out": "1019856081730",
+     "impactPct": 0.038734415902895884,
+     "route": [
+      "BisonFi",
+      "Pump.fun Amm"
+     ]
+    },
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 0.0965,
+      "bid": 0.0925,
+      "ask": 0.0962,
+      "volInr": 78112
+     }
+    ]
+   },
+   {
+    "id": "orca",
+    "symbol": "ORCA",
+    "name": "Orca",
+    "mint": "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE",
+    "decimals": 6,
+    "world": {
+     "inr": 88.39670435945885,
+     "usd": 0.9576505749818289
+    },
+    "dexUsd": 0.9559383171616738,
+    "jupiter": {
+     "out": "1040825522",
+     "impactPct": 0.0032157986566348344,
+     "route": [
+      "BisonFi",
+      "Whirlpool"
+     ]
+    },
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 97.42,
+      "bid": 95.1,
+      "ask": 97.73,
+      "volInr": 21796
+     }
+    ]
+   },
+   {
+    "id": "pudgy-penguins",
+    "symbol": "PENGU",
+    "name": "Pudgy Penguins",
+    "mint": "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv",
+    "decimals": 6,
+    "world": {
+     "inr": 0.30054445559060905,
+     "usd": 0.003255964945633743
+    },
+    "dexUsd": 0.00323506602054121,
+    "jupiter": {
+     "out": "306456840000",
+     "impactPct": 0.0017636069081950739,
+     "route": [
+      "Deriverse",
+      "Scorch"
+     ]
+    },
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 0.32988,
+      "bid": 0.32988,
+      "ask": 0.33054,
+      "volInr": 106444
+     }
+    ]
+   },
+   {
+    "id": "ponke",
+    "symbol": "PONKE",
+    "name": "PONKE",
+    "mint": "5z3EqYQo9HiCEs3R84RCDMu2n7anpDMxRhdK8PSWmrRC",
+    "decimals": 9,
+    "world": {
+     "inr": 1.0288952238331641,
+     "usd": 0.011146593188510124
+    },
+    "dexUsd": 0.011136942915456735,
+    "jupiter": {
+     "out": "89442881913353",
+     "impactPct": 0.002098913122396573,
+     "route": [
+      "BisonFi",
+      "Raydium"
+     ]
+    },
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 1.1476,
+      "bid": 1.1093,
+      "ask": 1.1442,
+      "volInr": 3708
+     }
+    ]
+   },
+   {
+    "id": "popcat",
+    "symbol": "POPCAT",
+    "name": "Popcat",
+    "mint": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+    "decimals": 9,
+    "world": {
+     "inr": 2.193107086593151,
+     "usd": 0.023759146652484
+    },
+    "dexUsd": 0.02372893991117801,
+    "jupiter": {
+     "out": "41838715133372",
+     "impactPct": 0.003758836844771651,
+     "route": [
+      "BisonFi",
+      "Raydium"
+     ]
+    },
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 2.4148,
+      "bid": 2.3467,
+      "ask": 2.411,
+      "volInr": 79862
+     }
+    ]
+   },
+   {
+    "id": "parcl",
+    "symbol": "PRCL",
+    "name": "Parcl",
+    "mint": "4LLbsb5ReP3yEtYzmXewyGjcir5uXtKFURtaEUVC2AHs",
+    "decimals": 6,
+    "world": {
+     "inr": 0.37648545864059446,
+     "usd": 0.004078675993092985
+    },
+    "dexUsd": 0.004074018273205777,
+    "jupiter": {
+     "out": "216975628338",
+     "impactPct": 0.11751594243316313,
+     "route": [
+      "Whirlpool"
+     ]
+    },
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 0.4109,
+      "bid": 0.3909,
+      "ask": 0.4082,
+      "volInr": 148715
+     }
+    ]
+   },
+   {
+    "id": "pump-fun",
+    "symbol": "PUMP",
+    "name": "Pump.fun",
+    "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+    "decimals": 6,
+    "world": {
+     "inr": 0.23682840661042728,
+     "usd": 0.002565693612741995
+    },
+    "dexUsd": 0.0025699548496555097,
+    "jupiter": {
+     "out": "389971550000",
+     "impactPct": 0,
+     "route": [
+      "Deriverse",
+      "Scorch"
+     ]
+    },
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 0.25943,
+      "bid": 0.25633,
+      "ask": 0.25933,
+      "volInr": 300375
+     },
+     {
+      "name": "KoinBX",
+      "last": 0.25699716,
+      "tradedAt": "2026-12-18T05:43:58+00:00",
+      "volInr": 4264834
+     }
+    ]
+   },
+   {
+    "id": "pyth-network",
+    "symbol": "PYTH",
+    "name": "Pyth Network",
+    "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+    "decimals": 6,
+    "world": {
+     "inr": 3.76493801371052,
+     "usd": 0.04078766374523803
+    },
+    "dexUsd": 0.04069820337199516,
+    "jupiter": {
+     "out": "24401569925",
+     "impactPct": 0.0031410245213261147,
+     "route": [
+      "BisonFi",
+      "Whirlpool"
+     ]
+    },
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 4.0551,
+      "bid": 4.0493,
+      "ask": 4.1379,
+      "volInr": 57014
+     },
+     {
+      "name": "KoinBX",
+      "last": 4.0843656,
+      "tradedAt": "2026-12-18T05:43:58+00:00",
+      "volInr": 1457816
+     }
+    ]
+   },
+   {
+    "id": "raydium",
+    "symbol": "RAY",
+    "name": "Raydium",
+    "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+    "decimals": 6,
+    "world": {
+     "inr": 110.8740769831144,
+     "usd": 1.2011604317474476
+    },
+    "dexUsd": 1.2030115600234237,
+    "jupiter": {
+     "out": "831200682",
+     "impactPct": 0,
+     "route": [
+      "BisonFi",
+      "Raydium CLMM"
+     ]
+    },
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 118.68,
+      "bid": 118.854,
+      "ask": 122.247,
+      "volInr": 91958
+     }
+    ]
+   },
+   {
+    "id": "solana",
+    "symbol": "SOL",
+    "name": "Solana",
+    "mint": "So11111111111111111111111111111111111111112",
+    "decimals": 9,
+    "world": {
+     "inr": 5137.868839982827,
+     "usd": 55.66138561888912
+    },
+    "dexUsd": 55.514498216656314,
+    "jupiter": {
+     "out": "17970089783",
+     "impactPct": 0,
+     "route": [
+      "BisonFi"
+     ]
+    },
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 5571.8,
+      "bid": 5572.3,
+      "ask": 5603.2,
+      "volInr": 11858272
+     },
+     {
+      "name": "WazirX",
+      "last": 5516.48,
+      "bid": 5517.01,
+      "ask": 5720.4,
+      "tradedAt": "2026-12-18T04:41:41+00:00",
+      "volInr": 231489
+     },
+     {
+      "name": "KoinBX",
+      "last": 5572.77,
+      "tradedAt": "2026-12-18T05:43:58+00:00",
+      "volInr": 67278651
+     },
+     {
+      "name": "Coinbase",
+      "last": 5600.3,
+      "tradedAt": "2026-12-18T04:21:27+00:00",
+      "volInr": 125329
+     }
+    ]
+   },
+   {
+    "id": "tensor",
+    "symbol": "TNSR",
+    "name": "Tensor",
+    "mint": "TNSRxcUxoT9xBG3de7PiJyTDYu7kskLqcpddxnEJAS6",
+    "decimals": 9,
+    "world": {
+     "inr": 1.3291611878613454,
+     "usd": 0.014399541080433334
+    },
+    "dexUsd": 0.01999609828306959,
+    "jupiter": null,
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 1.469,
+      "bid": 1.431,
+      "ask": 1.469,
+      "volInr": 33308
+     }
+    ]
+   },
+   {
+    "id": "official-trump",
+    "symbol": "TRUMP",
+    "name": "Official Trump",
+    "mint": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+    "decimals": 6,
+    "world": {
+     "inr": 70.22081291449453,
+     "usd": 0.7607410519491996
+    },
+    "dexUsd": 0.7630568455268811,
+    "jupiter": {
+     "out": "1314578000",
+     "impactPct": 0.001036523522912952,
+     "route": [
+      "Deriverse",
+      "Scorch"
+     ]
+    },
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 76.99,
+      "bid": 75.66,
+      "ask": 76.7,
+      "volInr": 377471
+     },
+     {
+      "name": "KoinBX",
+      "last": 76.06956,
+      "tradedAt": "2026-12-18T05:43:58+00:00",
+      "volInr": 1824732
+     }
+    ]
+   },
+   {
+    "id": "global-dollar",
+    "symbol": "USDG",
+    "name": "Global Dollar",
+    "mint": "2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH",
+    "decimals": 6,
+    "world": {
+     "inr": 92.2963216103604,
+     "usd": 0.99989729367565
+    },
+    "dexUsd": 0.9993170377574324,
+    "jupiter": {
+     "out": "999673764",
+     "impactPct": 0.00003241362606022263,
+     "route": [
+      "Whirlpool"
+     ]
+    },
+    "venues": [
+     {
+      "name": "KoinBX",
+      "last": 99.950004,
+      "tradedAt": "2026-12-18T05:43:58+00:00",
+      "volInr": 1550832
+     }
+    ]
+   },
+   {
+    "id": "vine",
+    "symbol": "VINE",
+    "name": "Vine",
+    "mint": "6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump",
+    "decimals": 6,
+    "world": {
+     "inr": 0.6244141221336628,
+     "usd": 0.006764624851357261
+    },
+    "dexUsd": 0.006786362235431394,
+    "jupiter": {
+     "out": "146969345609",
+     "impactPct": 0.0007226969176353995,
+     "route": [
+      "BisonFi",
+      "Raydium"
+     ]
+    },
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 0.687,
+      "bid": 0.661,
+      "ask": 0.691,
+      "volInr": 25614
+     }
+    ]
+   },
+   {
+    "id": "wormhole",
+    "symbol": "W",
+    "name": "Wormhole",
+    "mint": "85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ",
+    "decimals": 6,
+    "world": {
+     "inr": 0.6239533263013319,
+     "usd": 0.006759632794278002
+    },
+    "dexUsd": 0.006749081870048751,
+    "jupiter": {
+     "out": "146107408456",
+     "impactPct": 0.011614058695485588,
+     "route": [
+      "BisonFi",
+      "Whirlpool"
+     ]
+    },
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 0.6748,
+      "bid": 0.6758,
+      "ask": 0.6892,
+      "volInr": 7029
+     }
+    ]
+   },
+   {
+    "id": "dogwifcoin",
+    "symbol": "WIF",
+    "name": "dogwifhat",
+    "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+    "decimals": 6,
+    "world": {
+     "inr": 10.381485961760621,
+     "usd": 0.11246840108448027
+    },
+    "dexUsd": 0.11225771727146083,
+    "jupiter": {
+     "out": "8853123876",
+     "impactPct": 0.003162462212410734,
+     "route": [
+      "BisonFi",
+      "Raydium"
+     ]
+    },
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 11.438,
+      "bid": 11.206,
+      "ask": 11.354,
+      "volInr": 122337
+     },
+     {
+      "name": "KoinBX",
+      "last": 11.255495999999997,
+      "tradedAt": "2026-12-18T05:43:58+00:00",
+      "volInr": 4393803
+     }
+    ]
+   },
+   {
+    "id": "zerebro",
+    "symbol": "ZEREBRO",
+    "name": "Zerebro",
+    "mint": "8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn",
+    "decimals": 6,
+    "world": {
+     "inr": 2.2180023462012586,
+     "usd": 0.02402885082133037
+    },
+    "dexUsd": 0.02394616524053126,
+    "jupiter": {
+     "out": "41446482173",
+     "impactPct": 0.005903331030160856,
+     "route": [
+      "BisonFi",
+      "Raydium"
+     ]
+    },
+    "venues": [
+     {
+      "name": "CoinDCX",
+      "last": 2.4135,
+      "bid": 2.3592,
+      "ask": 2.4208,
+      "volInr": 215500
+     }
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "what": "Coingecko simple price",
+   "url": "https://pro-api.coingecko.com/api/v3/simple/price?ids=tether,usd-coin&vs_currencies=inr&precision=full&include_last_updated_at=true",
+   "at": "2026-12-18T05:45:16.868Z",
+   "sha256": "11d28f03a97caed32081e84656285b4e7e255e6b0e3d74ece027af568fab2149"
+  },
+  {
+   "what": "Coingecko tether tickers on Indian exchanges",
+   "url": "https://pro-api.coingecko.com/api/v3/coins/tether/tickers?exchange_ids=coindcx,wazirx,koinbazar&order=volume_desc",
+   "at": "2026-12-18T05:45:17.132Z",
+   "sha256": "e92a4c396e6ebfe8bb1f41d2ac367c930426eec0009c94f52a69c307b043144b"
+  },
+  {
+   "what": "Coingecko usd-coin tickers on Indian exchanges",
+   "url": "https://pro-api.coingecko.com/api/v3/coins/usd-coin/tickers?exchange_ids=coindcx,wazirx,gdax&order=volume_desc",
+   "at": "2026-12-18T05:45:17.226Z",
+   "sha256": "87c7aa198fc1f061efb10b670807b24c42ef31fb92149976d38d02c69046f7e5"
+  },
+  {
+   "what": "CoinDCX ticker",
+   "url": "https://api.coindcx.com/exchange/ticker",
+   "at": "2026-12-18T05:45:17.434Z",
+   "sha256": "bfdda3eb8dd1dfa451a80c2a88422cb30692143bfbcb2d4e1b8e38689c0a6e7c"
+  },
+  {
+   "what": "WazirX tickers",
+   "url": "https://api.wazirx.com/sapi/v1/tickers/24hr",
+   "at": "2026-12-18T05:45:18.839Z",
+   "sha256": "994f829cfe4a66534a473d28253ab9184c7f6442801755e3f02d71c49150e8a5"
+  },
+  {
+   "what": "Coinbase USDC-INR ticker",
+   "url": "https://api.exchange.coinbase.com/products/USDC-INR/ticker",
+   "at": "2026-12-18T05:45:18.992Z",
+   "sha256": "30fa04d4c5218d5e6305bd307c143f3ae400b13197ceb590e799411e24928331"
+  },
+  {
+   "what": "WazirX market status (fees)",
+   "url": "https://api.wazirx.com/api/v2/market-status",
+   "at": "2026-12-18T05:45:19.856Z",
+   "sha256": "0404369a196e53022e86f2ea6f1456a1e8ddc6454947456cc89581e4757434cc"
+  },
+  {
+   "what": "WazirX market status v3 (deposit networks)",
+   "url": "https://api.wazirx.com/api/v3/market-status",
+   "at": "2026-12-18T05:45:21.690Z",
+   "sha256": "b468a5288c2562b137d11667bb5933b2c87713086fb663c8328622c0cb8af1eb"
+  },
+  {
+   "what": "Coinbase USDC networks",
+   "url": "https://api.exchange.coinbase.com/currencies/USDC",
+   "at": "2026-12-18T05:45:21.747Z",
+   "sha256": "5cfeed9679fe6f50161719c534691d565b45c5123b0e37cb1c6e2e04c6242c6c"
+  },
+  {
+   "what": "Coinbase status, open incidents",
+   "url": "https://status.coinbase.com/api/v2/incidents/unresolved.json",
+   "at": "2026-12-18T05:45:21.886Z",
+   "sha256": "53b5e2e69802b93c8849310862218bf6962a3751a8fc379616955e1a913e9ad2"
+  },
+  {
+   "what": "SBI forex card rates PDF",
+   "url": "https://sbi.bank.in/documents/16012/1400784/FOREX_CARD_RATES.pdf",
+   "at": "2026-12-18T05:45:24.375Z",
+   "sha256": "ace47b4ade0ec833ca2dddf5dc5ee575a639bd5eaa875e020e83bd0223539674"
+  },
+  {
+   "what": "Wise comparison for $100",
+   "url": "https://api.wise.com/v4/comparisons/?sourceCurrency=USD&targetCurrency=INR&sendAmount=100",
+   "at": "2026-12-18T05:45:24.802Z",
+   "sha256": "da73c53a5f7e31e42b97a74c2336b93fb5a726dd33e1d6f078ab9cc02f1c8bc7"
+  },
+  {
+   "what": "Wise comparison for $500",
+   "url": "https://api.wise.com/v4/comparisons/?sourceCurrency=USD&targetCurrency=INR&sendAmount=500",
+   "at": "2026-12-18T05:45:24.997Z",
+   "sha256": "7fd0b49762bc1506e9aeee933de1ed8cddbb63ffd53f429c805e089d7dad7470"
+  },
+  {
+   "what": "Wise comparison for $1000",
+   "url": "https://api.wise.com/v4/comparisons/?sourceCurrency=USD&targetCurrency=INR&sendAmount=1000",
+   "at": "2026-12-18T05:45:25.149Z",
+   "sha256": "7eaa6fa84983caae8ae30411b0950359bd370a38e706fd225ed687d1c69c2b65"
+  },
+  {
+   "what": "Wise comparison for $2500",
+   "url": "https://api.wise.com/v4/comparisons/?sourceCurrency=USD&targetCurrency=INR&sendAmount=2500",
+   "at": "2026-12-18T05:45:25.355Z",
+   "sha256": "75cf108cba1918a2e2094193f21697b814bf5917e19510d5493939789edbafad"
+  },
+  {
+   "what": "Coingecko simple price, Solana tokens",
+   "url": "https://pro-api.coingecko.com/api/v3/simple/price?ids=act-i-the-ai-prophecy,comedian,book-of-meme,bonk,chill-guy,drift-protocol,elizaos,fartcoin,bonfida,stepn,goatseus-maximus,grass,griffain,helium,huma-finance,io,jupiter-exchange-solana,solayer,magic-eden,melania-meme,cat-in-a-dogs-world,moo-deng,myro,orca,pudgy-penguins,ponke,popcat,parcl,pump-fun,pyth-network,raydium,solana,tensor,official-trump,global-dollar,vine,wormhole,dogwifcoin,zerebro,usd-coin&vs_currencies=inr,usd&precision=full",
+   "at": "2026-12-18T05:45:25.449Z",
+   "sha256": "3aa46f76adc6bd6b576d5f571bf92fd3c68f86a4bbc142826f7ea4b497ab1e7e"
+  },
+  {
+   "what": "Coingecko WazirX tickers, Solana tokens",
+   "url": "https://pro-api.coingecko.com/api/v3/exchanges/wazirx/tickers?coin_ids=book-of-meme,bonk,helium,solana,dogwifcoin&page=1",
+   "at": "2026-12-18T05:45:25.589Z",
+   "sha256": "714fa2ebbb0341bc7c8b41a43cfb6a3290dd8c0a5a5f5df0500365c9b810adfd"
+  },
+  {
+   "what": "Coingecko KoinBX tickers, Solana tokens",
+   "url": "https://pro-api.coingecko.com/api/v3/exchanges/koinbazar/tickers?coin_ids=fartcoin,jupiter-exchange-solana,pump-fun,pyth-network,solana,official-trump,global-dollar,dogwifcoin&page=1",
+   "at": "2026-12-18T05:45:25.773Z",
+   "sha256": "56b3dd134547f1ff4918ce3e0e8a2d998571bcbcd17db10f5ffec8e3620546be"
+  },
+  {
+   "what": "Coingecko Coinbase tickers, Solana tokens",
+   "url": "https://pro-api.coingecko.com/api/v3/exchanges/gdax/tickers?coin_ids=solana&page=1",
+   "at": "2026-12-18T05:45:25.901Z",
+   "sha256": "bac4b4463a118c1de98220a08d884ea27e3a0d6537a603557c663750581dc4f6"
+  },
+  {
+   "what": "Coingecko onchain token prices on Solana",
+   "url": "https://pro-api.coingecko.com/api/v3/onchain/simple/networks/solana/token_price/GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump,9PR7nCP9DpcUotnDPVLUBUZKu5WAYkwrCUx9wDnSpump,ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82,DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263,Df6yfrKC8kZE3KNkrHERKzAetSxbrWeniQfyJY4Jpump,DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7,DuMbhu7mvQvqQHGcnikDgb4XegXJRyhUBfdU22uELiZA,9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump,EchesyfXePKdLtoiZSL8pBe8Myagyy8ZRqsACNCFGnvp,7i5KKsX2weiTkry7jA4ZwSuXGhs5eJBEjY8vVxR4pfRx,CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump,Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs,KENJSUYLASHUMfHyy5o4Hp2FdNqZg1AsUPhfH2kYvEP,hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux,HUMA1821qVDKta3u2ovmfDQeW2fSQouSKE8fkF44wvGw,BZLbGTNCSFfoth2GYDtwr7e4imWzpR5jqcUuGEwr646K,JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN,LAYER4xPpTCb3QL8S9u41EAhAX7mhBn8Q6xMTwY2Yzc,MEFNBXixkEbait3xn9bkm8WsJzXtVsaJEn4c8Sam21u,FUAfBo2jgks6gB4Z4LfZkqSZgzNucisEHqnNebaRxM1P,MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5,ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY,Bm3dgkZrjH7eaz1GBH1R2ZHkp7nZUoPNJhjekoxepump,orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE,2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv,5z3EqYQo9HiCEs3R84RCDMu2n7anpDMxRhdK8PSWmrRC,7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr,4LLbsb5ReP3yEtYzmXewyGjcir5uXtKFURtaEUVC2AHs,pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn,HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3,4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R,So11111111111111111111111111111111111111112,TNSRxcUxoT9xBG3de7PiJyTDYu7kskLqcpddxnEJAS6,6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN,2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH,6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump,85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ,EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm,8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn",
+   "at": "2026-12-18T05:45:26.086Z",
+   "sha256": "4a8c4fb3682270576048a2b03518b9557dd2f1aa6de2d19071d2bdadff175619"
+  },
+  {
+   "what": "Jupiter quote, $1000 USDC to ACT",
+   "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump&amount=1000000000&slippageBps=50",
+   "at": "2026-12-18T05:45:26.257Z",
+   "sha256": "2936844821a392029338aff60994937125a70a1b4bb195194271dda2facd2475"
+  },
+  {
+   "what": "Jupiter quote, $1000 USDC to BAN",
+   "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=9PR7nCP9DpcUotnDPVLUBUZKu5WAYkwrCUx9wDnSpump&amount=1000000000&slippageBps=50",
+   "at": "2026-12-18T05:45:26.998Z",
+   "sha256": "92d8c9d060cb7e994458e722967458319189a2f76b8c5812cbafe44c9d56f957"
+  },
+  {
+   "what": "Jupiter quote, $1000 USDC to BOME",
+   "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82&amount=1000000000&slippageBps=50",
+   "at": "2026-12-18T05:45:27.737Z",
+   "sha256": "393eb8ce66a19fff00735bff7a77d13f0d4b8f350efc70f6c73da4b40b01a3ab"
+  },
+  {
+   "what": "Jupiter quote, $1000 USDC to BONK",
+   "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263&amount=1000000000&slippageBps=50",
+   "at": "2026-12-18T05:45:28.474Z",
+   "sha256": "f688842208f01eac55974057e7123c40d42ad020f49bd2718a531d663257f152"
+  },
+  {
+   "what": "Jupiter quote, $1000 USDC to CHILLGUY",
+   "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=Df6yfrKC8kZE3KNkrHERKzAetSxbrWeniQfyJY4Jpump&amount=1000000000&slippageBps=50",
+   "at": "2026-12-18T05:45:29.213Z",
+   "sha256": "e908d648f2c4809e69065e927231a6f4a82c360f064d7a4aa0c5354b20c092bf"
+  },
+  {
+   "what": "Jupiter quote, $1000 USDC to DRIFT",
+   "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7&amount=1000000000&slippageBps=50",
+   "at": "2026-12-18T05:45:29.952Z",
+   "sha256": "325810ecf573cedf7f4c3d1c046f97f1ff5668059f05ef664758248d184409eb"
+  },
+  {
+   "what": "Jupiter quote, $1000 USDC to ELIZAOS",
+   "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=DuMbhu7mvQvqQHGcnikDgb4XegXJRyhUBfdU22uELiZA&amount=1000000000&slippageBps=50",
+   "at": "2026-12-18T05:45:30.692Z",
+   "sha256": "4cc05da9afea73c56fbc24a40d2818af239323b43ad8ea7c14c81b35b6ba5979"
+  },
+  {
+   "what": "Jupiter quote, $1000 USDC to FARTCOIN",
+   "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump&amount=1000000000&slippageBps=50",
+   "at": "2026-12-18T05:45:31.431Z",
+   "sha256": "118dc00eb29926d240c05c0cdf21c9952e21bb4a91f22aa1918376fd5ec7b625"
+  },
+  {
+   "what": "Jupiter quote, $1000 USDC to GMT",
+   "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=7i5KKsX2weiTkry7jA4ZwSuXGhs5eJBEjY8vVxR4pfRx&amount=1000000000&slippageBps=50",
+   "at": "2026-12-18T05:45:45.044Z",
+   "sha256": "e65bc5326ae72487d9257603a931afcff6cfa126fc61248d2732f56d2299dba7"
+  },
+  {
+   "what": "Jupiter quote, $1000 USDC to GOAT",
+   "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump&amount=1000000000&slippageBps=50",
+   "at": "2026-12-18T05:45:45.782Z",
+   "sha256": "7eabc7bd88886a548504c5ee61172303c2a883691aea2b5c5e174c10dd8834b4"
+  },
+  {
+   "what": "Jupiter quote, $1000 USDC to GRASS",
+   "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs&amount=1000000000&slippageBps=50",
+   "at": "2026-12-18T05:45:46.523Z",
+   "sha256": "d94a5e6495bbdedfe83d3afa6d591cb4e4b8dd05f596250540fff954f37eb30c"
+  },
+  {
+   "what": "Jupiter quote, $1000 USDC to GRIFFAIN",
+   "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=KENJSUYLASHUMfHyy5o4Hp2FdNqZg1AsUPhfH2kYvEP&amount=1000000000&slippageBps=50",
+   "at": "2026-12-18T05:45:47.266Z",
+   "sha256": "b65e3a5f8b026ac8c0165ff7ecb995ae7c5b3147ef3ad05bd29c1208e739bda9"
+  },
+  {
+   "what": "Jupiter quote, $1000 USDC to HNT",
+   "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux&amount=1000000000&slippageBps=50",
+   "at": "2026-12-18T05:45:48.008Z",
+   "sha256": "d9d1e2940495fb3291595f47690cfe61699f4ab4e9668da2dbb09ea3c2647fad"
+  },
+  {
+   "what": "Jupiter quote, $1000 USDC to HUMA",
+   "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=HUMA1821qVDKta3u2ovmfDQeW2fSQouSKE8fkF44wvGw&amount=1000000000&slippageBps=50",
+   "at": "2026-12-18T05:45:48.748Z",
+   "sha256": "06c6243a6c2836cad32f25865cd37b1a41283b046f72f920ccdbfb2d7ea87247"
+  },
+  {
+   "what": "Jupiter quote, $1000 USDC to IO",
+   "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=BZLbGTNCSFfoth2GYDtwr7e4imWzpR5jqcUuGEwr646K&amount=1000000000&slippageBps=50",
+   "at": "2026-12-18T05:45:49.487Z",
+   "sha256": "9304c1e23c0b7bbdf059dd747ca074dddce16b0335133ca08bc73ab4560254c5"
+  },
+  {
+   "what": "Jupiter quote, $1000 USDC to JUP",
+   "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN&amount=1000000000&slippageBps=50",
+   "at": "2026-12-18T05:45:50.225Z",
+   "sha256": "38ac63d93f5ece5253cbe72fda1ea0a4f772a7c9d991b6d388663073c8a813a7"
+  },
+  {
+   "what": "Jupiter quote, $1000 USDC to LAYER",
+   "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=LAYER4xPpTCb3QL8S9u41EAhAX7mhBn8Q6xMTwY2Yzc&amount=1000000000&slippageBps=50",
+   "at": "2026-12-18T05:45:50.963Z",
+   "sha256": "2611e881b61f23a5597848c9f2246cbd1502a9840f3fa6ea9df3a2a82ad75d87"
+  },
+  {
+   "what": "Jupiter quote, $1000 USDC to ME",
+   "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=MEFNBXixkEbait3xn9bkm8WsJzXtVsaJEn4c8Sam21u&amount=1000000000&slippageBps=50",
+   "at": "2026-12-18T05:45:51.709Z",
+   "sha256": "1cba5be68ee97453aab2a901fb02ff1bcbf92aa84107e813906317cc77b0cd61"
+  },
+  {
+   "what": "Jupiter quote, $1000 USDC to MELANIA",
+   "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=FUAfBo2jgks6gB4Z4LfZkqSZgzNucisEHqnNebaRxM1P&amount=1000000000&slippageBps=50",
+   "at": "2026-12-18T05:45:52.447Z",
+   "sha256": "c875d4c0973cf877d77c1bb87749078c7ce0efbf416d28f99c55e4443943e1a4"
+  },
+  {
+   "what": "Jupiter quote, $1000 USDC to MEW",
+   "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5&amount=1000000000&slippageBps=50",
+   "at": "2026-12-18T05:45:53.183Z",
+   "sha256": "834bcd3cd563c1718ea7fc956e591b2cd59e47d098bf660ee87450e80a114a0a"
+  },
+  {
+   "what": "Jupiter quote, $1000 USDC to MOODENG",
+   "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY&amount=1000000000&slippageBps=50",
+   "at": "2026-12-18T05:45:53.922Z",
+   "sha256": "078bcf560b124153a6c11f834dfaa660c5ed16cf8bb2d2b500179e5daf22f8cb"
+  },
+  {
+   "what": "Jupiter quote, $1000 USDC to MYRO",
+   "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=Bm3dgkZrjH7eaz1GBH1R2ZHkp7nZUoPNJhjekoxepump&amount=1000000000&slippageBps=50",
+   "at": "2026-12-18T05:45:54.659Z",
+   "sha256": "0d1f879da19ae310e719e3d98b1011aaa87699abfd3caffbc67f4f53ae2e5621"
+  },
+  {
+   "what": "Jupiter quote, $1000 USDC to ORCA",
+   "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE&amount=1000000000&slippageBps=50",
+   "at": "2026-12-18T05:45:55.397Z",
+   "sha256": "e444abb03c05d564e5d591d3ac061985559687ba6bbce5690f4a762fb2157294"
+  },
+  {
+   "what": "Jupiter quote, $1000 USDC to PENGU",
+   "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv&amount=1000000000&slippageBps=50",
+   "at": "2026-12-18T05:45:56.137Z",
+   "sha256": "7f5599e131e1cfed8bb7c10726a051a8c096fa61421be4fbe02d0a6afecdf829"
+  },
+  {
+   "what": "Jupiter quote, $1000 USDC to PONKE",
+   "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=5z3EqYQo9HiCEs3R84RCDMu2n7anpDMxRhdK8PSWmrRC&amount=1000000000&slippageBps=50",
+   "at": "2026-12-18T05:45:56.877Z",
+   "sha256": "00147f4c7bc28cfb72421b1e076cfd8284309b0fbfcf639d4b47526c9959191b"
+  },
+  {
+   "what": "Jupiter quote, $1000 USDC to POPCAT",
+   "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr&amount=1000000000&slippageBps=50",
+   "at": "2026-12-18T05:45:57.617Z",
+   "sha256": "e769f33d5254002114694ef75b96ac56ceae66ef04bc8953784897d118964169"
+  },
+  {
+   "what": "Jupiter quote, $1000 USDC to PRCL",
+   "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=4LLbsb5ReP3yEtYzmXewyGjcir5uXtKFURtaEUVC2AHs&amount=1000000000&slippageBps=50",
+   "at": "2026-12-18T05:45:58.354Z",
+   "sha256": "9705956f6443ad916443668acb035c7ae02ec0811acea4e2e7e6f8c73ebcd649"
+  },
+  {
+   "what": "Jupiter quote, $1000 USDC to PUMP",
+   "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn&amount=1000000000&slippageBps=50",
+   "at": "2026-12-18T05:45:59.091Z",
+   "sha256": "f4d140b1f1488db97ea2fe756d5ac8b84b89312499aae5fdf0684f9fb63addb4"
+  },
+  {
+   "what": "Jupiter quote, $1000 USDC to PYTH",
+   "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3&amount=1000000000&slippageBps=50",
+   "at": "2026-12-18T05:45:59.827Z",
+   "sha256": "96b4034f99bfca9afac5c725e5027651c7514637223f45517a6ccdad97ab6bef"
+  },
+  {
+   "what": "Jupiter quote, $1000 USDC to RAY",
+   "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R&amount=1000000000&slippageBps=50",
+   "at": "2026-12-18T05:46:00.567Z",
+   "sha256": "914ebe593b9710120ba3adebdc5f328ae20a5a8b84381413be33e4ec3da90ac2"
+  },
+  {
+   "what": "Jupiter quote, $1000 USDC to SOL",
+   "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=So11111111111111111111111111111111111111112&amount=1000000000&slippageBps=50",
+   "at": "2026-12-18T05:46:01.304Z",
+   "sha256": "0053a7f12112953a6938c1a517c660bf9dc6882b9e0d22b05c5ed2cba9d3345e"
+  },
+  {
+   "what": "Jupiter quote, $1000 USDC to TRUMP",
+   "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN&amount=1000000000&slippageBps=50",
+   "at": "2026-12-18T05:46:14.927Z",
+   "sha256": "9ab9c12bb9b7d1c3339594db85af8a24b6527f6696bef0ffe523cd28bc4371a4"
+  },
+  {
+   "what": "Jupiter quote, $1000 USDC to USDG",
+   "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH&amount=1000000000&slippageBps=50",
+   "at": "2026-12-18T05:46:15.664Z",
+   "sha256": "7e8bd0ed25bccf48f04e565c8aab82ae9a551fcaa741708982effc2fad28977d"
+  },
+  {
+   "what": "Jupiter quote, $1000 USDC to VINE",
+   "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump&amount=1000000000&slippageBps=50",
+   "at": "2026-12-18T05:46:16.402Z",
+   "sha256": "6d1d7c3b77d30b48ec8ad27428780236138605e2f331b55d57744b013db82486"
+  },
+  {
+   "what": "Jupiter quote, $1000 USDC to W",
+   "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ&amount=1000000000&slippageBps=50",
+   "at": "2026-12-18T05:46:17.139Z",
+   "sha256": "d5be679dd2591675c12f10a37239c4ce7c9fd1ae2cec9d4489219abb4f5bdc51"
+  },
+  {
+   "what": "Jupiter quote, $1000 USDC to WIF",
+   "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm&amount=1000000000&slippageBps=50",
+   "at": "2026-12-18T05:46:17.875Z",
+   "sha256": "aa3aac62c66aa79b80a7b2aca569bcb87d1c336b6fcc64515aef0d3d57c9485d"
+  },
+  {
+   "what": "Jupiter quote, $1000 USDC to ZEREBRO",
+   "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn&amount=1000000000&slippageBps=50",
+   "at": "2026-12-18T05:46:18.628Z",
+   "sha256": "576f2fe83c64c515eb6957647b1d6e31c170f4702a23009afe9e97055fdb0bb4"
+  },
+  {
+   "what": "KoinBX trading fees (before GST)",
+   "url": "https://trade-api.koinbx.com/master-trade-pairs/maker-taker/fees",
+   "at": "2026-12-18T05:46:20.826Z",
+   "sha256": "1b09cd23e122ef7891f6351e716918a725aae0895844e83a667c6a02c9c4e51a"
+  }
+ ],
+ "problems": [
+  "jupiter FIDA: 400 from https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=EchesyfXePKdLtoiZSL8pBe8Myagyy8ZRqsACNCFGnvp&amount=1000000000&slippageBps=50",
+  "jupiter TNSR: 400 from https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=TNSRxcUxoT9xBG3de7PiJyTDYu7kskLqcpddxnEJAS6&amount=1000000000&slippageBps=50"
+ ]
+}
