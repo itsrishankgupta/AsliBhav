@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-12-20T00:55:40.251Z",
+ "builtAt": "2026-12-21T01:30:18.807Z",
  "rule": "Coingecko says the coin's home chain is Solana, and it has a rupee market on one of these exchanges.",
  "venues": [
   "CoinDCX",
@@ -396,7 +396,6 @@
    "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
    "decimals": 6,
    "markets": {
-    "WazirX": "WIF",
     "KoinBX": "WIF",
     "CoinDCX": "WIFINR"
    }
@@ -439,6 +438,7 @@
   "pancakeswap-token",
   "paris-saint-germain-fan-token",
   "pax-gold",
+  "pepe",
   "portal-2",
   "render-token",
   "rif-token",
@@ -465,176 +465,176 @@
   {
    "what": "Coingecko solana-ecosystem coins, page 1",
    "url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=inr&category=solana-ecosystem&per_page=250&page=1",
-   "at": "2026-12-20T00:55:31.527Z",
-   "sha256": "2a13da9865f389a92fdcc1332228639195ebea1b7100660b8190b5b2f9267dfe"
+   "at": "2026-12-21T01:30:09.399Z",
+   "sha256": "4e9bb2694d19864898c8669df912af684acc280ce9413f60a8a6043991683f72"
   },
   {
    "what": "Coingecko solana-ecosystem coins, page 2",
    "url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=inr&category=solana-ecosystem&per_page=250&page=2",
-   "at": "2026-12-20T00:55:31.941Z",
-   "sha256": "fbb14631c207bb2ceace1228f4a33eb1a488ddd6a36efc7969a357e72d47cd15"
+   "at": "2026-12-21T01:30:10.036Z",
+   "sha256": "dbbad8e16d16f5c50b3503f8c2d86d1adf5806bbe061b4e440474f0edc9450b8"
   },
   {
    "what": "Coingecko solana-ecosystem coins, page 3",
    "url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=inr&category=solana-ecosystem&per_page=250&page=3",
-   "at": "2026-12-20T00:55:32.349Z",
-   "sha256": "b3e4550b2e3510f4c48a9b8faae34e6d133710eb34674f8ccc8f92f3886a5e11"
+   "at": "2026-12-21T01:30:10.766Z",
+   "sha256": "ab6a5b82c7bb4650792f51372433f1a079f6905a47021c8dfbacc9803909c169"
   },
   {
    "what": "Coingecko solana-ecosystem coins, page 4",
    "url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=inr&category=solana-ecosystem&per_page=250&page=4",
-   "at": "2026-12-20T00:55:32.726Z",
-   "sha256": "cbfeff8fc7f602ed08a3a89c7aace8f57bf57de22c99f51d59773302ef58e101"
+   "at": "2026-12-21T01:30:11.386Z",
+   "sha256": "b0e1aec4ddb1e125459b5c9c5ae217bd483e216de31d9d6ea4a34465f79aeefa"
   },
   {
    "what": "Coingecko solana-ecosystem coins, page 5",
    "url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=inr&category=solana-ecosystem&per_page=250&page=5",
-   "at": "2026-12-20T00:55:33.128Z",
-   "sha256": "73baa761c854ceb02c5837169bec2fbafa0240d7658eb157cd8571002bb3b5fb"
+   "at": "2026-12-21T01:30:11.998Z",
+   "sha256": "ca178dfd5b488650a885b379167771a14214ebcdde5a7cb44684144c53acbb16"
   },
   {
    "what": "Coingecko solana-ecosystem coins, page 6",
    "url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=inr&category=solana-ecosystem&per_page=250&page=6",
-   "at": "2026-12-20T00:55:33.840Z",
-   "sha256": "dd6f1339d47c540fd17ea2bd1180e22e94dc594a49fce36145721e2b59f3ecf0"
+   "at": "2026-12-21T01:30:12.494Z",
+   "sha256": "4690fe2af1f940b84c1798a89dee8398f66481ee7199153ca151d3bbba26d6ef"
   },
   {
    "what": "Coingecko solana-ecosystem coins, page 7",
    "url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=inr&category=solana-ecosystem&per_page=250&page=7",
-   "at": "2026-12-20T00:55:34.246Z",
-   "sha256": "9f4ec4f8b7acabddc9511d4d22c9062c37f689dc7b81fcd5348fbb1115792fe6"
+   "at": "2026-12-21T01:30:12.986Z",
+   "sha256": "0d1a4750f9615deb4de2a83481bc0c01e95c39d50321204199b6c4f336e6919a"
   },
   {
    "what": "Coingecko solana-ecosystem coins, page 8",
    "url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=inr&category=solana-ecosystem&per_page=250&page=8",
-   "at": "2026-12-20T00:55:34.662Z",
-   "sha256": "22ae49df4c992ce188c5ac3ec5c92a0c4957436255f9f61616ac0da54eacb9ae"
+   "at": "2026-12-21T01:30:13.514Z",
+   "sha256": "ab091c85ae38a292fce817c806f6b59190e572192d4478a7d8b573bb2f57a962"
   },
   {
    "what": "Coingecko solana-ecosystem coins, page 9",
    "url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=inr&category=solana-ecosystem&per_page=250&page=9",
-   "at": "2026-12-20T00:55:35.064Z",
-   "sha256": "dea4c30607050b2c27d15b3efc56245d8c4802ac93bc18823006801c3ef7eea5"
+   "at": "2026-12-21T01:30:13.936Z",
+   "sha256": "1f050249edfcb7c26f6a0976a927bba49fbecc67fad4cb5fa2253bb1891931b7"
   },
   {
    "what": "Coingecko solana-ecosystem coins, page 10",
    "url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=inr&category=solana-ecosystem&per_page=250&page=10",
-   "at": "2026-12-20T00:55:35.506Z",
-   "sha256": "3879464f1ae6d97c5edf3ed009194a64ab7c23c9be16c795646b27f81622b15b"
+   "at": "2026-12-21T01:30:14.416Z",
+   "sha256": "90d7fb02f3f42ce4dbd1959f66a4a68f7a7375a1297d535c3664a150e6ddd32b"
   },
   {
    "what": "Coingecko WazirX tickers, page 1",
    "url": "https://pro-api.coingecko.com/api/v3/exchanges/wazirx/tickers?page=1",
-   "at": "2026-12-20T00:55:35.627Z",
-   "sha256": "e5deb0c1f989a19f5122e1273175b8fc4867d4465b85170a1aa6b8dda62af127"
+   "at": "2026-12-21T01:30:14.537Z",
+   "sha256": "d8a47ee2db99bbe351503e7969509be4ee620f0773b67c87c323ea8de05a5cc5"
   },
   {
    "what": "Coingecko WazirX tickers, page 2",
    "url": "https://pro-api.coingecko.com/api/v3/exchanges/wazirx/tickers?page=2",
-   "at": "2026-12-20T00:55:35.774Z",
-   "sha256": "f0e64980ba66540ef4f70fba5be4deaace65d005ebf7d5a9f5ee47f48533ee77"
+   "at": "2026-12-21T01:30:14.681Z",
+   "sha256": "bc3388bce84f51a58fb03e9dd2069ad2010398e1d9b4db4a7a3631e2b0ea7fba"
   },
   {
    "what": "Coingecko KoinBX tickers, page 1",
    "url": "https://pro-api.coingecko.com/api/v3/exchanges/koinbazar/tickers?page=1",
-   "at": "2026-12-20T00:55:35.918Z",
-   "sha256": "8bfc7e42c26be8182fb7d07de5abb7d97e015e1671da42676397b7c4c671bd59"
+   "at": "2026-12-21T01:30:14.908Z",
+   "sha256": "c5e730fb61aeb7b87e237f9eb2df2e6aa9709b186ccbd207887d35210128be96"
   },
   {
    "what": "Coingecko KoinBX tickers, page 2",
    "url": "https://pro-api.coingecko.com/api/v3/exchanges/koinbazar/tickers?page=2",
-   "at": "2026-12-20T00:55:36.055Z",
-   "sha256": "89f9ed8428b487460d63da9dbbbde7aab6150deca7218762dc2c6f1646f1c7fc"
+   "at": "2026-12-21T01:30:15.013Z",
+   "sha256": "c6f791b47dcb23b515396125bb7884f2261f2cedd7c56e58f88302f030b06468"
   },
   {
    "what": "Coingecko Coinbase tickers, page 1",
    "url": "https://pro-api.coingecko.com/api/v3/exchanges/gdax/tickers?page=1",
-   "at": "2026-12-20T00:55:36.222Z",
-   "sha256": "6dffce7ff1d2b26da6ad835b5eb309d694a523cf4417a8e7845d66246a58a21e"
+   "at": "2026-12-21T01:30:15.137Z",
+   "sha256": "d0627cf20ec3c7eba6e031f0d472e14760d7a29d42df02e79b1dece63270879c"
   },
   {
    "what": "Coingecko Coinbase tickers, page 2",
    "url": "https://pro-api.coingecko.com/api/v3/exchanges/gdax/tickers?page=2",
-   "at": "2026-12-20T00:55:36.380Z",
-   "sha256": "b96b19b2871ae526bdb3da5bdc7fa9d5d172f2fb6f6e80a16ac23ce3a703e94b"
+   "at": "2026-12-21T01:30:15.310Z",
+   "sha256": "82d59ec9a1f7a9dd809aa7ea80c527de8061836c0ee41d036ece8633521ad514"
   },
   {
    "what": "Coingecko Coinbase tickers, page 3",
    "url": "https://pro-api.coingecko.com/api/v3/exchanges/gdax/tickers?page=3",
-   "at": "2026-12-20T00:55:36.531Z",
-   "sha256": "038ffcfb78356c185f4f992bfa6a4df6df9b5dd007a5e2c92bebc36bb5d14a89"
+   "at": "2026-12-21T01:30:15.446Z",
+   "sha256": "bea8ddcebca69e121437f3490794703e34fe9c16f5e4e8998e29111e572769da"
   },
   {
    "what": "Coingecko Coinbase tickers, page 4",
    "url": "https://pro-api.coingecko.com/api/v3/exchanges/gdax/tickers?page=4",
-   "at": "2026-12-20T00:55:36.688Z",
-   "sha256": "05341a1e21e0077299d55ca8eca0ea8471a5300f27b1f1ee7871e85d3c61cf06"
+   "at": "2026-12-21T01:30:15.657Z",
+   "sha256": "b6d9ccebc4b0f3c075918b27b5ab6536c4b4f6050cd697c7cc1e87c62d350528"
   },
   {
    "what": "Coingecko Coinbase tickers, page 5",
    "url": "https://pro-api.coingecko.com/api/v3/exchanges/gdax/tickers?page=5",
-   "at": "2026-12-20T00:55:36.825Z",
-   "sha256": "54b12cbbc175e59c4e5f3e5d0dee3612cf3de924b23c5d9b8302e1f1ddea85f0"
+   "at": "2026-12-21T01:30:15.753Z",
+   "sha256": "538abd361b9d82ca65f82653727388cbabef58fa6ee19ed6f34cf914dbf14176"
   },
   {
    "what": "Coingecko top coins by market cap, page 1",
    "url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=inr&order=market_cap_desc&per_page=250&page=1",
-   "at": "2026-12-20T00:55:37.193Z",
-   "sha256": "1ea37660d5085ff897969569568f3c16b6a7841815d60608f3885bd025d95ed1"
+   "at": "2026-12-21T01:30:16.044Z",
+   "sha256": "7ff9d1ded5037708fcba853f52f943e09513742d9bc4dbb60e13885eb5ef5e88"
   },
   {
    "what": "Coingecko top coins by market cap, page 2",
    "url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=inr&order=market_cap_desc&per_page=250&page=2",
-   "at": "2026-12-20T00:55:37.457Z",
-   "sha256": "2326cd1904e30617ee0102b0707beadaf008252e6f363ffa56be938762f46860"
+   "at": "2026-12-21T01:30:16.360Z",
+   "sha256": "91452d06be3e06e74aa0745563837f6b4257fcd07b68c5e4801ef648fce0b5ba"
   },
   {
    "what": "Coingecko top coins by market cap, page 3",
    "url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=inr&order=market_cap_desc&per_page=250&page=3",
-   "at": "2026-12-20T00:55:37.686Z",
-   "sha256": "eb48fe0791daab8e346f58b4d8df098ff90a80b632a8c875be4d6c3856d6c7d6"
+   "at": "2026-12-21T01:30:16.639Z",
+   "sha256": "39b7c00970fda1f9e6076cda48857b6ade9ee2d9150dad74d2ee2616412e548e"
   },
   {
    "what": "Coingecko top coins by market cap, page 4",
    "url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=inr&order=market_cap_desc&per_page=250&page=4",
-   "at": "2026-12-20T00:55:37.965Z",
-   "sha256": "c0055517d62bff0458f1f290708c5175ec82c022eff3abe6e93e6c453f859a82"
+   "at": "2026-12-21T01:30:16.905Z",
+   "sha256": "56240e2333b6d745659cfd9e2a40d06e42dd188cb08a945e3ac9488d77bee9a6"
   },
   {
    "what": "Coingecko top coins by market cap, page 5",
    "url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=inr&order=market_cap_desc&per_page=250&page=5",
-   "at": "2026-12-20T00:55:38.240Z",
-   "sha256": "5a0e2f193da8c2e06debcb680c51517d1e9d502f2874f0ee4a4d7f5c4d64e995"
+   "at": "2026-12-21T01:30:17.158Z",
+   "sha256": "f95c4b0f091d0d98fdc55d2aaf015296deb90c37321a4ea09f9834709a60a7fc"
   },
   {
    "what": "Coingecko top coins by market cap, page 6",
    "url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=inr&order=market_cap_desc&per_page=250&page=6",
-   "at": "2026-12-20T00:55:38.559Z",
-   "sha256": "c2bfc81f2702fc192b4cbfa809a11bc3a6e0fda1a27444e0e1d082b2fe2c8e59"
+   "at": "2026-12-21T01:30:17.552Z",
+   "sha256": "1dd6cbc1efd8956e7a0377e309ead0c207124fb16af55a1ea73108d12571db78"
   },
   {
    "what": "Coingecko top coins by market cap, page 7",
    "url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=inr&order=market_cap_desc&per_page=250&page=7",
-   "at": "2026-12-20T00:55:38.841Z",
-   "sha256": "49069d31733accf24c5cae3e9da358ff7aa69afbf3065bd7e74ddf789aebe997"
+   "at": "2026-12-21T01:30:17.841Z",
+   "sha256": "6e4d2b557733f61a5b5f6a0485067ab74a427942a09cec2b2a4e82c12921f9ae"
   },
   {
    "what": "Coingecko top coins by market cap, page 8",
    "url": "https://pro-api.coingecko.com/api/v3/coins/markets?vs_currency=inr&order=market_cap_desc&per_page=250&page=8",
-   "at": "2026-12-20T00:55:39.121Z",
-   "sha256": "1238f84940520499263d8117ee6101c43b3444f924f45c056223843754193280"
+   "at": "2026-12-21T01:30:18.104Z",
+   "sha256": "a38123748198936b31aae534a2bc00e03d64f149e25c891306fd2e2c37148a3b"
   },
   {
    "what": "CoinDCX markets",
    "url": "https://api.coindcx.com/exchange/v1/markets_details",
-   "at": "2026-12-20T00:55:40.023Z",
-   "sha256": "5fbfb0ceebe17ed329ca4ba93d6c3e72803a6689c63c0ea4c43947c5c2a1e10a"
+   "at": "2026-12-21T01:30:18.603Z",
+   "sha256": "dae24e056533c17cd014a0c02ab43615f4ae36a538e758e25dc03dfe9bc2b496"
   },
   {
    "what": "CoinDCX ticker",
    "url": "https://api.coindcx.com/exchange/ticker",
-   "at": "2026-12-20T00:55:40.240Z",
-   "sha256": "a50f71ac8d16474d1fde5325bc854e77f107235089fd5aab77fd710ed8161fbe"
+   "at": "2026-12-21T01:30:18.628Z",
+   "sha256": "73f5bc947f93e19ede19322620329ee9419f506fe25c5563f605eff63310bbd0"
   }
  ]
 }

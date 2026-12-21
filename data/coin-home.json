@@ -680,5 +680,13 @@
   "url": "https://pro-api.coingecko.com/api/v3/coins/ordinals?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false&sparkline=false",
   "at": "2026-12-14T19:33:37.398Z",
   "sha256": "fdc5490cdef11254e4a48daa5d5d451bdcf39e45b7b17988f1d5f26eb7216d53"
+ },
+ "pepe": {
+  "chain": "ethereum",
+  "mint": "PEPEqnuuCDbBC89p1u9vpnP1KQ2oj1xTcQBsjt9X55m",
+  "decimals": 4,
+  "url": "https://pro-api.coingecko.com/api/v3/coins/pepe?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false&sparkline=false",
+  "at": "2026-12-21T01:30:18.801Z",
+  "sha256": "5261141ffa0664d6d7697e7533ab838fd5e66ccf549587e7a44833c20adaa5fe"
  }
 }
