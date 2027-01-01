@@ -303,5 +303,21 @@
    "sol": "4.28",
    "tokens": "4.90"
   }
+ },
+ {
+  "day": "2026-12-31",
+  "at": "2027-01-01T01:07:03.324Z",
+  "cluster": "mainnet-beta",
+  "signer": "ApfZD51ioJu9zcqEJ2SDKKtcxRnC2rCVExMPZwux9HPn",
+  "signature": "2ySiLqoMUGwRniWN8DxLSDZXqDP3DPhtgzBnAVRBUmAh2ixkRQCmuvbYsQA9fkDnC5GMYicZB9H5U4HyvYhY75iD",
+  "memo": "aslibhav 2026-12-31 snapshots:23 manifest-sha256:b95781d2f1b5acbf9b0a1b8607fd77dfdf33961bd50ae2075ef66dda1adad95b usdt:4.42% sol:4.26% tokens:4.78%",
+  "manifest": "data/snapshots/2026-12-31/manifest.json",
+  "manifestSha256": "b95781d2f1b5acbf9b0a1b8607fd77dfdf33961bd50ae2075ef66dda1adad95b",
+  "snapshots": 23,
+  "numbers": {
+   "usdt": "4.42",
+   "sol": "4.26",
+   "tokens": "4.78"
+  }
  }
 ]
